@@ -84,6 +84,18 @@ On every push to `main` that touches the token source or the generator, the [pub
 
 The destination directories are replaced wholesale, so generated files must not be edited by hand. To do the same manually, run the build and copy the two directories across.
 
+## Generated colors (preview)
+
+The color palette is moving from hand-picked values to a generated system: a few seed colors and a table of tones in [`color/`](color/) produce every palette, and every allowed color pair is checked for contrast before it ships. The plan, the audit behind it and the rules are in [`docs/color-system/`](docs/color-system/).
+
+```
+npm run color   # generate out/color/ (DTCG, CSS, Figma, palette.json, report.md) and check every palette
+npm test        # tests for the color math and the generated palettes
+npm run site    # build the showcase site into site/dist/
+```
+
+This runs alongside the build above and does not change `out/android` or `out/ios` yet: the platform repositories keep receiving the palette from `source/` until design signs off on the generated one. The [Colors workflow](.github/workflows/color.yml) tests every PR, comments with what changed in the palette, and deploys the showcase site to GitHub Pages from `main`. How to change colors: [`color/README.md`](color/README.md).
+
 ## Fonts
 
 The typography tokens reference Inter, Manrope, Martian Mono and Source Sans 3. This repository contains no font files. The generated code expects the fonts to be bundled by the platform repositories, which carry the font files and their licences.

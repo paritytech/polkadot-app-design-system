@@ -1463,4 +1463,17 @@ body[data-view='all'] .view-single {
   .frames {
     gap: 16px;
   }
+  .segmented,
+  .control {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .frames .phone {
+    zoom: 0.88;
+  }
+  .tile {
+    max-width: 100%;
+  }
 }

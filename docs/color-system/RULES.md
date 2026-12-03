@@ -1,6 +1,6 @@
-# Color usage rules (draft)
+# Color usage rules
 
-Status: **draft**, part of [PLAN.md](PLAN.md). These rules become the pairing matrix that CI tests and the "Rules" page of the showcase site.
+Part of [PLAN.md](PLAN.md). The enforced version of these rules is [`color/pairing.json`](../../color/pairing.json): CI measures every pair it allows in every palette. The showcase site's Rules page shows that file as a table, next to this text.
 
 ## 1. Contrast targets
 
@@ -12,7 +12,7 @@ Status: **draft**, part of [PLAN.md](PLAN.md). These rules become the pairing ma
 | Decoration (dividers, purely decorative icons) | none | |
 | Disabled controls | none, but must look different from enabled ones | WCAG exempts them |
 
-In tone (CIELAB L\*), a gap of **51** guarantees 4.5:1 and a gap of **40** guarantees 3:1, for any hue. Role tables are built so that every allowed pair keeps at least that gap.
+In tone (CIELAB L\*), a gap of **51** guarantees 4.5:1 and a gap of **40** guarantees 3:1, for any hue. The role tables keep every allowed pair at least that far apart.
 
 ## 2. Roles
 
@@ -21,61 +21,52 @@ In tone (CIELAB L\*), a gap of **51** guarantees 4.5:1 and a gap of **40** guara
 - `bg.surface.main`: the page.
 - `bg.surface.container`: cards, sheets, incoming bubbles.
 - `bg.surface.nested`: something inside a container.
-- `bg.surface.containerInverted` / `nestedInverted`: outgoing bubbles, tooltips.
+- `bg.surface.container-inverted` / `nested-inverted`: outgoing bubbles, tooltips, reply previews inside them.
 
 ### Foregrounds on surfaces
 
 | Role | Use for | Not for |
 |---|---|---|
 | `fg.primary` | Body text, titles, primary icons | |
-| `fg.secondary` | Supporting text: timestamps, descriptions, subtitles, placeholders | |
-| `fg.tertiary` | Icons and decoration that the user does not need to read | **Text of any kind** |
+| `fg.secondary` | Supporting text: timestamps, descriptions, subtitles | |
+| `fg.placeholder` | Placeholder text in inputs | |
+| `fg.tertiary` | Icons and decoration the user does not need to read | **Text of any kind** |
 | `fg.disabled` | Disabled controls only | Loading states, placeholders, de-emphasis |
-| `fg.error` / `success` / `warning` | Status text and icons on surfaces | Fills (use `bg.status.*`) |
-| `accent.text` | Links and accent labels | |
+| `fg.error` / `fg.success` / `fg.warning` | Status text and icons on surfaces | Fills (use `bg.status.*`), inverted surfaces |
+| `fg.link` | Links and accent-colored labels | |
+| `stroke.tertiary` | Outlines that identify a control: inputs, checkboxes | Decorative dividers (use `stroke.primary`) |
 
 ### On a fill, always use the fill's own foreground
 
 | Fill | Foreground |
 |---|---|
-| `bg.action.primary` | `fg.onAction` |
-| `bg.status.error` / `success` / `warning` | `fg.onError` / `onSuccess` / `onWarning` |
-| `accent.fill` | `accent.onFill` |
-| `accent.container` | `accent.onContainer` |
-| inverted surfaces | the inverted foregrounds |
+| `bg.action.primary` | `fg.primary-inverted` |
+| `bg.action.secondary` / `tertiary` / `active`, `bg.selection.*` | `fg.primary` (`fg.secondary` and `fg.placeholder` also on `bg.action.tertiary`, for fields) |
+| `bg.status.error` / `success` / `warning` | `fg.on-error` / `fg.on-success` / `fg.on-warning` |
+| `bg.accent` | `fg.on-accent` |
+| `bg.accent-container` | `fg.on-accent-container` |
+| `bg.action.error` | `fg.error` |
+| inverted surfaces and the actions on them | `fg.primary-inverted`, `fg.secondary-inverted`, `fg.tertiary-inverted` (icons) |
 
-`fg.primary` on a status fill is wrong: it flips between light and dark per theme, and fails in several themes today.
+`fg.primary` on a status fill is wrong: it flips between light and dark per theme, and fails in several of today's themes. Status colors on an outgoing bubble are also wrong: use the inverted foregrounds and say the status in words or with an icon.
 
 ### Over media (photos, video, camera)
 
-- The background is unknown, so **never use theme colors over media**.
-- Use `media.scrim` behind any text or control, and `media.fg` / `media.fgSecondary` / `media.controlFill` on top.
-- These are the same in every theme.
-- The media viewer's backdrop is black in every theme.
+- The pixels underneath are unknown, so **never use theme colors over media**.
+- Put `media.scrim` behind any text, and `media.control-fill` behind round controls. On top, use `media.fg` and `media.fg-secondary`.
+- These are the same in every theme and are tested over pure white and pure black.
+- The media viewer's backdrop is `media.backdrop` (black) in every theme.
 
 ### Translucent fills
 
-- Never write a white- or black-alpha literal. Use the subtle fill roles. They are derived from the inverted surface, so they work in light and dark.
+- Never write a white- or black-alpha literal. Use `bg.fill.subtle`, `bg.fill.medium` and `bg.fill.strong`. They are `fg.primary` at 6, 10 and 16% opacity, so they work in light and dark.
+- They are decoration: nothing that must be read relies on them.
 
 ## 3. The pairing matrix
 
-The machine-readable version lives in `color/` (phase 1 of the plan). Each line is: background → allowed foregrounds → target.
+The pairs and targets live in [`color/pairing.json`](../../color/pairing.json), grouped into named rules. Any pair not listed there is not allowed. The file also lists surfaces that must stay visibly apart (`separation`) and the thresholds for warnings that do not fail the build: an accent or brand hue too close to a status hue, and roles that lose most of their seed's chroma to the sRGB gamut.
 
-```
-main, container, nested          → fg.primary, fg.secondary, fg.error/success/warning, accent.text   text 4.5
-main, container, nested          → fg.tertiary, focus.ring, stroke.strong                             icon 3.0
-main, container, nested          → stroke.primary, subtle fills                                       decoration
-main, container, nested          → fg.disabled                                                        none
-containerInverted, nestedInverted→ fg.primaryInverted, fg.secondaryInverted                           text 4.5
-bg.action.primary                → fg.onAction                                                        text 4.5
-bg.status.*                      → fg.on<Status>                                                      text 4.5
-accent.fill                      → accent.onFill                                                      text 4.5
-accent.container                 → accent.onContainer                                                 text 4.5
-media.scrim over white and black → media.fg, media.fgSecondary                                        text 4.5
-media.controlFill over white and black → media.fg                                                     icon 3.0
-```
-
-Any pair not on this list is not allowed. On the showcase site, those cells are greyed out.
+To allow a new pair, add it to a rule (or a new rule) in the same PR that needs it. The build then proves it passes in every palette, or tells you which ones it fails.
 
 ## 4. Exceptions
 
@@ -83,21 +74,25 @@ An exception is any color that is not generated, or any pair not in the matrix. 
 
 ### In this repo (the palette)
 
-- Every exception is an entry in `color/overrides.*`:
+- Every exception is an entry in [`color/overrides.json`](../../color/overrides.json):
 
   ```json
   {
     "id": "CLR-001",
-    "target": "Lisbon / light / bg.action.primary",
-    "value": "#D96C21",
+    "theme": "lisbon",
+    "mode": "light",
+    "role": "bg.action.primary",
+    "value": "#d96c21",
     "reason": "Brand orange must be exact on the primary button.",
     "approvedBy": "<GitHub handle of the person who looked at it>",
     "date": "2026-12-03"
   }
   ```
 
-- `CODEOWNERS` protects the overrides file. The required review is the approval, and the reviewer must look at the change on the showcase site's PR preview before approving.
-- An override still has to pass every contrast test. An override that fails a test is not possible; change the rule instead, through the same review.
+- `theme`, `mode`, `contrast` and `accent` limit where it applies; leave them out to apply everywhere.
+- The build rejects an entry without an id, a reason, an approver and a date, and an override still has to pass every contrast check. An override that fails a check is not possible; change the rule instead, through the same review.
+- `CODEOWNERS` should protect `color/` (open decision 2 in [PLAN.md](PLAN.md)). The required review is the approval, and the reviewer looks at the change on the showcase site built for the PR before approving.
+- A theme input in `seeds.json` (`themes.<id>.tones`) is not an exception: it moves a role to another tone, and the result is still generated and tested.
 
 ### In the apps
 

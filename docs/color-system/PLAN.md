@@ -1,6 +1,38 @@
 # Plan: a generated color system
 
-Status: **plan, not started.** Written 2026-12-03, on the branch `docs/generated-color-system-plan`.
+Status: **phases 1–3 built, phase 5 partly.** Written 2026-12-03; implemented on the branch `feat/generated-color-system`. Phase 4 (switching the Kotlin and Swift output) waits for design sign-off.
+
+## Status (2026-12-03)
+
+| Phase | State | Where |
+|---|---|---|
+| 1 · Generator in shadow mode | Done | `color/`, `lib/color/`, `test/`. Kotlin and Swift output is byte-identical to before. |
+| 2 · CSS and showcase site | Done | `out/color/css/`, `site/`, `.github/workflows/color.yml` (deploys from `main`) |
+| 3 · Figma output | Built, not yet tried in Figma | `out/color/figma/`: import files per collection and a plugin |
+| 4 · Switch the source of truth | Not started | Needs decisions 1, 2 and 8 below |
+| 5 · Accents, high contrast, Figma automation | Accents and high-contrast tables done; Figma REST push and iOS asset catalog not started | |
+
+Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 palettes, 5,568 checks, 0 failures. The same pairing rules fail 140 times across today's 5 themes. `npm run color` writes `out/color/report.md` with the details.
+
+### Decisions taken while building, where they differ from this plan
+
+- **Names follow the existing tokens** (kebab-case, `fg.primary-inverted`), so phase 4 is not an API break. The accent roles are `bg.accent`, `bg.accent-hover`, `bg.accent-container`, `fg.on-accent`, `fg.on-accent-container`, `fg.link`, `fg.link-hover` and `focus.ring`, instead of the `accent.*` names in §5.5.
+- **No `fg.onAction` or `stroke.strong`.** `fg.primary-inverted` already sits on the primary action and now passes there; `stroke.tertiary` became the 3:1 control outline. Fewer roles to migrate.
+- **New roles:** `fg.placeholder`, `fg.on-error`, `fg.on-success`, `fg.on-warning`, `fg.on-accent`, `fg.on-accent-container`, `bg.accent-hover`, `bg.accent-container`, `bg.fill.subtle|medium|strong`, `media.backdrop|scrim|control-fill|fg|fg-secondary`, and `isDark` per palette.
+- **On-colors are computed:** white when it passes 4.5:1 on the fill, otherwise a dark tone of the fill's hue (warning, and accents in dark mode).
+- **Avatars are generated** (tone 34 background, tone 92 initials, from today's avatar hues) instead of kept fixed: two of today's avatar pairs fail 4.5:1.
+- **Theme inputs:** `themes.<id>.tones` in `seeds.json` moves a role to another tone for one theme (Berlin's near-black button and bubble). It is an input, not an exception.
+- **The color math is in this repo** (`lib/color/math.js`, about 200 lines, tested against CSS Color 4 and APCA reference values) instead of depending on colorjs.io.
+- **CSS uses hex, not `oklch()`.** Contrast is verified on the rounded sRGB value, and an `oklch()` string for it would be the same color.
+- **Figma:** one collection per theme and one per accent, each with 4 modes (light, dark and their high contrast versions), because Professional and Organization plans allow 4 modes per collection. A plugin imports all of them in one run on any plan. Neither has been tried in a real Figma file yet.
+- **PR review:** the workflow comments a palette diff on each PR and uploads the built site as an artifact. Per-PR hosted previews (§7.2) need Pages served from a branch; not done.
+- **Probe accents** (red, yellow, lime) are generated and checked but not shipped, so the site can show the hue-clash and chroma-loss warnings working.
+
+### Before merging to main
+
+- Someone with admin rights sets Settings → Pages → Source to "GitHub Actions", or the deploy job fails.
+- Merging touches `lib/**` and `package.json`, so the publish workflow also runs. Its Kotlin and Swift output is unchanged, and it opens no PR when nothing changed.
+
 
 This document is the brief for whoever implements it, human or agent. Read it from top to bottom once. The evidence behind every claim is in [FINDINGS.md](FINDINGS.md), and the draft usage rules are in [RULES.md](RULES.md). [prototype/](prototype/) holds the Python scripts that proved the math.
 
