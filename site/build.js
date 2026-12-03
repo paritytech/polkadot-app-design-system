@@ -113,9 +113,13 @@ export const buildSite = () => {
     'downloads.html': ['Downloads', 'Figma variables, CSS and tokens.', pages.downloads(ctx, downloadSizes)],
   };
   const info = buildInfo();
+  const ids = {
+    theme: Object.keys(config.seeds.themes),
+    accent: Object.entries(config.seeds.accents).filter(([, a]) => a.vetted).map(([id]) => id),
+  };
   for (const { file } of PAGES) {
     const [title, description, body] = bodies[file];
-    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, landing: file === 'index.html' }));
+    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, ids, landing: file === 'index.html' }));
   }
   return { run, dist: DIST };
 };

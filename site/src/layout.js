@@ -15,19 +15,36 @@ export const PAGES = [
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export const page = ({ file, title, description, body, buildInfo, landing = false }) => `<!doctype html>
-<html lang="en" data-theme="berlin" data-mode="light" data-contrast="standard" data-accent="blue" data-palette="generated"${landing ? ' data-follow="theme mode accent"' : ''}>
+/** The place the visitor's choice of theme, mode and accent is kept between pages. */
+export const PREFS_KEY = 'polkadot-app-colors';
+
+export const page = ({ file, title, description, body, buildInfo, ids, landing = false }) => `<!doctype html>
+<html lang="en" data-theme="berlin" data-mode="light" data-contrast="standard" data-accent="blue" data-palette="generated" data-follow="theme mode accent">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${landing ? '' : `${esc(title)} · `}Polkadot App colors</title>
 <meta name="description" content="${esc(description)}">
 <script>
-  // The page chrome uses the generated Berlin palette and follows the system's mode and contrast.
+  // The page itself wears a generated palette: the theme, mode and accent from
+  // the link, else the last ones picked, else Berlin in the system's mode.
+  // Set before the first paint so the page never flashes another palette.
   (function () {
     var root = document.documentElement;
     var m = window.matchMedia;
-    root.dataset.mode = m && m('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var q = new URLSearchParams(location.search);
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem('${PREFS_KEY}')) || {};
+    } catch (e) {}
+    var ids = ${JSON.stringify({ ...ids, mode: ['light', 'dark'] })};
+    var pick = function (k) {
+      var v = q.get(k) || saved[k];
+      return ids[k].indexOf(v) >= 0 ? v : null;
+    };
+    root.dataset.theme = pick('theme') || 'berlin';
+    root.dataset.accent = pick('accent') || 'blue';
+    root.dataset.mode = pick('mode') || (m && m('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     root.dataset.contrast = m && m('(prefers-contrast: more)').matches ? 'high' : 'standard';
   })();
 </script>
@@ -39,7 +56,7 @@ export const page = ({ file, title, description, body, buildInfo, landing = fals
 <link rel="stylesheet" href="assets/site.css">${landing ? '\n<link rel="stylesheet" href="assets/landing.css">' : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e6007a'/%3E%3C/svg%3E">
 </head>
-<body data-show="generated" data-view="single"${landing ? ' class="is-landing"' : ''}>
+<body data-show="generated" data-view="single">
 <header class="site-header"><div class="site-header-inner">
   <a class="brand" href="index.html"><span class="brand-dot"></span>Polkadot App colors</a>
   <nav class="site-nav">${PAGES.filter((p) => p.nav).map((p) => `<a href="${p.file}"${p.file === file ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('')}</nav>
@@ -53,11 +70,26 @@ ${body}
 </html>
 `;
 
+/** Controls that recolor the page itself, with a reveal. */
+const RECOLOR = new Set(['theme', 'mode', 'accent']);
+
+/** A segmented switch. `app.js` slides its one highlight to the pressed option. */
+export const seg = (name, options, cls = '') =>
+  `<div class="seg ${cls}" data-control="${name}"${RECOLOR.has(name) ? ' data-reveal' : ''}><span class="seg-hl" aria-hidden="true"></span>${options
+    .map(([value, inner, label]) => `<button type="button" data-value="${value}"${label ? ` aria-label="${esc(label)}"` : ''}>${inner}</button>`)
+    .join('')}</div>`;
+
+export const dot = (hex) => `<span class="dot" style="background:${hex}"></span>`;
+
 const segmented = (name, label, options) => `
-<div class="control"><span class="control-label">${label}</span>
-<div class="segmented" data-control="${name}">${options
-  .map(([value, text, dot]) => `<button type="button" data-value="${value}">${dot ? `<span class="chip-dot" style="background:${dot}"></span>` : ''}${esc(text)}</button>`)
-  .join('')}</div></div>`;
+<div class="control"><span class="control-label">${label}</span>${seg(
+  name,
+  options.map(([value, text, hex]) => [value, `${hex ? dot(hex) : ''}${esc(text)}`]),
+)}</div>`;
+
+/** The top of every page: a kicker, one line that says what the page is for, and a sentence or two. */
+export const pageHead = (kicker, title, lede) =>
+  `<header class="page-head"><p class="kicker">${kicker}</p><h1>${title}</h1><p class="lede">${lede}</p></header>`;
 
 /** The sticky control bar. `which` lists the controls a page needs. */
 export const controls = (config, which) => {

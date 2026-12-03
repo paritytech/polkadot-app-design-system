@@ -3,12 +3,14 @@
 import { contrast, composite, apca, parseHex } from './math.js';
 
 const KEYS = ['theme', 'mode', 'contrast', 'accent', 'palette', 'view', 'media'];
+// The palette the page itself wears; the shell sets it before the first paint.
+const WORN = ['theme', 'mode', 'accent'];
+const PREFS_KEY = 'polkadot-app-colors';
 const page = location.pathname.split('/').pop() || 'index.html';
 const root = document.documentElement;
 const DEFAULTS = {
   theme: 'berlin',
-  // The landing page starts in the system's mode, which the page shell has already set.
-  mode: page === 'index.html' ? root.dataset.mode : 'dark',
+  mode: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
   contrast: 'standard',
   accent: 'blue',
   palette: ['mockups.html', 'edges.html'].includes(page) ? 'compare' : 'generated',
@@ -17,11 +19,19 @@ const DEFAULTS = {
 };
 
 const params = new URLSearchParams(location.search);
-const state = Object.fromEntries(KEYS.map((k) => [k, params.get(k) ?? DEFAULTS[k]]));
+const state = Object.fromEntries(KEYS.map((k) => [k, WORN.includes(k) ? root.dataset[k] : (params.get(k) ?? DEFAULTS[k])]));
 // A control a page does not offer must not filter what it shows.
 const offered = new Set([...document.querySelectorAll('[data-control]')].map((c) => c.dataset.control));
-for (const k of KEYS) if (!offered.has(k)) state[k] = DEFAULTS[k];
+for (const k of KEYS) if (!offered.has(k) && !WORN.includes(k)) state[k] = DEFAULTS[k];
 if (!offered.has('palette')) state.palette = 'generated';
+
+const remember = () => {
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(Object.fromEntries(WORN.map((k) => [k, state[k]]))));
+  } catch {
+    // Private windows and blocked storage: the choice just isn't kept.
+  }
+};
 
 let data = null;
 export const dataReady = fetch('data/site.json')
@@ -52,12 +62,44 @@ const apply = () => {
     renderTokens();
     renderMatrix();
   }
+  placeHighlights();
   document.dispatchEvent(new CustomEvent('palettechange'));
+};
+
+// --- switches and whimsy -------------------------------------------------------
+
+/** Moves each switch's one highlight under its pressed option. */
+export const placeHighlights = () => {
+  for (const seg of document.querySelectorAll('.seg')) {
+    const on = seg.querySelector('[aria-pressed="true"]');
+    const hl = seg.querySelector('.seg-hl');
+    if (!hl) continue;
+    hl.hidden = !on;
+    if (!on) continue;
+    hl.style.width = `${on.offsetWidth}px`;
+    hl.style.height = `${on.offsetHeight}px`;
+    hl.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+  }
+};
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/** A short spring burst on something the user just changed. A new boop replaces a running one. */
+export const boop = (el, keyframes = { scale: [1, 1.14, 1] }, duration = 340) => {
+  if (calm.matches || !el) return;
+  el.boop?.cancel();
+  el.boop = el.animate(keyframes, { duration, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
+};
+
+// The brand's wheel turns a notch per theme change (see .brand-dot in site.css).
+let turns = 0;
+const turnWheel = () => {
+  turns += 1;
+  document.querySelector('.brand-dot').style.rotate = `${turns * 90}deg`;
 };
 
 // Controls marked data-reveal recolor the page with a circle that grows from
 // the press. A new press skips a running reveal, and clicks pass through it.
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const reveal = (button, e, update) => {
   if (!document.startViewTransition || calm.matches) return update();
   const box = button.getBoundingClientRect();
@@ -79,8 +121,11 @@ document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-control] button');
   if (!button) return;
   const control = button.closest('[data-control]');
-  if (state[control.dataset.control] === button.dataset.value) return;
-  state[control.dataset.control] = button.dataset.value;
+  const key = control.dataset.control;
+  if (state[key] === button.dataset.value) return;
+  state[key] = button.dataset.value;
+  if (WORN.includes(key)) remember();
+  if (key === 'theme') turnWheel();
   if (control.hasAttribute('data-reveal')) reveal(button, e, apply);
   else apply();
 });
@@ -169,3 +214,7 @@ function renderMatrix() {
 
 apply();
 dataReady.then(apply);
+addEventListener('resize', placeHighlights);
+document.fonts?.ready.then(placeHighlights);
+// Highlights slide only once they are in place, so nothing flies in from a corner.
+requestAnimationFrame(() => document.body.classList.add('ready'));

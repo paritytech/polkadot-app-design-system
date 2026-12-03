@@ -99,6 +99,12 @@
 
 /* --- base ------------------------------------------------------------------ */
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-boop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --display: Unbounded, Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
 *,
 *::before,
 *::after {
@@ -152,16 +158,23 @@ h3 {
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
+h1,
+h2 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
 h1 {
-  font-family: Unbounded, Inter, ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 2.2rem;
-  letter-spacing: -0.03em;
-  margin: 0 0 0.75rem;
+  font-weight: 800;
+  font-size: clamp(34px, 5.4vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin: 0 0 16px;
 }
 h2 {
-  font-size: 1.35rem;
-  margin: 2.5rem 0 0.75rem;
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 30px);
+  letter-spacing: -0.035em;
+  margin: 3.5rem 0 1rem;
 }
 h3 {
   font-size: 1.05rem;
@@ -173,8 +186,18 @@ p {
 }
 .lede {
   color: var(--fg-secondary);
-  font-size: 1.08rem;
-  max-width: 68ch;
+  font-size: 18px;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.kicker {
+  color: var(--fg-link);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.page-head {
+  padding: 36px 0 12px;
+  max-width: 820px;
 }
 .muted {
   color: var(--fg-secondary);
@@ -205,7 +228,7 @@ p {
   flex-wrap: wrap;
 }
 .brand {
-  font-family: Unbounded, Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--display);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--fg-primary);
@@ -233,10 +256,6 @@ p {
   border-radius: 8px;
   font-size: 0.92rem;
 }
-.site-nav a:hover {
-  color: var(--fg-primary);
-  background: var(--bg-fill-subtle);
-}
 .site-nav a[aria-current='page'] {
   color: var(--fg-primary);
   background: var(--bg-fill-medium);
@@ -245,7 +264,7 @@ p {
 main {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 32px 24px 96px;
+  padding: 8px 24px 120px;
 }
 
 .site-footer {
@@ -256,20 +275,25 @@ main {
   text-align: center;
 }
 
-/* --- controls -------------------------------------------------------------- */
+/* --- controls ----------------------------------------------------------------
+ * A floating bar of segmented switches. Each switch has one highlight that
+ * app.js slides to the pressed option. */
 
 .controls {
   position: sticky;
-  top: 56px;
+  top: 66px;
   z-index: 15;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 18px;
+  gap: 10px 20px;
   align-items: center;
-  padding: 12px 0;
-  margin-bottom: 20px;
-  background: var(--bg-surface-main);
-  border-bottom: 1px solid var(--stroke-primary);
+  padding: 10px 14px;
+  margin: 0 0 32px;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--bg-surface-container) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px var(--stroke-primary), 0 16px 40px -24px var(--shadow-soft);
 }
 .control {
   display: flex;
@@ -277,53 +301,85 @@ main {
   gap: 8px;
 }
 .control-label {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 13px;
   color: var(--fg-secondary);
 }
-.segmented {
+.seg {
+  position: relative;
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 3px;
   gap: 2px;
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--bg-action-tertiary);
 }
-.segmented button {
+.seg-hl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--bg-surface-container);
+  box-shadow: 0 1px 3px var(--shadow-soft);
+}
+.seg button {
+  position: relative;
   border: 0;
   background: transparent;
-  color: var(--fg-primary);
   font: inherit;
-  font-size: 0.86rem;
-  padding: 5px 11px;
-  border-radius: 8px;
-  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg-secondary);
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  cursor: pointer;
 }
-.segmented button:hover {
-  background: var(--bg-action-tertiary-hover);
+.seg button[aria-pressed='true'] {
+  color: var(--fg-primary);
 }
-.segmented button[aria-pressed='true'] {
-  background: var(--bg-surface-container);
-  box-shadow: 0 1px 2px var(--shadow-soft);
-  font-weight: 560;
+.seg.lg {
+  padding: 4px;
 }
-.chip-dot {
+.seg.lg button {
+  font-size: 15px;
+  padding: 10px 16px;
+  min-height: 44px;
+  gap: 8px;
+}
+.seg.icons button {
+  padding: 10px 13px;
+}
+.seg.icons svg {
+  width: 18px;
+  height: 18px;
+}
+.seg.nums button {
+  font-variant-numeric: tabular-nums;
+  padding-inline: 14px;
+}
+.dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   display: inline-block;
+  flex: none;
+  box-shadow: inset 0 0 0 1px var(--bg-fill-medium);
+}
+.seg.lg .dot {
+  width: 12px;
+  height: 12px;
 }
 
 /* --- cards, stats, tables -------------------------------------------------- */
 
 .card {
   background: var(--bg-surface-container);
-  border: 1px solid var(--stroke-primary);
-  border-radius: 16px;
-  padding: 20px;
+  box-shadow: inset 0 0 0 1px var(--stroke-primary);
+  border-radius: 24px;
+  padding: 22px;
 }
 .grid {
   display: grid;
@@ -340,15 +396,18 @@ main {
 }
 .stat {
   background: var(--bg-surface-container);
-  border: 1px solid var(--stroke-primary);
-  border-radius: 14px;
-  padding: 16px;
+  box-shadow: inset 0 0 0 1px var(--stroke-primary);
+  border-radius: 22px;
+  padding: 18px 20px;
 }
 .stat b {
   display: block;
-  font-size: 1.8rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
 }
 .stat span {
   color: var(--fg-secondary);
@@ -380,7 +439,7 @@ table.data th {
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--stroke-primary);
-  border-radius: 14px;
+  border-radius: 22px;
   background: var(--bg-surface-container);
 }
 .table-wrap table.data th {
@@ -433,8 +492,8 @@ table.data th {
 }
 
 .notice {
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 18px;
+  padding: 14px 18px;
   background: var(--bg-accent-container);
   color: var(--fg-on-accent-container);
   margin: 12px 0 20px;
@@ -1468,6 +1527,47 @@ body[data-view='all'] .view-single {
   margin: 4px 0;
 }
 
+/* --- motion -----------------------------------------------------------------
+ * Reduced motion first: nothing below runs unless motion is welcome. Nothing
+ * a press has to wait for, and a new press interrupts whatever is running. */
+
+/* A palette switch grows the new palette from the press (app.js). Clicks pass
+ * through the reveal to the page underneath. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.ready .seg-hl {
+    transition: transform 260ms var(--ease-out), width 260ms var(--ease-out), height 260ms var(--ease-out);
+  }
+  .seg button {
+    transition: transform 160ms var(--ease-out);
+  }
+  .seg button:active {
+    transform: scale(0.97);
+  }
+  /* The brand's wheel turns a notch each time the theme changes. */
+  .brand-dot {
+    transition: rotate 700ms var(--ease-boop);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .seg button:hover,
+  .site-nav a:hover {
+    color: var(--fg-primary);
+  }
+  .site-nav a:hover {
+    background: var(--bg-fill-subtle);
+  }
+}
+
 @media (max-width: 720px) {
   main {
     padding: 20px 16px 64px;
@@ -1482,7 +1582,7 @@ body[data-view='all'] .view-single {
   .frames {
     gap: 16px;
   }
-  .segmented,
+  .seg,
   .control {
     flex-wrap: wrap;
   }

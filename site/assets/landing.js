@@ -1,7 +1,7 @@
 // The landing page's live parts: tone ladders and seeds for the chosen theme,
-// measured ratios, the contrast lab, and the sliding highlight of each switch.
+// measured ratios, and the contrast lab.
 
-import { dataReady } from './app.js';
+import { boop, dataReady, placeHighlights } from './app.js';
 import { contrast, solve } from './math.js';
 
 const root = document.documentElement;
@@ -22,15 +22,23 @@ const paintLadder = (el, C, H) => {
 
 // --- the chosen theme ----------------------------------------------------------
 
-const seedDot = (label, hex) => `<span class="l-seed"><i style="background:${hex}"></i>${label}</span>`;
-
 const renderTheme = () => {
   const { theme, mode, contrast: level, accent } = root.dataset;
   const t = seeds.themes[theme];
   paintLadder($('l-hero-ladder'), t.primary[0], t.primary[1]);
   $('l-hero-caption').textContent = `${t.name}'s primary seed, from tone 0 to 100.`;
-  $('l-seeds-view').innerHTML =
-    seedDot('Neutral', t.neutral[2]) + seedDot('Primary', t.primary[2]) + seedDot('Accent', seeds.accents[accent].seed[2]);
+
+  // A seed that changed lands with a little squash, one after another.
+  const hexes = { neutral: t.neutral[2], primary: t.primary[2], accent: seeds.accents[accent].seed[2] };
+  let landed = 0;
+  for (const el of document.querySelectorAll('[data-seed]')) {
+    const hex = hexes[el.dataset.seed];
+    if (el.dataset.hex === hex) continue;
+    const first = !el.dataset.hex;
+    el.dataset.hex = hex;
+    el.style.background = hex;
+    if (!first) setTimeout(() => boop(el, { scale: [1, 1.18, 0.96, 1] }, 420), 50 * landed++);
+  }
 
   const tokens = data?.detail[`${theme}-${mode}-${level}-${accent}`];
   if (!tokens) return;
@@ -45,6 +53,7 @@ const renderTheme = () => {
 
 const LAB = { bg: 0.035, fg: 0.16 };
 let gap = 51;
+let verdict = null;
 
 const renderLab = () => {
   const hue = +$('l-hue').value;
@@ -59,11 +68,15 @@ const renderLab = () => {
   const sample = $('l-lab-sample');
   sample.style.background = bg;
   sample.style.color = fg;
+  $('l-hue').style.setProperty('--thumb', fg);
   $('l-lab-ratio').textContent = `${ratio.toFixed(2)}:1`;
-  const badge = $('l-lab-badge');
   const [cls, text] = ratio >= 4.5 ? ['pass', 'Text passes'] : ratio >= 3 ? ['warn', 'Icons only'] : ['fail', 'Fails'];
+  const badge = $('l-lab-badge');
   badge.className = `badge ${cls}`;
   badge.textContent = text;
+  // The verdict boops when it flips, not on every step of the slider.
+  if (verdict && verdict !== cls) boop(badge);
+  verdict = cls;
   $('l-lab-tones').textContent = `Text at tone ${fgTone}, background at ${bgTone}`;
 
   const ladder = $('l-lab-ladder');
@@ -88,27 +101,10 @@ $('l-gap').addEventListener('click', (e) => {
   renderLab();
 });
 
-// --- switches: one highlight that slides to the chosen option ---------------------
+// The one easter egg: the zero shakes its head when poked. Nothing fails.
+$('l-zero').addEventListener('click', (e) => boop(e.currentTarget, { rotate: ['0deg', '-9deg', '7deg', '-4deg', '0deg'] }, 520));
 
-const placeHighlights = () => {
-  for (const seg of document.querySelectorAll('.l-seg')) {
-    const on = seg.querySelector('[aria-pressed="true"]');
-    const hl = seg.querySelector('.l-seg-hl');
-    if (!on || !hl) continue;
-    hl.style.width = `${on.offsetWidth}px`;
-    hl.style.height = `${on.offsetHeight}px`;
-    hl.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
-  }
-};
-
-const update = () => {
-  renderTheme();
-  placeHighlights();
-};
-
-document.addEventListener('palettechange', update);
-addEventListener('resize', placeHighlights);
-document.fonts?.ready.then(placeHighlights);
+document.addEventListener('palettechange', renderTheme);
 dataReady.then((d) => {
   data = d;
   renderTheme();
@@ -116,6 +112,5 @@ dataReady.then((d) => {
 
 hueTrack();
 renderLab();
-update();
-// Only slide once the first position is set, so nothing animates in from the corner.
-requestAnimationFrame(() => document.body.classList.add('l-ready'));
+renderTheme();
+placeHighlights();

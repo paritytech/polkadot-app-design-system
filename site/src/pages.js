@@ -1,7 +1,7 @@
 // Page bodies. Each takes the build context and returns HTML.
 
 import { marked } from 'marked';
-import { controls, esc } from './layout.js';
+import { controls, esc, pageHead } from './layout.js';
 import { SCREENS, MEDIA, phone, icon, mediaUrl } from './screens.js';
 import { contrast, contrastOfToneGap, solve, tone } from '../../lib/color/math.js';
 import { paletteId } from '../../lib/color/generate.js';
@@ -40,8 +40,7 @@ export const mockups = (ctx) => {
     return `<section id="${s.id}"><h2>${s.name}</h2><div class="frames view-single">${single}</div><div class="frames view-all">${all}</div></section>`;
   };
   return `
-<h1>Mockups</h1>
-<p class="lede">Screens from the app, built only from palette roles. In "Today" mode each slot uses the token the Android app uses for it today (from the audit), so you see today's real problems, such as the dark play button on a dark disc in light themes.</p>
+${pageHead('Mockups', 'The app, in every palette.', "Real screens, built only from roles. “Today” gives each slot the token the Android app uses for it now, so today's problems show, like the dark play button on a dark disc.")}
 ${controls(ctx.config, [['theme'], ['mode'], ['contrast'], ['accent'], ['palette'], ['view'], ['media', mediaOptions]])}
 ${SCREENS.map(screenSection).join('\n')}`;
 };
@@ -147,7 +146,7 @@ ${THEME_MODES(config)
       </div>`,
       )
       .join('');
-    return `<div class="card" style="margin-bottom:12px"><div class="tile-row" style="justify-content:space-between"><b><span class="chip-dot" style="background:${a.hex}"></span> ${esc(a.name)}</b>${a.vetted ? '<span class="badge pass">vetted</span>' : '<span class="badge warn">probe: not shipped</span>'}</div>
+    return `<div class="card" style="margin-bottom:12px"><div class="tile-row" style="justify-content:space-between"><b><span class="dot" style="background:${a.hex}"></span> ${esc(a.name)}</b>${a.vetted ? '<span class="badge pass">vetted</span>' : '<span class="badge warn">probe: not shipped</span>'}</div>
     <div class="frames" style="margin-top:10px">${tiles}</div>
     ${warnings.size ? `<ul class="warn-list">${[...warnings].map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : '<p class="muted" style="margin:8px 0 0;font-size:.86rem">No warnings.</p>'}</div>`;
   });
@@ -201,8 +200,7 @@ ${accentRows.join('')}</section>`);
     .join('')}</div></section>`);
 
   return `
-<h1>Edge cases</h1>
-<p class="lede">The places where the audit found the palette breaking, rendered in every theme. Each case says what could go wrong.</p>
+${pageHead('Edge cases', 'Where palettes break.', "The spots where the audit found today's palette failing, in every theme. Each one says what could go wrong.")}
 ${controls(config, [['contrast'], ['accent'], ['palette']])}
 ${sections.join('\n')}`;
 };
@@ -230,8 +228,7 @@ export const tokens = (ctx) => {
     )
     .join('');
   return `
-<h1>Tokens</h1>
-<p class="lede">Every role with its value, tone and derivation for the palette you pick. "Derivation" says exactly how the generator computed the color.</p>
+${pageHead('Tokens', 'Every role, every value.', "Each role's hex, tone and how the generator got there, for the palette you pick.")}
 ${controls(config, [['theme'], ['mode'], ['contrast'], ['accent'], ['palette', [['generated', 'Generated'], ['today', 'Today']]]])}
 <div id="tokens-table" class="table-wrap"><p style="padding:16px">Loading…</p></div>
 <h2>All themes at a glance</h2>
@@ -242,8 +239,7 @@ ${controls(config, [['theme'], ['mode'], ['contrast'], ['accent'], ['palette', [
 // --- matrix --------------------------------------------------------------------
 
 export const matrix = (ctx) => `
-<h1>Pairing matrix</h1>
-<p class="lede">Which foreground may sit on which background, and the contrast each pair must reach. A pair that is not listed is not allowed. Pick "Today" to run the same rules on today's palette.</p>
+${pageHead('Pairing matrix', 'What may sit on what.', "Which text and icons may go on which surface, and the contrast each pair must reach. A pair that isn't listed isn't allowed. “Today” runs the same rules on today's palette.")}
 ${controls(ctx.config, [['theme'], ['mode'], ['contrast'], ['accent'], ['palette', [['generated', 'Generated'], ['today', 'Today']]]])}
 <div id="matrix"><p>Loading…</p></div>`;
 
@@ -280,8 +276,7 @@ export const seeds = (ctx) => {
     ['Blue', '#0000ff'],
   ];
   return `
-<h1>Seeds and tones</h1>
-<p class="lede">A seed supplies a hue and a chroma. A role picks a tone. The generator finds the color with exactly that tone, keeping the hue and as much chroma as fits in sRGB.</p>
+${pageHead('Seeds and tones', 'A hue, a chroma, a tone.', 'A seed brings a hue and a chroma. A role picks a tone. The generator finds the color at exactly that tone, keeping the hue and as much chroma as fits in sRGB.')}
 <h2>Why tone</h2>
 <p>WCAG contrast depends only on relative luminance, and tone (CIELAB L*) is a function of luminance alone. So a gap in tone guarantees a minimum contrast whatever the hue. The worst case for each gap:</p>
 <div class="table-wrap" style="max-width:520px"><table class="data"><thead><tr><th>Tone gap</th><th>Worst-case contrast</th><th>Enough for</th></tr></thead><tbody>
@@ -347,8 +342,7 @@ ${fails.length ? `<div class="table-wrap"><table class="data"><thead><tr><th>For
     .join('');
   const newRoles = Object.keys(config.roles).filter((n) => !Object.values(ctx.comparison[0].before.tokens).length || !(n in ctx.comparison[0].before.tokens));
   return `
-<h1>Today vs generated</h1>
-<p class="lede">The same pairing rules applied to today's hand-picked palette (from <code>source/</code>) and to the generated palette that would replace it. This is the page to review before the apps switch over.</p>
+${pageHead('Today vs generated', 'Before and after.', "The same rules on today's hand-picked palette, from <code>source/</code>, and on the generated one that would replace it. Review this before the apps switch.")}
 <div class="table-wrap"><table class="data"><thead><tr><th>Today's theme</th><th>Generated as</th><th>Pairs checked</th><th>Failing today</th><th>Failing generated</th></tr></thead><tbody>${summary}</tbody></table></div>
 <p class="muted" style="margin-top:10px">Pairs that use roles today's palette lacks are skipped. The generated palette adds ${newRoles.length} roles: ${newRoles.map((n) => `<code>${n}</code>`).join(', ')}.</p>
 ${perTheme}`;
@@ -366,8 +360,7 @@ export const rules = (ctx, rulesMd) => {
     })
     .join('');
   return `
-<h1>Rules</h1>
-<p class="lede">How to use the roles. The table below is generated from <code>color/pairing.json</code>, the same file CI tests against, so it cannot drift from what is enforced.</p>
+${pageHead('Rules', 'Which role goes where.', "How to use the roles. The matrix below comes from <code>color/pairing.json</code>, the file CI tests against, so it can't drift from what's enforced.")}
 <h2>Pairing matrix</h2>
 <div class="table-wrap"><table class="data"><thead><tr><th>Rule</th><th>Background</th><th>Allowed foregrounds</th><th>Minimum</th></tr></thead><tbody>${table}</tbody></table></div>
 <div class="prose">${marked.parse(rulesMd.replace(/^# .*\n/, ''))}</div>`;
@@ -384,8 +377,7 @@ export const downloads = (ctx, files) => {
     `<div class="dl-item"><div><b>${title}</b><div class="muted" style="font-size:.9rem">${text}</div></div><a class="m-btn tertiary" href="downloads/${file}" download>${icon('download', 'sm')} ${file.split('/').pop()} · ${size(file)}</a></div>`;
   const figma = ctx.collections.map((c) => item(esc(c.name), `${c.modes.map((m) => m.name).join(', ')}. ${c.modes[0].names.length} variables.`, `figma/${c.slug}.zip`)).join('');
   return `
-<h1>Downloads</h1>
-<p class="lede">Every file is built from the same commit as this site. Nothing here is edited by hand.</p>
+${pageHead('Downloads', 'Everything, built.', 'Every file comes from the same commit as this site. Nothing here is edited by hand.')}
 
 <h2>Figma</h2>
 <p>Two ways to get the palette into Figma. Both work on every plan.</p>

@@ -2,7 +2,7 @@
 // recolors does so through the palette's custom properties; assets/landing.js
 // adds the live parts (tone ladders, the contrast lab, measured ratios).
 
-import { esc } from './layout.js';
+import { esc, seg, dot } from './layout.js';
 import { SCREENS, phone, icon } from './screens.js';
 import { contrastOfToneGap } from '../../lib/color/math.js';
 
@@ -13,13 +13,6 @@ const render = (id) => (screen(id).media ? screen(id).render('snow') : screen(id
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-
-const seg = (control, options, cls = '') =>
-  `<div class="l-seg ${cls}" data-control="${control}" data-reveal><span class="l-seg-hl" aria-hidden="true"></span>${options
-    .map(([value, inner, label]) => `<button type="button" data-value="${value}"${label ? ` aria-label="${esc(label)}"` : ''}>${inner}</button>`)
-    .join('')}</div>`;
-
-const dot = (hex) => `<span class="l-dot" style="background:${hex}"></span>`;
 
 const ladder = (id) => `<div class="l-ladder" id="${id}" aria-hidden="true">${Array.from({ length: 11 }, (_, i) => `<span><i>${i * 10}</i></span>`).join('')}</div>`;
 
@@ -55,8 +48,8 @@ export const landing = (ctx) => {
       <h1 class="l-display l-rise">Every color,<br>computed.</h1>
       <p class="l-lede l-rise">A few seed colors and one table of tones make every color in the Polkadot App. Each pair is checked for contrast before it ships.</p>
       <div class="l-switch l-rise">
-        ${seg('theme', themes.map(([id, t]) => [id, `${dot(t.primary.hex)}${esc(t.name)}`]))}
-        ${seg('mode', [['light', SUN, 'Light'], ['dark', MOON, 'Dark']], 'icons')}
+        ${seg('theme', themes.map(([id, t]) => [id, `${dot(t.primary.hex)}${esc(t.name)}`]), 'lg')}
+        ${seg('mode', [['light', SUN, 'Light'], ['dark', MOON, 'Dark']], 'lg icons')}
       </div>
       <div class="l-rise">
         ${ladder('l-hero-ladder')}
@@ -74,7 +67,7 @@ export const landing = (ctx) => {
 <section class="l-answer">
   <div class="l-wrap l-answer-grid">
     <div class="l-score">
-      <b class="l-big">${failures}</b>
+      <b class="l-big" id="l-zero">${failures}</b>
       <span>failing contrast checks in ${vetted.length} generated palettes</span>
     </div>
     <div class="l-score today">
@@ -107,7 +100,7 @@ export const landing = (ctx) => {
       <label class="l-range"><span>Hue</span><input type="range" id="l-hue" min="0" max="359" value="300"></label>
       <label class="l-range"><span>Background tone</span><input type="range" id="l-bg" min="51" max="100" value="95"></label>
       <div class="l-range"><span>Tone gap</span>
-        <div class="l-seg small" id="l-gap"><span class="l-seg-hl" aria-hidden="true"></span>${[30, 40, 51].map((g) => `<button type="button" data-value="${g}" aria-pressed="${g === 51}">${g}</button>`).join('')}</div>
+        <div class="seg nums" id="l-gap"><span class="seg-hl" aria-hidden="true"></span>${[30, 40, 51].map((g) => `<button type="button" data-value="${g}" aria-pressed="${g === 51}">${g}</button>`).join('')}</div>
       </div>
       ${ladder('l-lab-ladder')}
     </div>
@@ -123,7 +116,7 @@ export const landing = (ctx) => {
         <span class="l-step-n">1</span>
         <h3>Seeds</h3>
         <p>A theme is two seeds: a neutral for surfaces and a primary for its main action. Accents and status colors are seeds too. A seed brings a hue and a chroma, nothing more.</p>
-        <div class="l-seeds" id="l-seeds-view"></div>
+        <div class="l-seeds">${["Neutral", "Primary", "Accent"].map((n) => `<span class="l-seed"><i data-seed="${n.toLowerCase()}"></i>${n}</span>`).join("")}</div>
       </div>
       <div class="l-step">
         <span class="l-step-n">2</span>
@@ -184,7 +177,7 @@ export const landing = (ctx) => {
       <p class="l-kicker">Accents</p>
       <h2 class="l-h2">Any accent, measured again.</h2>
       <p class="l-sub">Accents are seeds too. Swap one in and the links, switches, badges and focus rings are regenerated and checked against every surface.</p>
-      ${seg('accent', accents.map(([id, a]) => [id, `${dot(a.hex)}${esc(a.name)}`]))}
+      ${seg('accent', accents.map(([id, a]) => [id, `${dot(a.hex)}${esc(a.name)}`]), 'lg')}
     </div>
     <div class="l-accent-phones">
       <div class="l-mode-phone">${phone({}, render('forms'), { follow: 'theme mode accent' })}</div>
