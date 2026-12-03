@@ -18,46 +18,6 @@ const badge = (ok, text) => `<span class="badge ${ok ? 'pass' : 'fail'}">${text}
 const sw = (hex) => `<span class="swatch" style="--c:${hex}"></span>`;
 const mediaOptions = Object.entries(MEDIA);
 
-// --- overview ------------------------------------------------------------------
-
-export const overview = (ctx) => {
-  const vetted = ctx.results.filter((r) => r.vetted);
-  const checks = vetted.reduce((n, r) => n + r.checks.pairs.length + r.checks.separation.length, 0);
-  const failures = vetted.reduce((n, r) => n + r.checks.failures, 0);
-  const todayFailures = ctx.comparison.reduce((n, c) => n + c.pairs.filter((p) => !p.before.pass).length, 0);
-  const gaps = [30, 40, 51, 60].map((g) => [g, contrastOfToneGap(g)]);
-  return `
-<h1>Polkadot App colors</h1>
-<p class="lede">Every color in the Polkadot App, computed from a few seed colors and one table of tones, then checked for contrast before it ships. Nobody picks the final values by hand, in code or in Figma.</p>
-<div class="notice"><b>Preview.</b> The Android and iOS apps still ship today's hand-picked palette. This site shows the generated one next to it. Switching the apps over is phase 4 of the <a href="https://github.com/paritytech/polkadot-app-design-system/blob/main/docs/color-system/PLAN.md">plan</a> and waits for design sign-off.</div>
-<div class="stats">
-  <div class="stat"><b>${vetted.length}</b><span>palettes: ${Object.keys(ctx.config.seeds.themes).length} themes × light/dark × 2 contrast levels × ${vetted.length / 16} accents</span></div>
-  <div class="stat"><b>${checks.toLocaleString('en')}</b><span>contrast and separation checks</span></div>
-  <div class="stat"><b>${failures}</b><span>failing checks in the generated palettes</span></div>
-  <div class="stat"><b>${todayFailures}</b><span>of the same checks fail in today's ${ctx.comparison.length} themes</span></div>
-</div>
-${controls(ctx.config, [['contrast'], ['accent']])}
-<div class="frames overview">
-${['dark', 'light'].flatMap((mode) => Object.keys(ctx.config.seeds.themes).map((theme) => ({ theme, mode })))
-  .map(
-    (c) => `<div class="frame-col"><div class="zoom-50">${phone({ ...c }, SCREENS[1].render('snow'), { follow: 'contrast accent' })}</div><div class="frame-caption">${label(ctx, c)}${ctx.config.seeds.themes[c.theme].today?.[c.mode] ? '' : ' <span class="badge na">new</span>'}</div></div>`,
-  )
-  .join('')}
-</div>
-<h2>How it works</h2>
-<div class="grid grid-3">
-  <div class="card"><h3 style="margin-top:0">1 · Seeds</h3><p>A theme is a neutral seed (backgrounds, text) and a primary seed (its main action color). Accents and status colors are seeds too. A seed only supplies a hue and a chroma.</p><a href="seeds.html">Seeds and tones →</a></div>
-  <div class="card"><h3 style="margin-top:0">2 · Tones</h3><p>Every role is a tone (CIELAB L*) per mode. Contrast depends only on tone, so a tone gap guarantees contrast for any hue: ${gaps.map(([g, c]) => `${g} → ${fmt(c)}:1`).join(', ')}.</p><a href="tokens.html">All tokens →</a></div>
-  <div class="card"><h3 style="margin-top:0">3 · Checks</h3><p>The pairing matrix lists which foreground may sit on which background. CI measures every pair, on the final hex values, in every theme, mode, contrast level and accent.</p><a href="matrix.html">Pairing matrix →</a></div>
-</div>
-<h2>Look closer</h2>
-<div class="grid grid-3">
-  <a class="card" href="mockups.html" style="text-decoration:none;color:inherit"><h3 style="margin-top:0">Mockups</h3><p class="muted">Seven app screens in every theme. Switch to "Side by side" to see today's palette, used the way the app uses it today, next to the generated one.</p></a>
-  <a class="card" href="edges.html" style="text-decoration:none;color:inherit"><h3 style="margin-top:0">Edge cases</h3><p class="muted">Controls over white and black photos, status colors in outgoing bubbles, accents that clash with error red, long text.</p></a>
-  <a class="card" href="downloads.html" style="text-decoration:none;color:inherit"><h3 style="margin-top:0">Downloads</h3><p class="muted">Figma variables to import, a Figma plugin, CSS, DTCG JSON and a flat palette.json.</p></a>
-</div>`;
-};
-
 // --- mockups -----------------------------------------------------------------
 
 export const mockups = (ctx) => {

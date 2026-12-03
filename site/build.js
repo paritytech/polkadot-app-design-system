@@ -9,6 +9,7 @@ import { execSync } from 'node:child_process';
 import { buildColor, ROOT } from '../lib/color/build.js';
 import { derivation } from '../lib/color/emit.js';
 import { page, PAGES } from './src/layout.js';
+import { landing } from './src/landing.js';
 import * as pages from './src/pages.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -101,7 +102,7 @@ export const buildSite = () => {
   const downloadSizes = Object.fromEntries(files(run.outDir).map((f) => [relative(run.outDir, f), statSync(f).size]));
   const rulesMd = readFileSync(join(ROOT, 'docs', 'color-system', 'RULES.md'), 'utf8');
   const bodies = {
-    'index.html': ['Overview', 'Every color in the Polkadot App, generated from seeds and checked for contrast.', pages.overview(ctx)],
+    'index.html': ['Overview', 'Every color in the Polkadot App, generated from seeds and checked for contrast.', landing(ctx)],
     'mockups.html': ['Mockups', 'App screens in every theme, today and generated.', pages.mockups(ctx)],
     'edges.html': ['Edge cases', 'Where palettes break, rendered in every theme.', pages.edges(ctx)],
     'tokens.html': ['Tokens', 'Every role with its value, tone and derivation.', pages.tokens(ctx)],
@@ -114,7 +115,7 @@ export const buildSite = () => {
   const info = buildInfo();
   for (const { file } of PAGES) {
     const [title, description, body] = bodies[file];
-    write(join(DIST, file), page({ file, title, description, body, buildInfo: info }));
+    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, landing: file === 'index.html' }));
   }
   return { run, dist: DIST };
 };

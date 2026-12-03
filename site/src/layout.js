@@ -1,13 +1,13 @@
 // Page shell, navigation and the control bar.
 
 export const PAGES = [
-  { file: 'index.html', nav: 'Overview' },
+  { file: 'index.html', nav: null },
   { file: 'mockups.html', nav: 'Mockups' },
   { file: 'edges.html', nav: 'Edge cases' },
   { file: 'tokens.html', nav: 'Tokens' },
-  { file: 'matrix.html', nav: 'Pairing matrix' },
-  { file: 'seeds.html', nav: 'Seeds and tones' },
-  { file: 'diff.html', nav: 'Today vs generated' },
+  { file: 'matrix.html', nav: 'Matrix' },
+  { file: 'seeds.html', nav: 'Seeds' },
+  { file: 'diff.html', nav: 'Today vs new' },
   { file: 'rules.html', nav: 'Rules' },
   { file: 'downloads.html', nav: 'Downloads' },
 ];
@@ -15,12 +15,12 @@ export const PAGES = [
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-export const page = ({ file, title, description, body, buildInfo }) => `<!doctype html>
-<html lang="en" data-theme="berlin" data-mode="light" data-contrast="standard" data-accent="blue" data-palette="generated">
+export const page = ({ file, title, description, body, buildInfo, landing = false }) => `<!doctype html>
+<html lang="en" data-theme="berlin" data-mode="light" data-contrast="standard" data-accent="blue" data-palette="generated"${landing ? ' data-follow="theme mode accent"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Polkadot App colors</title>
+<title>${landing ? '' : `${esc(title)} · `}Polkadot App colors</title>
 <meta name="description" content="${esc(description)}">
 <script>
   // The page chrome uses the generated Berlin palette and follows the system's mode and contrast.
@@ -33,22 +33,22 @@ export const page = ({ file, title, description, body, buildInfo }) => `<!doctyp
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="colors.css">
 <link rel="stylesheet" href="today.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css">${landing ? '\n<link rel="stylesheet" href="assets/landing.css">' : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e6007a'/%3E%3C/svg%3E">
 </head>
-<body data-show="generated" data-view="single">
+<body data-show="generated" data-view="single"${landing ? ' class="is-landing"' : ''}>
 <header class="site-header"><div class="site-header-inner">
   <a class="brand" href="index.html"><span class="brand-dot"></span>Polkadot App colors</a>
-  <nav class="site-nav">${PAGES.map((p) => `<a href="${p.file}"${p.file === file ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('')}</nav>
+  <nav class="site-nav">${PAGES.filter((p) => p.nav).map((p) => `<a href="${p.file}"${p.file === file ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('')}</nav>
 </div></header>
-<main>
+<main${landing ? ' class="landing"' : ''}>
 ${body}
 </main>
 <footer class="site-footer">Built from <code>${esc(buildInfo)}</code> of <a href="https://github.com/paritytech/polkadot-app-design-system">paritytech/polkadot-app-design-system</a>. Every color on this page comes from the generated palette.</footer>
-<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/app.js"></script>${landing ? '\n<script type="module" src="assets/landing.js"></script>' : ''}
 </body>
 </html>
 `;

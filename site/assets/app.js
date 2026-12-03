@@ -4,9 +4,11 @@ import { contrast, composite, apca, parseHex } from './math.js';
 
 const KEYS = ['theme', 'mode', 'contrast', 'accent', 'palette', 'view', 'media'];
 const page = location.pathname.split('/').pop() || 'index.html';
+const root = document.documentElement;
 const DEFAULTS = {
   theme: 'berlin',
-  mode: 'dark',
+  // The landing page starts in the system's mode, which the page shell has already set.
+  mode: page === 'index.html' ? root.dataset.mode : 'dark',
   contrast: 'standard',
   accent: 'blue',
   palette: ['mockups.html', 'edges.html'].includes(page) ? 'compare' : 'generated',
@@ -22,7 +24,7 @@ for (const k of KEYS) if (!offered.has(k)) state[k] = DEFAULTS[k];
 if (!offered.has('palette')) state.palette = 'generated';
 
 let data = null;
-const dataReady = fetch('data/site.json')
+export const dataReady = fetch('data/site.json')
   .then((r) => r.json())
   .then((d) => (data = d));
 
@@ -50,14 +52,44 @@ const apply = () => {
     renderTokens();
     renderMatrix();
   }
+  document.dispatchEvent(new CustomEvent('palettechange'));
+};
+
+// Controls marked data-reveal recolor the page with a circle that grows from
+// the press. A new press skips a running reveal, and clicks pass through it.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const reveal = (button, e, update) => {
+  if (!document.startViewTransition || calm.matches) return update();
+  const box = button.getBoundingClientRect();
+  const x = e.detail ? e.clientX : box.left + box.width / 2;
+  const y = e.detail ? e.clientY : box.top + box.height / 2;
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const transition = document.startViewTransition(update);
+  transition.ready
+    .then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' },
+      ),
+    )
+    .catch(() => {});
 };
 
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-control] button');
   if (!button) return;
-  state[button.closest('[data-control]').dataset.control] = button.dataset.value;
-  apply();
+  const control = button.closest('[data-control]');
+  if (state[control.dataset.control] === button.dataset.value) return;
+  state[control.dataset.control] = button.dataset.value;
+  if (control.hasAttribute('data-reveal')) reveal(button, e, apply);
+  else apply();
 });
+
+// The header is clear at the top and turns into a material once the page scrolls.
+const header = document.querySelector('.site-header');
+const onScroll = () => header.toggleAttribute('data-scrolled', scrollY > 4);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 // --- data pages -----------------------------------------------------------------
 
