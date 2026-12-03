@@ -105,6 +105,10 @@
   --text: Inter, 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: Unbounded, 'Unbounded Fallback', Inter, 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
   --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Side padding that also clears the notch in landscape (viewport-fit=cover). */
+  --gutter: 24px;
+  --pad-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --pad-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 /* Local fonts sized to the web fonts' metrics, so nothing reflows when the
@@ -177,9 +181,6 @@ body {
 a {
   color: var(--fg-link);
 }
-a:hover {
-  color: var(--fg-link-hover);
-}
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
@@ -193,6 +194,10 @@ a:hover {
 }
 html {
   -webkit-tap-highlight-color: transparent;
+}
+/* Taps fire at once: nothing here double-tap-zooms. */
+:where(button, a, label, [role='button']) {
+  touch-action: manipulation;
 }
 
 code,
@@ -269,7 +274,7 @@ p {
 .site-header-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--pad-right) 0 var(--pad-left);
   display: flex;
   align-items: center;
   gap: 24px;
@@ -313,14 +318,14 @@ p {
 main {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 8px 24px 120px;
+  padding: 8px var(--pad-right) 120px var(--pad-left);
 }
 
 .site-footer {
   border-top: 1px solid var(--stroke-primary);
   color: var(--fg-secondary);
   font-size: 0.85rem;
-  padding: 24px;
+  padding: 24px var(--pad-right) calc(24px + env(safe-area-inset-bottom, 0px)) var(--pad-left);
   text-align: center;
 }
 
@@ -492,6 +497,7 @@ table.data th {
 }
 .table-wrap {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--stroke-primary);
   border-radius: 22px;
   background: var(--bg-surface-container);
@@ -1601,6 +1607,11 @@ body[data-view='all'] .view-single {
   mix-blend-mode: normal;
 }
 
+/* Press feedback lands with the finger, for links that act as controls. */
+.site-nav a:active {
+  background: var(--bg-fill-medium);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   body.ready .seg-hl {
     transition: transform 260ms var(--ease-out), width 260ms var(--ease-out), height 260ms var(--ease-out);
@@ -1618,6 +1629,9 @@ body[data-view='all'] .view-single {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--fg-link-hover);
+  }
   .seg button:hover,
   .site-nav a:hover {
     color: var(--fg-primary);
@@ -1628,11 +1642,16 @@ body[data-view='all'] .view-single {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
   main {
-    padding: 20px 16px 64px;
+    padding-top: 20px;
+    padding-bottom: 64px;
   }
   .site-header-inner {
-    padding: 8px 16px 4px;
+    padding-top: 8px;
+    padding-bottom: 4px;
     gap: 2px;
   }
   /* One line that scrolls sideways, so the sticky header stays short. */
@@ -1640,9 +1659,10 @@ body[data-view='all'] .view-single {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    margin: 0 -16px;
-    padding: 0 10px 4px;
-    width: calc(100% + 32px);
+    margin: 0 calc(-1 * var(--pad-right)) 0 calc(-1 * var(--pad-left));
+    padding: 0 calc(var(--pad-right) - 6px) 4px calc(var(--pad-left) - 6px);
+    width: calc(100% + var(--pad-left) + var(--pad-right));
+    overscroll-behavior-x: contain;
   }
   .site-nav::-webkit-scrollbar {
     display: none;

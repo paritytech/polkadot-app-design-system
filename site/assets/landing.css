@@ -9,7 +9,7 @@ main.landing {
 .l-wrap {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--pad-right) 0 var(--pad-left);
 }
 
 /* --- type ------------------------------------------------------------------ */
@@ -74,9 +74,6 @@ main.landing {
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-}
-.l-pill:hover {
-  color: var(--fg-on-accent-container);
 }
 .l-pill span {
   font-weight: 400;
@@ -552,9 +549,6 @@ main.landing {
   color: var(--fg-primary);
   text-decoration: none;
 }
-.l-tile:hover {
-  color: var(--fg-primary);
-}
 .l-tile b {
   font-family: var(--display);
   font-size: 30px;
@@ -598,6 +592,9 @@ main.landing {
   border-bottom: 1px solid var(--stroke-primary);
   color: var(--fg-primary);
   text-decoration: none;
+}
+.l-more a:active {
+  background: var(--bg-fill-subtle);
 }
 .l-more b {
   font-size: 18px;
@@ -726,9 +723,6 @@ main.landing {
 }
 
 @media (max-width: 600px) {
-  .l-wrap {
-    padding: 0 16px;
-  }
   .l-hero {
     padding: 16px 0 40px;
   }
@@ -764,6 +758,7 @@ main.landing {
   .l-switch .seg[data-control='theme'] {
     max-width: 100%;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
   .l-switch .seg[data-control='theme']::-webkit-scrollbar {
@@ -778,6 +773,7 @@ main.landing {
     grid-auto-flow: column;
     grid-auto-columns: 78%;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     padding: 6px;
     margin: 34px -6px 0;

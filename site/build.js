@@ -117,13 +117,15 @@ export const buildSite = ({ root = ROOT, dist: DIST = join(HERE, 'dist'), outDir
     'downloads.html': ['Downloads', 'Figma variables, CSS and tokens.', pages.downloads(ctx, downloadSizes)],
   };
   const info = buildInfo();
+  // The browser chrome's color before the page's own palette is known: Berlin's page background.
+  const themeColors = Object.fromEntries(['light', 'dark'].map((m) => [m, detail[`berlin-${m}-standard-blue`]['bg.surface.main'][0]]));
   const ids = {
     theme: Object.keys(config.seeds.themes),
     accent: Object.entries(config.seeds.accents).filter(([, a]) => a.vetted).map(([id]) => id),
   };
   for (const { file } of PAGES) {
     const [title, description, body] = bodies[file];
-    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, ids, dataset, landing: file === 'index.html' }));
+    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, ids, themeColors, dataset, landing: file === 'index.html' }));
   }
   return { run, dist: DIST };
 };

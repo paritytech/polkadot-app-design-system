@@ -64,7 +64,18 @@ const apply = () => {
     renderMatrix();
   }
   placeHighlights();
+  paintChrome();
   document.dispatchEvent(new CustomEvent('palettechange'));
+};
+
+/** The status bar and browser chrome take the page's own background, in whatever palette it wears. */
+const paintChrome = () => {
+  const color = getComputedStyle(root).getPropertyValue('--bg-surface-main').trim();
+  if (!color) return;
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.removeAttribute('media');
+    meta.content = color;
+  }
 };
 
 // --- switches and whimsy -------------------------------------------------------
