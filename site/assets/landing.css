@@ -30,7 +30,7 @@ main.landing {
   line-height: 1.06;
   letter-spacing: -0.035em;
   margin: 10px 0 18px;
-  max-width: 20ch;
+  max-width: 14.4em;
 }
 .l-kicker {
   color: var(--fg-link);
@@ -41,13 +41,13 @@ main.landing {
   font-size: 19px;
   line-height: 1.5;
   color: var(--fg-secondary);
-  max-width: 34ch;
+  max-width: 21.4em;
   margin: 0 0 30px;
 }
 .l-sub {
   font-size: 18px;
   color: var(--fg-secondary);
-  max-width: 54ch;
+  max-width: 34em;
 }
 .l-caption {
   font-size: 13px;
@@ -96,7 +96,7 @@ main.landing {
   display: grid;
   place-items: end center;
   padding-bottom: 5px;
-  font: 10px/1 'JetBrains Mono', ui-monospace, monospace;
+  font: 10px/1 var(--mono);
 }
 .l-ladder span:first-child {
   border-radius: 16px 0 0 16px;
@@ -211,7 +211,7 @@ main.landing {
   color: var(--fg-secondary-inverted);
   font-size: 16px;
   margin: 0;
-  max-width: 30ch;
+  max-width: 19em;
   justify-self: end;
 }
 
@@ -273,7 +273,12 @@ main.landing {
   font-weight: 700;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  min-width: 4.6ch;
+  min-width: 3.3em;
+}
+/* As wide as its longest verdict, so the line beside it holds still when it flips. */
+#l-lab-badge {
+  min-width: 7.6em;
+  justify-content: center;
 }
 .l-lab-tones {
   color: var(--fg-secondary);
@@ -395,7 +400,7 @@ main.landing {
 }
 .l-role-tone {
   white-space: nowrap;
-  font: 13px 'JetBrains Mono', ui-monospace, monospace;
+  font: 13px var(--mono);
   color: var(--fg-secondary);
 }
 .l-pairs {
@@ -418,11 +423,11 @@ main.landing {
   font-size: 24px;
 }
 .l-pair-name {
-  font: 11px/1.35 'JetBrains Mono', ui-monospace, monospace;
+  font: 11px/1.35 var(--mono);
   overflow-wrap: break-word;
 }
 .l-pair b {
-  font: 600 15px 'JetBrains Mono', ui-monospace, monospace;
+  font: 600 15px var(--mono);
 }
 
 /* themes */
@@ -558,7 +563,7 @@ main.landing {
 }
 .l-tile span {
   color: var(--fg-secondary);
-  max-width: 30ch;
+  max-width: 19em;
 }
 .l-tile em {
   margin-top: auto;

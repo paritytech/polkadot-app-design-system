@@ -101,7 +101,8 @@ export const buildSite = ({ root = ROOT, dist: DIST = join(HERE, 'dist'), outDir
   write(join(DIST, 'data', 'site.json'), JSON.stringify({ detail, today, uses, pairing: config.pairing }));
 
   // Pages.
-  const ctx = { ...run };
+  // The data pages draw a first palette at build time; the browser redraws the one the controls pick.
+  const ctx = { ...run, site: { detail, uses, pairing: config.pairing, first: 'berlin-light-standard-blue' } };
   const downloadSizes = Object.fromEntries(files(run.outDir).map((f) => [relative(run.outDir, f), statSync(f).size]));
   const rulesMd = readFileSync(join(ROOT, 'docs', 'color-system', 'RULES.md'), 'utf8');
   const bodies = {

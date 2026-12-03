@@ -56,7 +56,15 @@ export const page = ({ file, title, description, body, buildInfo, ids, dataset, 
 <link rel="stylesheet" href="assets/site.css">${landing ? '\n<link rel="stylesheet" href="assets/landing.css">' : ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e6007a'/%3E%3C/svg%3E">
 </head>
-<body data-show="generated" data-view="single">
+<body data-show="${file === 'mockups.html' || file === 'edges.html' ? 'compare' : 'generated'}" data-view="single">
+<script>
+  // The view the link asks for, before the first paint, so frames never appear late.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('palette')) document.body.dataset.show = q.get('palette');
+    if (q.get('view')) document.body.dataset.view = q.get('view');
+  })();
+</script>
 <header class="site-header"><div class="site-header-inner">
   <a class="brand" href="index.html"><span class="brand-dot"></span>Polkadot App colors</a>
   <nav class="site-nav">${PAGES.filter((p) => p.nav).map((p) => `<a href="${p.file}"${p.file === file ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('')}</nav>

@@ -3,10 +3,11 @@
 import { marked } from 'marked';
 import { controls, esc, pageHead } from './layout.js';
 import { SCREENS, MEDIA, phone, icon, mediaUrl } from './screens.js';
-import { contrast, contrastOfToneGap, solve, tone } from '../../lib/color/math.js';
+import { apca, composite, contrast, contrastOfToneGap, parseHex, solve, tone } from '../../lib/color/math.js';
 import { paletteId } from '../../lib/color/generate.js';
 import { expandRules, measurePair } from '../../lib/color/checks.js';
 import { derivation, modeName } from '../../lib/color/emit.js';
+import { matrixHtml, tokensTable } from '../assets/render.js';
 
 const THEME_MODES = (config) =>
   Object.keys(config.seeds.themes).flatMap((theme) => ['dark', 'light'].map((mode) => ({ theme, mode })));
@@ -230,7 +231,7 @@ export const tokens = (ctx) => {
   return `
 ${pageHead('Tokens', 'Every role, every value.', "Each role's hex, tone and how the generator got there, for the palette you pick.")}
 ${controls(config, [['theme'], ['mode'], ['contrast'], ['accent'], ['palette', [['generated', 'Generated'], ['today', 'Today']]]])}
-<div id="tokens-table" class="table-wrap"><p style="padding:16px">Loading…</p></div>
+<div id="tokens-table" class="table-wrap">${tokensTable({ uses: ctx.site.uses, tokens: ctx.site.detail[ctx.site.first], today: false })}</div>
 <h2>All themes at a glance</h2>
 <p class="muted">Standard contrast, each theme's default accent.</p>
 <div class="table-wrap"><table class="data"><thead><tr><th>Role</th>${cols.map((c) => `<th>${label(ctx, c)}</th>`).join('')}</tr></thead><tbody>${grid}</tbody></table></div>`;
@@ -241,7 +242,7 @@ ${controls(config, [['theme'], ['mode'], ['contrast'], ['accent'], ['palette', [
 export const matrix = (ctx) => `
 ${pageHead('Pairing matrix', 'What may sit on what.', "Which text and icons may go on which surface, and the contrast each pair must reach. A pair that isn't listed isn't allowed. “Today” runs the same rules on today's palette.")}
 ${controls(ctx.config, [['theme'], ['mode'], ['contrast'], ['accent'], ['palette', [['generated', 'Generated'], ['today', 'Today']]]])}
-<div id="matrix"><p>Loading…</p></div>`;
+<div id="matrix">${matrixHtml({ pairing: ctx.site.pairing, tokens: ctx.site.detail[ctx.site.first], math: { contrast, composite, apca, parseHex } })}</div>`;
 
 // --- seeds -----------------------------------------------------------------------
 

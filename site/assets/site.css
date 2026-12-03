@@ -102,7 +102,56 @@
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-boop: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --display: Unbounded, Inter, ui-sans-serif, system-ui, sans-serif;
+  --text: Inter, 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: Unbounded, 'Unbounded Fallback', Inter, 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Local fonts sized to the web fonts' metrics, so nothing reflows when the
+ * web fonts swap in (values from @capsizecss/metrics). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 90.4365%;
+  descent-override: 22.518%;
+  line-gap-override: 0%;
+  size-adjust: 107.1194%;
+}
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 100 600;
+  ascent-override: 73.9286%;
+  descent-override: 18.2035%;
+  line-gap-override: 0%;
+  size-adjust: 134.5893%;
+}
+/* Unbounded's heavy weights are wider than bold Arial grows, so each gets its own width, measured. */
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700;
+  ascent-override: 76.16%;
+  descent-override: 18.75%;
+  line-gap-override: 0%;
+  size-adjust: 130.65%;
+}
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 800 900;
+  ascent-override: 74.68%;
+  descent-override: 18.39%;
+  line-gap-override: 0%;
+  size-adjust: 133.23%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  ascent-override: 102.0166%;
+  descent-override: 30.0049%;
+  line-gap-override: 0%;
+  size-adjust: 99.9837%;
 }
 
 *,
@@ -117,7 +166,7 @@ html {
 
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--text);
   font-size: 15px;
   line-height: 1.5;
   background: var(--bg-surface-main);
@@ -148,7 +197,7 @@ html {
 
 code,
 .mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--mono);
   font-size: 0.86em;
 }
 
@@ -182,12 +231,12 @@ h3 {
 }
 p {
   margin: 0 0 0.9rem;
-  max-width: 72ch;
+  max-width: 45.4em;
 }
 .lede {
   color: var(--fg-secondary);
   font-size: 18px;
-  max-width: 60ch;
+  max-width: 37.8em;
   text-wrap: pretty;
 }
 .kicker {
@@ -1112,7 +1161,7 @@ body[data-view='all'] .view-single {
   background: var(--bg-surface-nested);
   border-radius: 14px;
   padding: 12px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--mono);
   font-size: 12.5px;
   color: var(--u-sign-content);
   margin: 10px 0;
@@ -1402,7 +1451,7 @@ body[data-view='all'] .view-single {
 }
 .edge-why {
   color: var(--fg-secondary);
-  max-width: 80ch;
+  max-width: 50.4em;
 }
 .tile {
   width: 300px;
@@ -1607,6 +1656,11 @@ body[data-view='all'] .view-single {
   }
   .frames {
     gap: 16px;
+  }
+  /* Tables scroll sideways on phones instead of crushing their columns, whose
+   * widths would then hang on font metrics and reflow as the fonts arrive. */
+  .table-wrap table.data {
+    min-width: 600px;
   }
   .seg,
   .control {
