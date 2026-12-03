@@ -10,15 +10,15 @@ const PLAN = 'https://github.com/paritytech/polkadot-app-design-system/blob/main
 const screen = (id) => SCREENS.find((s) => s.id === id);
 const render = (id) => (screen(id).media ? screen(id).render('snow') : screen(id).render());
 
-const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
-const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
+export const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+export const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 const ladder = (id) => `<div class="l-ladder" id="${id}" aria-hidden="true">${Array.from({ length: 11 }, (_, i) => `<span><i>${i * 10}</i></span>`).join('')}</div>`;
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 /** "Four", or "14" once words run out. */
-const word = (n) => WORDS[n] ?? n.toLocaleString('en');
+export const word = (n) => WORDS[n] ?? n.toLocaleString('en');
 const n = (count, one, many) => `${count.toLocaleString('en')} ${count === 1 ? one : many}`;
 
 /** A role name that may break after its dots and dashes, never inside a word. */
@@ -94,6 +94,7 @@ export const landing = (ctx) => {
       <p>Tone is lightness the way your eye sees it, from 0 for black to 100 for white. Contrast depends on tone and nothing else.</p>
       <p>Keep text 51 tones from its background and it reaches ${gap(51)}:1 or more, whatever the hue. Icons need 40 tones for ${gap(40)}:1.</p>
       <p class="muted">So the table sets tones, and a theme only brings its hues. Drag the hue: the ratio barely moves.</p>
+      <a class="l-idea-link" href="why.html">Why this beats picking colors ${ARROW}</a>
     </div>
     <div class="l-lab" id="l-lab">
       <div class="l-lab-sample" id="l-lab-sample">
@@ -211,6 +212,7 @@ export const landing = (ctx) => {
     </div>
     <nav class="l-more" aria-label="Look closer">
       ${[
+        ['why.html', 'How it works', 'The math, and why it beats picking by eye'],
         ['mockups.html', 'Mockups', `${word(SCREENS.length)} app screens, today's palette next to the new one`],
         ['edges.html', 'Edge cases', 'Photos, status colors in bubbles, clashing accents'],
         ['matrix.html', 'Pairing matrix', 'Every allowed pair, measured live'],

@@ -2,6 +2,7 @@
 
 export const PAGES = [
   { file: 'index.html', nav: null },
+  { file: 'why.html', nav: 'How it works' },
   { file: 'mockups.html', nav: 'Mockups' },
   { file: 'edges.html', nav: 'Edge cases' },
   { file: 'tokens.html', nav: 'Tokens' },
@@ -18,7 +19,11 @@ export const esc = (s) =>
 /** The place the visitor's choice of theme, mode and accent is kept between pages. */
 export const PREFS_KEY = 'polkadot-app-colors';
 
-export const page = ({ file, title, description, body, buildInfo, ids, themeColors, dataset, landing = false }) => `<!doctype html>
+/**
+ * `wide` pages lay out their own full-bleed sections (landing.css) and may add
+ * their own stylesheets and scripts from assets/.
+ */
+export const page = ({ file, title, description, body, buildInfo, ids, themeColors, dataset, wide = false, css = [], js = [], plainTitle = false }) => `<!doctype html>
 <html lang="en" data-theme="berlin" data-mode="light" data-contrast="standard" data-accent="blue" data-palette="generated" data-follow="theme mode accent">
 <head>
 <meta charset="utf-8">
@@ -26,7 +31,7 @@ export const page = ({ file, title, description, body, buildInfo, ids, themeColo
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="${themeColors.light}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${themeColors.dark}" media="(prefers-color-scheme: dark)">
-<title>${landing ? '' : `${esc(title)} · `}Polkadot App colors</title>
+<title>${plainTitle ? '' : `${esc(title)} · `}Polkadot App colors</title>
 <meta name="description" content="${esc(description)}">
 <script>
   // The page itself wears a generated palette: the theme, mode and accent from
@@ -56,7 +61,7 @@ export const page = ({ file, title, description, body, buildInfo, ids, themeColo
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="colors.css">
 <link rel="stylesheet" href="today.css">
-<link rel="stylesheet" href="assets/site.css">${landing ? '\n<link rel="stylesheet" href="assets/landing.css">' : ''}
+<link rel="stylesheet" href="assets/site.css">${css.map((f) => `\n<link rel="stylesheet" href="assets/${f}">`).join('')}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e6007a'/%3E%3C/svg%3E">
 </head>
 <body data-show="${file === 'mockups.html' || file === 'edges.html' ? 'compare' : 'generated'}" data-view="single">
@@ -72,11 +77,11 @@ export const page = ({ file, title, description, body, buildInfo, ids, themeColo
   <a class="brand" href="index.html"><span class="brand-dot"></span>Polkadot App colors</a>
   <nav class="site-nav">${PAGES.filter((p) => p.nav).map((p) => `<a href="${p.file}"${p.file === file ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('')}</nav>
 </div></header>
-<main${landing ? ' class="landing"' : ''}>
+<main${wide ? ' class="landing"' : ''}>
 ${body}
 </main>
 <footer class="site-footer">Built from <code>${esc(buildInfo)}</code> of <a href="https://github.com/paritytech/polkadot-app-design-system">paritytech/polkadot-app-design-system</a>. Every color on this page comes from the generated palette.</footer>
-${dataset ? dataToggle(dataset, file) : ''}<script type="module" src="assets/app.js"></script>${landing ? '\n<script type="module" src="assets/landing.js"></script>' : ''}
+${dataset ? dataToggle(dataset, file) : ''}<script type="module" src="assets/app.js"></script>${js.map((f) => `\n<script type="module" src="assets/${f}"></script>`).join('')}
 </body>
 </html>
 `;

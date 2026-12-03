@@ -10,6 +10,7 @@ import { buildColor, ROOT } from '../lib/color/build.js';
 import { derivation } from '../lib/color/emit.js';
 import { page, PAGES } from './src/layout.js';
 import { landing } from './src/landing.js';
+import { why } from './src/why.js';
 import * as pages from './src/pages.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -55,6 +56,12 @@ const todayCss = (run) => {
     lines.push('}', '');
   }
   return lines.join('\n');
+};
+
+// Pages with their own full-bleed layout, styles and scripts.
+const LAYOUTS = {
+  'index.html': { wide: true, plainTitle: true, css: ['landing.css'], js: ['landing.js'] },
+  'why.html': { wide: true, css: ['landing.css', 'why.css'], js: ['why.js'] },
 };
 
 const buildInfo = () => {
@@ -107,6 +114,7 @@ export const buildSite = ({ root = ROOT, dist: DIST = join(HERE, 'dist'), outDir
   const rulesMd = readFileSync(join(ROOT, 'docs', 'color-system', 'RULES.md'), 'utf8');
   const bodies = {
     'index.html': ['Overview', 'Every color in the Polkadot App, generated from seeds and checked for contrast.', landing(ctx)],
+    'why.html': ['How it works', 'Why colors generated from tones beat colors picked by hand, step by step.', why(ctx)],
     'mockups.html': ['Mockups', 'App screens in every theme, today and generated.', pages.mockups(ctx)],
     'edges.html': ['Edge cases', 'Where palettes break, rendered in every theme.', pages.edges(ctx)],
     'tokens.html': ['Tokens', 'Every role with its value, tone and derivation.', pages.tokens(ctx)],
@@ -125,7 +133,7 @@ export const buildSite = ({ root = ROOT, dist: DIST = join(HERE, 'dist'), outDir
   };
   for (const { file } of PAGES) {
     const [title, description, body] = bodies[file];
-    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, ids, themeColors, dataset, landing: file === 'index.html' }));
+    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, ids, themeColors, dataset, ...LAYOUTS[file] }));
   }
   return { run, dist: DIST };
 };

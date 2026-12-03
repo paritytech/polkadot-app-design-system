@@ -231,6 +231,18 @@ main.landing {
 .l-idea-copy p:not(.l-kicker) {
   font-size: 18px;
 }
+.l-idea-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--fg-link);
+  text-decoration: none;
+}
+.l-idea-link svg {
+  width: 18px;
+  height: 18px;
+}
 .l-lab {
   background: var(--bg-surface-container);
   border-radius: 32px;
@@ -655,7 +667,8 @@ main.landing {
   .l-theme:active {
     transform: scale(0.98);
   }
-  .l-more svg {
+  .l-more svg,
+  .l-idea-link svg {
     transition: transform 200ms var(--ease-out);
   }
   #l-lab-ladder::before,
@@ -665,6 +678,9 @@ main.landing {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .l-idea-link:hover svg {
+    transform: translateX(4px);
+  }
   .l-more a:hover svg {
     transform: translateX(4px);
     color: var(--fg-primary);
