@@ -13,7 +13,10 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "color": "node lib/color/build.js",
+    "site": "node site/build.js",
+    "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
     "style-dictionary": "^5.1.0"

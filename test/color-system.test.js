@@ -1,0 +1,138 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { runColor, buildColor, validateOverrides, ROOT } from '../lib/color/build.js';
+import { generatePalette, allCombinations, accentRoles, loadConfig } from '../lib/color/generate.js';
+import { cssVar } from '../lib/color/emit.js';
+
+const run = runColor();
+const { config } = run;
+
+test('every vetted palette passes every pairing rule and separation check', () => {
+  const failures = run.results
+    .filter((r) => r.vetted)
+    .flatMap((r) => [
+      ...r.checks.pairs.filter((p) => !p.pass).map((p) => `${r.palette.id}: ${p.fg} on ${p.bg}${p.over ? ` over ${p.over}` : ''} = ${p.ratio.toFixed(2)} < ${p.min}`),
+      ...r.checks.separation.filter((s) => !s.pass).map((s) => `${r.palette.id}: ${s.a} vs ${s.b} tone gap ${s.gap.toFixed(1)} < ${s.minTone}`),
+    ]);
+  assert.deepEqual(failures, []);
+});
+
+test('every pairing rule names roles that exist', () => {
+  for (const rule of config.pairing.rules) {
+    const names = rule.pairs ? rule.pairs.flat() : [...rule.bg, ...rule.fg];
+    for (const n of names) assert.ok(config.roles[n], `rule "${rule.name}" names unknown role ${n}`);
+  }
+});
+
+test('translucent backgrounds in the pairing matrix say what they are tested over', () => {
+  const palette = run.results[0].palette;
+  for (const rule of config.pairing.rules) {
+    const bgs = rule.pairs ? rule.pairs.map(([bg]) => bg) : rule.bg;
+    for (const bg of bgs) if (palette.tokens[bg].hex.length === 9) assert.ok(rule.over, `${bg} is translucent; rule "${rule.name}" needs "over"`);
+  }
+});
+
+test('generation is deterministic', () => {
+  const again = loadConfig(ROOT);
+  for (const combo of allCombinations(config).slice(0, 12)) {
+    const a = generatePalette(config, combo);
+    const b = generatePalette(again, combo);
+    assert.deepEqual(a.tokens, b.tokens);
+  }
+});
+
+test('seed roles land on their target tone', () => {
+  for (const { palette } of run.results)
+    for (const [name, t] of Object.entries(palette.tokens))
+      if (t.kind === 'seed' && !t.override) assert.ok(Math.abs(t.tone - t.toneTarget) <= 0.6, `${palette.id} ${name}: tone ${t.tone} for target ${t.toneTarget}`);
+});
+
+test('accent roles do not depend on the theme, so Figma can keep them in their own collection', () => {
+  const names = accentRoles(config);
+  assert.ok(names.includes('bg.accent') && names.includes('fg.link'));
+  for (const accent of Object.keys(config.seeds.accents))
+    for (const mode of ['light', 'dark'])
+      for (const contrast of ['standard', 'high']) {
+        const values = Object.keys(config.seeds.themes).map((theme) =>
+          names.map((n) => generatePalette(config, { theme, mode, contrast, accent }).tokens[n].hex).join(),
+        );
+        assert.equal(new Set(values).size, 1, `${accent} ${mode} ${contrast} differs between themes`);
+      }
+});
+
+test('every theme in source/ is mapped to a generated palette', () => {
+  const sourceThemes = readdirSync(join(ROOT, 'source', 'Theme')).map((f) => f.replace(/\.json$/, '')).sort();
+  assert.deepEqual(run.comparison.map((c) => c.name).sort(), sourceThemes);
+});
+
+test('the generated palette keeps every token name the platforms use today', () => {
+  for (const c of run.comparison)
+    for (const name of Object.keys(c.before.tokens)) assert.ok(c.after.tokens[name], `${c.name}: ${name} is missing from the generated palette`);
+});
+
+test('override validation catches incomplete entries', () => {
+  const bad = { ...config, overrides: [{ id: 'X', role: 'bg.nope', value: 'red' }, { id: 'X', role: 'fg.primary', value: '#000000', reason: 'r', approvedBy: 'a', date: 'd' }] };
+  const errors = validateOverrides(bad);
+  assert.ok(errors.some((e) => e.includes('reason')));
+  assert.ok(errors.some((e) => e.includes('unknown role')));
+  assert.ok(errors.some((e) => e.includes('not a hex')));
+  assert.ok(errors.some((e) => e.includes('used twice')));
+  assert.deepEqual(validateOverrides(config), []);
+});
+
+test('an override replaces the value and is still checked', () => {
+  const withOverride = { ...config, overrides: [{ id: 'T-1', theme: 'lisbon', mode: 'light', role: 'bg.action.primary', value: '#d96c21', reason: 'r', approvedBy: 'a', date: 'd' }] };
+  const p = generatePalette(withOverride, { theme: 'lisbon', mode: 'light', contrast: 'standard', accent: 'blue' });
+  assert.equal(p.tokens['bg.action.primary'].hex, '#d96c21');
+  assert.equal(p.tokens['bg.action.primary'].override, 'T-1');
+  const other = generatePalette(withOverride, { theme: 'malta', mode: 'light', contrast: 'standard', accent: 'blue' });
+  assert.notEqual(other.tokens['bg.action.primary'].hex, '#d96c21');
+});
+
+test('build writes valid outputs', () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'color-'));
+  try {
+    const built = buildColor({ outDir });
+    const names = Object.keys(config.roles);
+    assert.equal(new Set(names.map(cssVar)).size, names.length, 'CSS variable names are unique');
+
+    const css = readFileSync(join(outDir, 'css', 'colors.css'), 'utf8');
+    assert.match(css, /\[data-theme="berlin"\]\[data-mode="dark"\]\[data-contrast="standard"\] \{/);
+    assert.match(css, /--bg-surface-main: #[0-9a-f]{6};/);
+
+    for (const c of built.collections) {
+      assert.ok(c.modes.length <= 4, `${c.name} has more than 4 modes`);
+      const files = readdirSync(join(outDir, 'figma', c.slug));
+      assert.equal(files.length, c.modes.length);
+      const leaves = (node, path = []) =>
+        Object.entries(node).flatMap(([k, v]) => (v.$type ? [[[...path, k].join('/'), v]] : leaves(v, [...path, k])));
+      const sets = files.map((f) => leaves(JSON.parse(readFileSync(join(outDir, 'figma', c.slug, f), 'utf8'))));
+      for (const set of sets) {
+        assert.deepEqual(set.map(([n]) => n), sets[0].map(([n]) => n), `${c.name}: modes have different variables`);
+        for (const [n, v] of set) {
+          assert.equal(v.$value.colorSpace, 'srgb', n);
+          assert.equal(v.$value.components.length, 3, n);
+          assert.ok(v.$extensions['com.figma.scopes'].length > 0, n);
+        }
+      }
+    }
+
+    const flat = JSON.parse(readFileSync(join(outDir, 'palette.json'), 'utf8'));
+    assert.equal(Object.keys(flat.palettes).length, run.results.length);
+  } finally {
+    rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+test('shadow mode: the Kotlin and Swift builds still read source/, not the generator', () => {
+  // Remove this test in phase 4 of docs/color-system/PLAN.md, when the platforms switch over.
+  const buildJs = readFileSync(join(ROOT, 'build.js'), 'utf8');
+  assert.ok(!buildJs.includes('lib/color'), 'build.js must not use the color generator before design sign-off');
+  for (const p of ['compose', 'swift']) {
+    const colors = readFileSync(join(ROOT, 'platforms', p, 'colors.js'), 'utf8');
+    assert.ok(!colors.includes('lib/color'), `platforms/${p}/colors.js must not use the color generator yet`);
+  }
+});
