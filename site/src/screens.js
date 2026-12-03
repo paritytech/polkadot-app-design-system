@@ -264,5 +264,5 @@ export const SCREENS = [
  */
 export const phone = (attrs, inner, { follow = 'theme mode contrast accent', cls = '' } = {}) => {
   const a = { palette: 'generated', theme: 'berlin', mode: 'dark', contrast: 'standard', accent: 'blue', ...attrs };
-  return `<div class="phone ${cls}" data-palette="${a.palette}" data-theme="${a.theme}" data-mode="${a.mode}" data-contrast="${a.contrast}" data-accent="${a.accent}" data-follow="${follow}">${inner}<div class="missing-today">Today's palette has no ${a.mode} version of this theme.</div></div>`;
+  return `<div class="phone ${cls}" data-palette="${a.palette}" data-theme="${a.theme}" data-mode="${a.mode}" data-contrast="${a.contrast}" data-accent="${a.accent}" data-follow="${follow}">${inner}<div class="missing-today"><p>Today's palette has no <span class="if-light">light</span><span class="if-dark">dark</span> version of this theme.</p></div></div>`;
 };

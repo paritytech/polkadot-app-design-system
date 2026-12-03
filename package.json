@@ -16,6 +16,7 @@
     "build": "node build.js",
     "color": "node lib/color/build.js",
     "site": "node site/build.js",
+    "site:dev": "node site/dev.js",
     "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {

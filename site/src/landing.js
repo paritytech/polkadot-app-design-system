@@ -16,10 +16,18 @@ const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 const ladder = (id) => `<div class="l-ladder" id="${id}" aria-hidden="true">${Array.from({ length: 11 }, (_, i) => `<span><i>${i * 10}</i></span>`).join('')}</div>`;
 
-const role = (name) => `<div class="l-role"><span class="l-role-sw" style="background:var(--${name.replace(/\./g, '-')})"></span><code>${name}</code><span class="l-role-tone" data-tone="${name}">tone</span></div>`;
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+/** "Four", or "14" once words run out. */
+const word = (n) => WORDS[n] ?? n.toLocaleString('en');
+const n = (count, one, many) => `${count.toLocaleString('en')} ${count === 1 ? one : many}`;
+
+/** A role name that may break after its dots and dashes, never inside a word. */
+const roleName = (name) => name.replace(/([.-])/g, '$1<wbr>');
+
+const role = (name) => `<div class="l-role"><span class="l-role-sw" style="background:var(--${name.replace(/\./g, '-')})"></span><code>${roleName(name)}</code><span class="l-role-tone" data-tone="${name}">tone –</span></div>`;
 
 const pair = (fg, bg) =>
-  `<div class="l-pair" style="background:var(--${bg.replace(/\./g, '-')});color:var(--${fg.replace(/\./g, '-')})"><span class="l-pair-aa">Aa</span><span class="l-pair-name">${fg}<br>on ${bg}</span><b data-ratio="${fg}|${bg}">–</b></div>`;
+  `<div class="l-pair" style="background:var(--${bg.replace(/\./g, '-')});color:var(--${fg.replace(/\./g, '-')})"><span class="l-pair-aa">Aa</span><span class="l-pair-name">${roleName(fg)}<br>on ${roleName(bg)}</span><b data-ratio="${fg}|${bg}">–</b></div>`;
 
 export const landing = (ctx) => {
   const { config } = ctx;
@@ -67,14 +75,14 @@ export const landing = (ctx) => {
 <section class="l-answer">
   <div class="l-wrap l-answer-grid">
     <div class="l-score">
-      <b class="l-big" id="l-zero">${failures}</b>
-      <span>failing contrast checks in ${vetted.length} generated palettes</span>
+      <b class="l-big" id="l-zero">${failures.toLocaleString('en')}</b>
+      <span>${failures === 1 ? 'failing contrast check' : 'failing contrast checks'} in ${n(vetted.length, 'generated palette', 'generated palettes')}</span>
     </div>
     <div class="l-score today">
-      <b class="l-big">${todayFailures}</b>
-      <span>of the same checks fail in today's ${ctx.comparison.length} themes</span>
+      <b class="l-big">${todayFailures.toLocaleString('en')}</b>
+      <span>of the same checks ${todayFailures === 1 ? 'fails' : 'fail'} in today's ${n(ctx.comparison.length, 'theme', 'themes')}</span>
     </div>
-    <p class="l-answer-note">${checks.toLocaleString('en')} checks run on every change, on the final hex values. A palette that fails one doesn't ship.</p>
+    <p class="l-answer-note">${n(checks, 'check runs', 'checks run')} on every change, on the final hex values. A palette that fails one doesn't ship.</p>
   </div>
 </section>
 
@@ -121,7 +129,7 @@ export const landing = (ctx) => {
       <div class="l-step">
         <span class="l-step-n">2</span>
         <h3>Roles</h3>
-        <p>${roles} roles. Each one takes a seed and a tone for light and for dark, and another for high contrast.</p>
+        <p>${n(roles, 'role', 'roles')}. Each one takes a seed and a tone for light and for dark, and another for high contrast.</p>
         <div class="l-roles">${['bg.surface.main', 'fg.primary', 'fg.secondary', 'bg.action.primary', 'bg.accent'].map(role).join('')}</div>
       </div>
       <div class="l-step">
@@ -137,13 +145,13 @@ export const landing = (ctx) => {
 <section class="l-section">
   <div class="l-wrap">
     <p class="l-kicker">Themes</p>
-    <h2 class="l-h2">Four cities. One table.</h2>
+    <h2 class="l-h2">${themes.length === 1 ? 'One city.' : `${word(themes.length)} cities.`} One table.</h2>
     <p class="l-sub">Same roles, same tones. Only the seeds change. Pick one and the page follows.</p>
-    <div class="l-themes" data-control="theme" data-reveal>
+    <div class="l-themes" data-control="theme" data-reveal style="--cols:${themes.length <= 4 ? themes.length : themes.length % 3 === 0 ? 3 : 4}">
       ${themes
         .map(
           ([id, t]) => `<div class="l-theme" data-palette="generated" data-theme="${id}" data-mode="light" data-contrast="standard" data-accent="blue" data-follow="mode contrast accent">
-        <div class="l-theme-head"><span class="l-theme-name">${esc(t.name)}</span><span class="l-theme-seeds">${dot(t.neutral.hex)}${dot(t.primary.hex)}</span></div>
+        <div class="l-theme-head"><span class="l-theme-name" style="--chars:${Math.max(6, [...t.name].length)}">${esc(t.name)}</span><span class="l-theme-seeds">${dot(t.neutral.hex)}${dot(t.primary.hex)}</span></div>
         <div class="l-theme-phone">${phone({ theme: id }, render('thread'), { follow: 'mode contrast accent' })}</div>
         <button type="button" data-value="${id}" aria-label="Use ${esc(t.name)}"></button>
       </div>`,
@@ -203,7 +211,7 @@ export const landing = (ctx) => {
     </div>
     <nav class="l-more" aria-label="Look closer">
       ${[
-        ['mockups.html', 'Mockups', "Seven app screens, today's palette next to the new one"],
+        ['mockups.html', 'Mockups', `${word(SCREENS.length)} app screens, today's palette next to the new one`],
         ['edges.html', 'Edge cases', 'Photos, status colors in bubbles, clashing accents'],
         ['matrix.html', 'Pairing matrix', 'Every allowed pair, measured live'],
         ['seeds.html', 'Seeds and tones', 'How each seed becomes a ladder'],

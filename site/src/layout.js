@@ -18,7 +18,7 @@ export const esc = (s) =>
 /** The place the visitor's choice of theme, mode and accent is kept between pages. */
 export const PREFS_KEY = 'polkadot-app-colors';
 
-export const page = ({ file, title, description, body, buildInfo, ids, landing = false }) => `<!doctype html>
+export const page = ({ file, title, description, body, buildInfo, ids, dataset, landing = false }) => `<!doctype html>
 <html lang="en" data-theme="berlin" data-mode="light" data-contrast="standard" data-accent="blue" data-palette="generated" data-follow="theme mode accent">
 <head>
 <meta charset="utf-8">
@@ -65,9 +65,17 @@ export const page = ({ file, title, description, body, buildInfo, ids, landing =
 ${body}
 </main>
 <footer class="site-footer">Built from <code>${esc(buildInfo)}</code> of <a href="https://github.com/paritytech/polkadot-app-design-system">paritytech/polkadot-app-design-system</a>. Every color on this page comes from the generated palette.</footer>
-<script type="module" src="assets/app.js"></script>${landing ? '\n<script type="module" src="assets/landing.js"></script>' : ''}
+${dataset ? dataToggle(dataset, file) : ''}<script type="module" src="assets/app.js"></script>${landing ? '\n<script type="module" src="assets/landing.js"></script>' : ''}
 </body>
 </html>
+`;
+
+/** Dev builds only: flip between the real seeds and the worst-case fixture, on the same page and settings. */
+const dataToggle = (dataset, file) => `<nav class="dev-data" aria-label="Data">
+<style>.dev-data{position:fixed;bottom:16px;left:50%;translate:-50% 0;z-index:100;display:flex;gap:2px;padding:3px;border-radius:999px;background:#e5e5e5;font:500 13px/1 system-ui,sans-serif;box-shadow:0 4px 16px #0003}.dev-data a{padding:8px 14px;white-space:nowrap;border-radius:999px;color:#333;text-decoration:none}.dev-data a[aria-current]{background:#fff;color:#000}</style>
+<a href="${dataset === 'demo' ? file : `../${file}`}"${dataset === 'demo' ? ' aria-current="true"' : ''}>Demo data</a><a href="${dataset === 'worst' ? file : `worst/${file}`}"${dataset === 'worst' ? ' aria-current="true"' : ''}>Worst case</a>
+<script>for (const a of document.querySelectorAll('.dev-data a')) a.href += location.search;</script>
+</nav>
 `;
 
 /** Controls that recolor the page itself, with a reveal. */

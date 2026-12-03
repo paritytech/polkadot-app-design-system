@@ -310,7 +310,8 @@ main {
   flex-wrap: wrap;
   padding: 3px;
   gap: 2px;
-  border-radius: 999px;
+  /* A pill on one row; a rounded panel, not a blob, when it wraps. */
+  border-radius: 20px;
   background: var(--bg-action-tertiary);
 }
 .seg-hl {
@@ -342,6 +343,10 @@ main {
 }
 .seg.lg {
   padding: 4px;
+  border-radius: 26px;
+}
+.seg button {
+  white-space: nowrap;
 }
 .seg.lg button {
   font-size: 15px;
@@ -558,6 +563,11 @@ table.data th {
 }
 .phone[data-missing='true'] > :not(.missing-today) {
   visibility: hidden;
+}
+/* The mode follows the controls, so the message names it in CSS. */
+.phone[data-mode='light'] .if-dark,
+.phone[data-mode='dark'] .if-light {
+  display: none;
 }
 .phone[data-missing='true'] .missing-today {
   display: flex;
@@ -1573,7 +1583,23 @@ body[data-view='all'] .view-single {
     padding: 20px 16px 64px;
   }
   .site-header-inner {
-    padding: 8px 16px;
+    padding: 8px 16px 4px;
+    gap: 2px;
+  }
+  /* One line that scrolls sideways, so the sticky header stays short. */
+  .site-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 10px 4px;
+    width: calc(100% + 32px);
+  }
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-nav a {
+    flex: none;
   }
   .controls {
     top: 0;
@@ -1591,6 +1617,11 @@ body[data-view='all'] .view-single {
 @media (max-width: 420px) {
   .frames .phone {
     zoom: 0.88;
+  }
+}
+@media (max-width: 380px) {
+  .frames .phone {
+    zoom: 0.8;
   }
   .tile {
     max-width: 100%;
