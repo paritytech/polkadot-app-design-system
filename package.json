@@ -20,5 +20,8 @@
   },
   "dependencies": {
     "style-dictionary": "^5.1.0"
+  },
+  "devDependencies": {
+    "marked": "^18.4.0"
   }
 }

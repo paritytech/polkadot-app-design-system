@@ -136,3 +136,19 @@ test('shadow mode: the Kotlin and Swift builds still read source/, not the gener
     assert.ok(!colors.includes('lib/color'), `platforms/${p}/colors.js must not use the color generator yet`);
   }
 });
+
+test('the PR diff lists changed values and failure counts', async () => {
+  const { diffPalettes } = await import('../lib/color/diff.js');
+  const outDir = mkdtempSync(join(tmpdir(), 'color-diff-'));
+  buildColor({ outDir });
+  const head = JSON.parse(readFileSync(join(outDir, 'palette.json'), 'utf8'));
+  rmSync(outDir, { recursive: true, force: true });
+  const base = structuredClone(head);
+  base.palettes['lisbon-light-standard-blue'].colors['bg.action.primary'] = '#d96c21';
+  base.palettes['lisbon-light-standard-blue'].failures = 1;
+  const md = diffPalettes(base, head);
+  assert.match(md, /1 of \d+ vetted palettes changed/);
+  assert.match(md, /`bg\.action\.primary` \| `#d96c21`/);
+  assert.match(md, /failures 1 → 0/);
+  assert.match(diffPalettes(head, head), /No color values changed/);
+});
