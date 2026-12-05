@@ -58,23 +58,64 @@ const colorAt = (t, c, h) => {
     if (y < Y) lo = L;
     else hi = L;
   }
-  return rgb.every((v) => v >= -0.001 && v <= 1.001) ? rgb.map((v) => Math.round(fromLinear(Math.min(1, Math.max(0, v))) * 255)) : null;
+  return rgb.every((v) => v >= -1e-5 && v <= 1 + 1e-5) ? rgb.map((v) => Math.round(fromLinear(Math.min(1, Math.max(0, v))) * 255)) : null;
 };
 
-const paintPlane = (h) => {
-  const canvas = $('w-canvas');
-  const ctx = canvas.getContext('2d');
-  const img = ctx.createImageData(canvas.width, canvas.height);
-  for (let y = 0; y < canvas.height; y++) {
-    const t = 100 - y;
-    for (let x = 0; x < canvas.width; x++) {
-      const rgb = colorAt(t, ((x + 0.5) / canvas.width) * plane.cMax, h);
-      if (!rgb) continue;
-      const i = (y * canvas.width + x) * 4;
-      img.data.set([...rgb, 255], i);
+/** The most chroma sRGB can show at tone `t` and hue `h`. */
+const maxChromaAt = (t, h) => {
+  let lo = 0;
+  let hi = 0.4;
+  for (let i = 0; i < 16; i++) {
+    const c = (lo + hi) / 2;
+    if (colorAt(t, c, h)) lo = c;
+    else hi = c;
+  }
+  return lo;
+};
+
+// The colors change smoothly, so a small texture scaled up with smoothing holds
+// them; the gamut's edge is drawn as a path at the canvas's own resolution.
+const TEXTURE = 128;
+let field = null;
+
+const buildField = (h) => {
+  const edge = Array.from({ length: 401 }, (_, i) => maxChromaAt(i / 4, h));
+  const texture = new OffscreenCanvas(TEXTURE, TEXTURE);
+  const img = texture.getContext('2d').createImageData(TEXTURE, TEXTURE);
+  for (let y = 0; y < TEXTURE; y++) {
+    const t = 100 - ((y + 0.5) / TEXTURE) * 100;
+    // Past the edge, the last color inside it, so smoothing never bleeds in blank.
+    let inside = colorAt(t, 0, h);
+    for (let x = 0; x < TEXTURE; x++) {
+      inside = colorAt(t, ((x + 0.5) / TEXTURE) * plane.cMax, h) ?? inside;
+      img.data.set([...inside, 255], (y * TEXTURE + x) * 4);
     }
   }
-  ctx.putImageData(img, 0, 0);
+  texture.getContext('2d').putImageData(img, 0, 0);
+  return { edge, texture };
+};
+
+const paintPlane = () => {
+  const canvas = $('w-canvas');
+  const box = canvas.getBoundingClientRect();
+  const scale = devicePixelRatio || 1;
+  canvas.width = Math.round(box.width * scale);
+  canvas.height = Math.round(box.height * scale);
+  const { width: w, height: h } = canvas;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+  if (!field || !w) return;
+  ctx.save();
+  ctx.beginPath();
+  // Down the gray axis, then back up along the edge from tone 0 to tone 100.
+  ctx.moveTo(0, 0);
+  ctx.lineTo(0, h);
+  field.edge.forEach((c, i) => ctx.lineTo(Math.min(1, c / plane.cMax) * w, (1 - i / 400) * h));
+  ctx.closePath();
+  ctx.clip();
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(field.texture, 0, 0, w, h);
+  ctx.restore();
 };
 
 const placeDot = (cls, t, c, hex, label) => {
@@ -127,7 +168,8 @@ const renderPlane = (fromSeed = false) => {
   const [C0, H, seedHex] = seedOf(seedKey);
   if (planeHue !== `${seedKey}${H}`) {
     plane.cMax = Math.min(0.37, Math.max(0.06, C0 * 2));
-    paintPlane(H);
+    field = buildField(H);
+    paintPlane();
     planeHue = `${seedKey}${H}`;
   }
   const dots = $('w-dots');
@@ -154,6 +196,7 @@ $('w-seed').addEventListener('click', (e) => {
   renderPlane(true);
 });
 
+new ResizeObserver(paintPlane).observe($('w-canvas'));
 $('w-dots').classList.add('waiting');
 new IntersectionObserver(
   ([entry], observer) => {

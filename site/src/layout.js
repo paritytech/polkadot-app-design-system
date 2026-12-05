@@ -135,11 +135,27 @@ const preHighlight = (ids) => {
   return `<style>${['.seg:not(.placed) > [aria-pressed="true"]', ...selectors].join(',')}{background:var(--bg-surface-container);box-shadow:0 1px 3px var(--shadow-soft);color:var(--fg-primary)}</style>`;
 };
 
-/** Dev builds only: flip between the real seeds and the worst-case fixture, on the same page and settings. */
-const dataToggle = (dataset, file) => `<nav class="dev-data" aria-label="Data">
-<style>.dev-data{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;z-index:100;display:flex;gap:2px;padding:3px;border-radius:999px;background:#e5e5e5;font:500 13px/1 system-ui,sans-serif;box-shadow:0 4px 16px #0003}.dev-data a{padding:8px 14px;white-space:nowrap;border-radius:999px;color:#333;text-decoration:none}.dev-data a[aria-current]{background:#fff;color:#000}</style>
+/**
+ * Dev builds only (`npm run site:dev`), and only when asked for with `?dev`:
+ * flip between the real seeds and the worst-case fixture (site/fixtures), on
+ * the same page and settings, to see what long names and odd seeds break.
+ */
+const dataToggle = (dataset, file) => `<nav class="dev-data" aria-label="Data" hidden>
+<style>.dev-data:not([hidden]){position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;z-index:100;display:flex;gap:2px;padding:3px;border-radius:999px;background:#e5e5e5;font:500 13px/1 system-ui,sans-serif;box-shadow:0 4px 16px #0003}.dev-data a{padding:8px 14px;white-space:nowrap;border-radius:999px;color:#333;text-decoration:none}.dev-data a[aria-current]{background:#fff;color:#000}</style>
 <a href="${dataset === 'demo' ? file : `../${file}`}"${dataset === 'demo' ? ' aria-current="true"' : ''}>Demo data</a><a href="${dataset === 'worst' ? file : `worst/${file}`}"${dataset === 'worst' ? ' aria-current="true"' : ''}>Worst case</a>
-<script>for (const a of document.querySelectorAll('.dev-data a')) a.href += location.search;</script>
+<script>
+  (function () {
+    try {
+      if (new URLSearchParams(location.search).has('dev')) sessionStorage.setItem('dev', '1');
+      if (!sessionStorage.getItem('dev')) return;
+    } catch (e) {
+      return;
+    }
+    var nav = document.currentScript.parentNode;
+    nav.hidden = false;
+    for (var a of nav.querySelectorAll('a')) a.href += location.search;
+  })();
+</script>
 </nav>
 `;
 

@@ -182,7 +182,7 @@ export const why = (ctx) => {
         .map((k, i) => `<button type="button" data-value="${k}" aria-pressed="${i === 0}">${k[0].toUpperCase()}${k.slice(1)}</button>`)
         .join('')}</div>
       <div class="w-plane">
-        <canvas id="w-canvas" width="96" height="101" aria-hidden="true"></canvas>
+        <canvas id="w-canvas" aria-hidden="true"></canvas>
         <div class="w-dots" id="w-dots"></div>
         <span class="w-axis y">tone</span><span class="w-axis x">chroma</span>
       </div>
