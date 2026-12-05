@@ -2,7 +2,7 @@
 // recolors does so through the palette's custom properties; assets/landing.js
 // adds the live parts (tone ladders, the contrast lab, measured ratios).
 
-import { esc, seg, dot } from './layout.js';
+import { esc, seg, segHighlight, dot } from './layout.js';
 import { SCREENS, phone, icon } from './screens.js';
 import { contrastOfToneGap } from '../../lib/color/math.js';
 
@@ -109,7 +109,7 @@ export const landing = (ctx) => {
       <label class="l-range"><span>Hue</span><input type="range" id="l-hue" min="0" max="359" value="300"></label>
       <label class="l-range"><span>Background tone</span><input type="range" id="l-bg" min="51" max="100" value="95"></label>
       <div class="l-range"><span>Tone gap</span>
-        <div class="seg nums" id="l-gap"><span class="seg-hl" aria-hidden="true"></span>${[30, 40, 51].map((g) => `<button type="button" data-value="${g}" aria-pressed="${g === 51}">${g}</button>`).join('')}</div>
+        <div class="seg nums" id="l-gap">${segHighlight}${[30, 40, 51].map((g) => `<button type="button" data-value="${g}" aria-pressed="${g === 51}">${g}</button>`).join('')}</div>
       </div>
       ${ladder('l-lab-ladder')}
     </div>

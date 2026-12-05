@@ -2,7 +2,7 @@
 // figure is computed from the real config and math; assets/why.js adds the
 // live parts (the gap slider, the gamut plane, the pairs of the palette worn).
 
-import { esc, seg, dot } from './layout.js';
+import { esc, seg, segHighlight, dot } from './layout.js';
 import { MOON, SUN, word } from './landing.js';
 import { contrast, contrastOfToneGap, formatHex, luminanceOfTone, solve } from '../../lib/color/math.js';
 
@@ -178,7 +178,7 @@ export const why = (ctx) => {
 <section class="l-section w-step">
   <div class="l-wrap w-split reverse">
     <figure class="w-plane-card">
-      <div class="seg nums w-seeds" id="w-seed"><span class="seg-hl" aria-hidden="true"></span>${['primary', 'neutral', 'accent', 'error']
+      <div class="seg nums w-seeds" id="w-seed">${segHighlight}${['primary', 'neutral', 'accent', 'error']
         .map((k, i) => `<button type="button" data-value="${k}" aria-pressed="${i === 0}">${k[0].toUpperCase()}${k.slice(1)}</button>`)
         .join('')}</div>
       <div class="w-plane">
