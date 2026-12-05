@@ -115,8 +115,10 @@ const turnWheel = () => {
 
 // Controls marked data-reveal recolor the page with a circle that grows from
 // the press. A new press skips a running reveal, and clicks pass through it.
+// With reduced motion the new palette fades in instead (site.css).
 const reveal = (button, e, update) => {
-  if (!document.startViewTransition || calm.matches) return update();
+  if (!document.startViewTransition) return update();
+  if (calm.matches) return document.startViewTransition(update);
   const box = button.getBoundingClientRect();
   const x = e.detail ? e.clientX : box.left + box.width / 2;
   const y = e.detail ? e.clientY : box.top + box.height / 2;
@@ -126,7 +128,7 @@ const reveal = (button, e, update) => {
     .then(() =>
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' },
+        { duration: 400, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' },
       ),
     )
     .catch(() => {});

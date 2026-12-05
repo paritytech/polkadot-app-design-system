@@ -87,8 +87,43 @@ const placeDot = (cls, t, c, hex, label) => {
   return el;
 };
 
+// The roles leave the seed for their tones, nearest first: the step the
+// paragraph beside the plane describes. Played when the plane first comes into
+// view and on each seed picked; a palette switch just moves them.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let planeSeen = false;
+let emanatePending = true;
+
+const emanate = () => {
+  const dots = $('w-dots');
+  const roles = [...dots.querySelectorAll('.w-role-dot')];
+  if (!roles.length) return;
+  emanatePending = false;
+  dots.classList.remove('waiting');
+  const seed = dots.querySelector('.w-seed-dot').getBoundingClientRect();
+  const centre = (r) => [r.x + r.width / 2, r.y + r.height / 2];
+  const [sx, sy] = centre(seed);
+  roles
+    .map((el) => {
+      const [x, y] = centre(el.getBoundingClientRect());
+      return { el, dx: sx - x, dy: sy - y };
+    })
+    .sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy))
+    .forEach(({ el, dx, dy }, i, all) => {
+      const keyframes = calm.matches
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ transform: `translate(${dx}px, ${dy}px) scale(0.6)`, opacity: 0 }, { transform: 'none', opacity: 1 }];
+      el.animate(keyframes, {
+        duration: calm.matches ? 200 : 460,
+        delay: calm.matches ? 0 : Math.round(260 * (i / all.length) ** 0.7),
+        easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        fill: 'backwards',
+      });
+    });
+};
+
 let planeHue = null;
-const renderPlane = () => {
+const renderPlane = (fromSeed = false) => {
   const [C0, H, seedHex] = seedOf(seedKey);
   if (planeHue !== `${seedKey}${H}`) {
     plane.cMax = Math.min(0.37, Math.max(0.06, C0 * 2));
@@ -107,6 +142,7 @@ const renderPlane = () => {
   }
   const word = seedKey[0].toUpperCase() + seedKey.slice(1);
   $('w-plane-caption').textContent = `Every color sRGB can show at the ${word.toLowerCase()} seed's hue: tone up, chroma right. The ringed dot is the seed; the ${roles.length} small ones are the roles made from it, each at its exact tone.`;
+  if (planeSeen && (fromSeed || emanatePending)) emanate();
 };
 
 $('w-seed').addEventListener('click', (e) => {
@@ -115,8 +151,19 @@ $('w-seed').addEventListener('click', (e) => {
   seedKey = button.dataset.value;
   for (const b of $('w-seed').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
   placeHighlights();
-  renderPlane();
+  renderPlane(true);
 });
+
+$('w-dots').classList.add('waiting');
+new IntersectionObserver(
+  ([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    planeSeen = true;
+    emanate();
+  },
+  { threshold: 0.4 },
+).observe($('w-dots'));
 
 // --- step 5: every text pair ---------------------------------------------------------
 

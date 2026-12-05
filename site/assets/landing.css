@@ -608,6 +608,9 @@ main.landing {
 .l-more a:active {
   background: var(--bg-fill-subtle);
 }
+.l-idea-link:active {
+  opacity: 0.7;
+}
 .l-more b {
   font-size: 18px;
 }
@@ -637,17 +640,18 @@ main.landing {
       translate: 0 36px;
     }
   }
+  /* Each line follows a little sooner than the last, so the group settles as one. */
   .l-hero-copy > :nth-child(2) {
-    transition-delay: 40ms;
+    transition-delay: 50ms;
   }
   .l-hero-copy > :nth-child(3) {
-    transition-delay: 80ms;
+    transition-delay: 90ms;
   }
   .l-hero-copy > :nth-child(4) {
     transition-delay: 120ms;
   }
   .l-hero-copy > :nth-child(5) {
-    transition-delay: 160ms;
+    transition-delay: 140ms;
   }
   .l-hp-center {
     transition-delay: 100ms;
@@ -671,9 +675,20 @@ main.landing {
   .l-idea-link svg {
     transition: transform 200ms var(--ease-out);
   }
+  /* A gap picked from the switch glides; a dragged slider moves the pins with the finger. */
   #l-lab-ladder::before,
   #l-lab-ladder::after {
     transition: left 120ms var(--ease-out);
+  }
+  .l-lab:has(input:active) #l-lab-ladder::before,
+  .l-lab:has(input:active) #l-lab-ladder::after {
+    transition: none;
+  }
+  .l-pill {
+    transition: transform 160ms var(--ease-out);
+  }
+  .l-pill:active {
+    transform: scale(0.97);
   }
 }
 

@@ -241,6 +241,10 @@
   translate: -50% -50%;
   border-radius: 50%;
 }
+/* Hidden until the plane comes into view and they leave the seed (why.js). */
+.w-dots.waiting .w-role-dot {
+  opacity: 0;
+}
 .w-role-dot {
   width: 12px;
   height: 12px;
@@ -354,21 +358,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .w-hero .l-wrap > :nth-child(2) {
-    transition-delay: 40ms;
+    transition-delay: 50ms;
   }
   .w-hero .l-wrap > :nth-child(3) {
-    transition-delay: 80ms;
+    transition-delay: 90ms;
   }
   .w-hero .l-wrap > :nth-child(4) {
     transition-delay: 120ms;
-  }
-  #w-cursor line,
-  #w-cursor circle {
-    transition: cy 120ms var(--ease-out);
-  }
-  .w-role-dot,
-  .w-seed-dot {
-    transition: top 240ms var(--ease-out), left 240ms var(--ease-out);
   }
 }
 

@@ -1653,6 +1653,17 @@ body[data-view='all'] .view-single {
   animation: none;
   mix-blend-mode: normal;
 }
+/* Gentler, not nothing: without motion the new palette fades in over the old. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: palette-fade 200ms ease both;
+  }
+}
+@keyframes palette-fade {
+  from {
+    opacity: 0;
+  }
+}
 
 /* Press feedback lands with the finger, for links that act as controls. */
 .site-nav a:active {
@@ -1669,9 +1680,9 @@ body[data-view='all'] .view-single {
   .seg button:active {
     transform: scale(0.97);
   }
-  /* The brand's wheel turns a notch each time the theme changes. */
+  /* The brand's wheel turns a notch each time the theme changes, landing with the reveal. */
   .brand-dot {
-    transition: rotate 700ms var(--ease-boop);
+    transition: rotate 400ms var(--ease-boop);
   }
 }
 
