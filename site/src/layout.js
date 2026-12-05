@@ -25,7 +25,7 @@ export const PREFS_KEY = 'polkadot-app-colors';
  * `wide` pages lay out their own full-bleed sections (landing.css) and may add
  * their own stylesheets and scripts from assets/.
  */
-export const page = ({ file, title, description, body, buildInfo, ids, themeColors, dataset, wide = false, css = [], js = [], plainTitle = false }) => `<!doctype html>
+export const page = ({ file, title, description, body, buildInfo, ids, themeColors, wide = false, css = [], js = [], plainTitle = false }) => `<!doctype html>
 <html lang="en" data-theme="berlin" data-mode="light" data-contrast="standard" data-accent="blue" data-palette="generated" data-follow="theme mode accent">
 <head>
 <meta charset="utf-8">
@@ -109,7 +109,7 @@ ${preHighlight(ids)}
 ${body}
 </main>
 <footer class="site-footer">Built from <code>${esc(buildInfo)}</code> of <a href="https://github.com/paritytech/polkadot-app-design-system">paritytech/polkadot-app-design-system</a>. Every color on this page comes from the generated palette.</footer>
-${dataset ? dataToggle(dataset, file) : ''}<script type="module" src="assets/app.js"></script>${js.map((f) => `\n<script type="module" src="assets/${f}"></script>`).join('')}
+<script type="module" src="assets/app.js"></script>${js.map((f) => `\n<script type="module" src="assets/${f}"></script>`).join('')}
 </body>
 </html>
 `;
@@ -134,30 +134,6 @@ const preHighlight = (ids) => {
   );
   return `<style>${['.seg:not(.placed) > [aria-pressed="true"]', ...selectors].join(',')}{background:var(--bg-surface-container);box-shadow:0 1px 3px var(--shadow-soft);color:var(--fg-primary)}</style>`;
 };
-
-/**
- * Dev builds only (`npm run site:dev`), and only when asked for with `?dev`:
- * flip between the real seeds and the worst-case fixture (site/fixtures), on
- * the same page and settings, to see what long names and odd seeds break.
- */
-const dataToggle = (dataset, file) => `<nav class="dev-data" aria-label="Data" hidden>
-<style>.dev-data:not([hidden]){position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;z-index:100;display:flex;gap:2px;padding:3px;border-radius:999px;background:#e5e5e5;font:500 13px/1 system-ui,sans-serif;box-shadow:0 4px 16px #0003}.dev-data a{padding:8px 14px;white-space:nowrap;border-radius:999px;color:#333;text-decoration:none}.dev-data a[aria-current]{background:#fff;color:#000}</style>
-<a href="${dataset === 'demo' ? file : `../${file}`}"${dataset === 'demo' ? ' aria-current="true"' : ''}>Demo data</a><a href="${dataset === 'worst' ? file : `worst/${file}`}"${dataset === 'worst' ? ' aria-current="true"' : ''}>Worst case</a>
-<script>
-  (function () {
-    try {
-      if (new URLSearchParams(location.search).has('dev')) sessionStorage.setItem('dev', '1');
-      if (!sessionStorage.getItem('dev')) return;
-    } catch (e) {
-      return;
-    }
-    var nav = document.currentScript.parentNode;
-    nav.hidden = false;
-    for (var a of nav.querySelectorAll('a')) a.href += location.search;
-  })();
-</script>
-</nav>
-`;
 
 /** The one highlight of a switch: the span casts the shadow, its child is the clipped fill (app.js). */
 export const segHighlight = '<span class="seg-hl" aria-hidden="true"><i></i></span>';

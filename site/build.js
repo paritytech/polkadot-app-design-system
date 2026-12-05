@@ -14,6 +14,7 @@ import { why } from './src/why.js';
 import * as pages from './src/pages.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const DIST = join(HERE, 'dist');
 
 // Roles the generated palette adds, mapped to what the Android app uses for
 // them today, so "today" mockups render the way the app does.
@@ -72,12 +73,8 @@ const buildInfo = () => {
   }
 };
 
-/**
- * Builds the site from the color config under `root` into `dist`. `dataset`
- * ('demo' or 'worst') adds the dev-only data toggle; leave it out for a real build.
- */
-export const buildSite = ({ root = ROOT, dist: DIST = join(HERE, 'dist'), outDir, dataset } = {}) => {
-  const run = buildColor({ root, ...(outDir ? { outDir } : {}) });
+export const buildSite = () => {
+  const run = buildColor();
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
 
@@ -135,7 +132,7 @@ export const buildSite = ({ root = ROOT, dist: DIST = join(HERE, 'dist'), outDir
   };
   for (const { file } of PAGES) {
     const [title, description, body] = bodies[file];
-    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, ids, themeColors, dataset, ...LAYOUTS[file] }));
+    write(join(DIST, file), page({ file, title, description, body, buildInfo: info, ids, themeColors, ...LAYOUTS[file] }));
   }
   return { run, dist: DIST };
 };
