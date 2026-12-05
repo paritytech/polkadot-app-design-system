@@ -91,6 +91,7 @@ export const placeHighlights = () => {
     hl.style.width = `${on.offsetWidth}px`;
     hl.style.height = `${on.offsetHeight}px`;
     hl.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+    seg.classList.add('placed');
     // A switch that scrolls sideways keeps its choice in view.
     if (seg.scrollWidth > seg.clientWidth) seg.scrollLeft = on.offsetLeft - (seg.clientWidth - on.offsetWidth) / 2;
   }

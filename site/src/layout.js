@@ -1,5 +1,7 @@
 // Page shell, navigation and the control bar.
 
+import { MEDIA } from './screens.js';
+
 export const PAGES = [
   { file: 'index.html', nav: null },
   { file: 'why.html', nav: 'How it works' },
@@ -54,14 +56,37 @@ export const page = ({ file, title, description, body, buildInfo, ids, themeColo
     root.dataset.accent = pick('accent') || 'blue';
     root.dataset.mode = pick('mode') || (m && m('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     root.dataset.contrast = m && m('(prefers-contrast: more)').matches ? 'high' : 'standard';
+
+    // Phones and frames that follow the controls take the same choices as the
+    // parser adds them, so they never paint in the defaults they were built with.
+    var follow = { theme: root.dataset.theme, mode: root.dataset.mode, accent: root.dataset.accent, contrast: q.get('contrast') === 'high' ? 'high' : 'standard' };
+    var fix = function (el) {
+      if (el === root || !el.getAttribute) return;
+      var keys = (el.getAttribute('data-follow') || '').split(' ');
+      for (var i = 0; i < keys.length; i++) if (follow[keys[i]]) el.setAttribute('data-' + keys[i], follow[keys[i]]);
+    };
+    var watch = new MutationObserver(function (records) {
+      for (var r = 0; r < records.length; r++)
+        for (var n = 0; n < records[r].addedNodes.length; n++) {
+          var node = records[r].addedNodes[n];
+          if (node.nodeType !== 1) continue;
+          fix(node);
+          var inner = node.querySelectorAll('[data-follow]');
+          for (var j = 0; j < inner.length; j++) fix(inner[j]);
+        }
+    });
+    watch.observe(root, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () {
+      watch.disconnect();
+    });
   })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="colors.css">
 <link rel="stylesheet" href="today.css">
 <link rel="stylesheet" href="assets/site.css">${css.map((f) => `\n<link rel="stylesheet" href="assets/${f}">`).join('')}
+${preHighlight(ids)}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e6007a'/%3E%3C/svg%3E">
 </head>
 <body data-show="${file === 'mockups.html' || file === 'edges.html' ? 'compare' : 'generated'}" data-view="single">
@@ -71,6 +96,9 @@ export const page = ({ file, title, description, body, buildInfo, ids, themeColo
     var q = new URLSearchParams(location.search);
     if (q.get('palette')) document.body.dataset.show = q.get('palette');
     if (q.get('view')) document.body.dataset.view = q.get('view');
+    // Choices that only the switches show, for their first paint.
+    document.body.dataset.media = q.get('media') || 'snow';
+    document.body.dataset.contrastPick = q.get('contrast') || 'standard';
   })();
 </script>
 <header class="site-header"><div class="site-header-inner">
@@ -85,6 +113,27 @@ ${dataset ? dataToggle(dataset, file) : ''}<script type="module" src="assets/app
 </body>
 </html>
 `;
+
+/**
+ * The pressed option of every switch, drawn in CSS from the choices on <html>
+ * and <body>, so a switch shows its choice on the first paint. app.js then
+ * slides one highlight under it and marks the switch `placed`.
+ */
+const preHighlight = (ids) => {
+  const worn = [
+    [':root', 'theme', 'theme', ids.theme],
+    [':root', 'accent', 'accent', ids.accent],
+    [':root', 'mode', 'mode', ['light', 'dark']],
+    ['body', 'contrast-pick', 'contrast', ['standard', 'high']],
+    ['body', 'show', 'palette', ['generated', 'today', 'compare']],
+    ['body', 'view', 'view', ['single', 'all']],
+    ['body', 'media', 'media', Object.keys(MEDIA)],
+  ];
+  const selectors = worn.flatMap(([scope, attr, control, values]) =>
+    values.map((v) => `${scope}[data-${attr}="${v}"] [data-control="${control}"]:not(.placed) > [data-value="${v}"]`),
+  );
+  return `<style>${['.seg:not(.placed) > [aria-pressed="true"]', ...selectors].join(',')}{background:var(--bg-surface-container);box-shadow:0 1px 3px var(--shadow-soft);color:var(--fg-primary)}</style>`;
+};
 
 /** Dev builds only: flip between the real seeds and the worst-case fixture, on the same page and settings. */
 const dataToggle = (dataset, file) => `<nav class="dev-data" aria-label="Data">
