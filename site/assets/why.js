@@ -178,6 +178,10 @@ const maxChromaAt = (t, h) => {
 // them; the gamut's edge is drawn as a path at the canvas's own resolution.
 const TEXTURE = 128;
 let field = null;
+// Each hue's field is built once, and only while the plane is near the screen,
+// so a palette switch elsewhere on the page never waits for it.
+const fields = new Map();
+let planeNear = false;
 
 const buildField = (h) => {
   const edge = Array.from({ length: 401 }, (_, i) => maxChromaAt(i / 4, h));
@@ -189,7 +193,11 @@ const buildField = (h) => {
     let inside = colorAt(t, 0, h);
     for (let x = 0; x < TEXTURE; x++) {
       inside = colorAt(t, ((x + 0.5) / TEXTURE) * plane.cMax, h) ?? inside;
-      img.data.set([...inside, 255], (y * TEXTURE + x) * 4);
+      const at = (y * TEXTURE + x) * 4;
+      img.data[at] = inside[0];
+      img.data[at + 1] = inside[1];
+      img.data[at + 2] = inside[2];
+      img.data[at + 3] = 255;
     }
   }
   texture.getContext('2d').putImageData(img, 0, 0);
@@ -267,11 +275,12 @@ const emanate = () => {
 let planeHue = null;
 const renderPlane = (fromSeed = false) => {
   const [C0, H, seedHex] = seedOf(seedKey);
-  if (planeHue !== `${seedKey}${H}`) {
-    plane.cMax = Math.min(0.37, Math.max(0.06, C0 * 2));
-    field = buildField(H);
+  plane.cMax = Math.min(0.37, Math.max(0.06, C0 * 2));
+  if (planeNear && planeHue !== `${plane.cMax} ${H}`) {
+    planeHue = `${plane.cMax} ${H}`;
+    if (!fields.has(planeHue)) fields.set(planeHue, buildField(H));
+    field = fields.get(planeHue);
     paintPlane();
-    planeHue = `${seedKey}${H}`;
   }
   const dots = $('w-dots');
   dots.replaceChildren(placeDot('w-seed-dot', tone(seedHex), C0, seedHex, 'The seed'));
@@ -298,6 +307,13 @@ $('w-seed').addEventListener('click', (e) => {
 });
 
 new ResizeObserver(paintPlane).observe($('w-canvas'));
+new IntersectionObserver(
+  ([entry]) => {
+    planeNear = entry.isIntersecting;
+    if (planeNear) renderPlane();
+  },
+  { rootMargin: '50% 0px' },
+).observe($('w-canvas'));
 $('w-dots').classList.add('waiting');
 new IntersectionObserver(
   ([entry], observer) => {

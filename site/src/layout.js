@@ -159,15 +159,12 @@ const dataToggle = (dataset, file) => `<nav class="dev-data" aria-label="Data" h
 </nav>
 `;
 
-/** Controls that recolor the page itself, with a reveal. */
-const RECOLOR = new Set(['theme', 'mode', 'accent']);
-
 /** The one highlight of a switch: the span casts the shadow, its child is the clipped fill (app.js). */
 export const segHighlight = '<span class="seg-hl" aria-hidden="true"><i></i></span>';
 
 /** A segmented switch. `app.js` slides its one highlight to the pressed option. */
 export const seg = (name, options, cls = '') =>
-  `<div class="seg ${cls}" data-control="${name}"${RECOLOR.has(name) ? ' data-reveal' : ''}>${segHighlight}${options
+  `<div class="seg ${cls}" data-control="${name}">${segHighlight}${options
     .map(([value, inner, label]) => `<button type="button" data-value="${value}"${label ? ` aria-label="${esc(label)}"` : ''}>${inner}</button>`)
     .join('')}</div>`;
 

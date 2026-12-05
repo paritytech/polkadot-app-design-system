@@ -155,7 +155,7 @@ export const landing = (ctx) => {
     <p class="l-kicker">Themes</p>
     <h2 class="l-h2">${themes.length === 1 ? 'One city.' : `${word(themes.length)} cities.`} One table.</h2>
     <p class="l-sub">Same roles, same tones. Only the seeds change. Pick one and the page follows.</p>
-    <div class="l-themes" data-control="theme" data-reveal style="--cols:${themes.length <= 4 ? themes.length : themes.length % 3 === 0 ? 3 : 4}">
+    <div class="l-themes" data-control="theme" style="--cols:${themes.length <= 4 ? themes.length : themes.length % 3 === 0 ? 3 : 4}">
       ${themes
         .map(
           ([id, t]) => `<div class="l-theme" data-palette="generated" data-theme="${id}" data-mode="light" data-contrast="standard" data-accent="blue" data-follow="mode contrast accent">

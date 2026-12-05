@@ -118,27 +118,6 @@ const turnWheel = () => {
   document.querySelector('.brand-dot').style.rotate = `${turns * 90}deg`;
 };
 
-// Controls marked data-reveal recolor the page with a circle that grows from
-// the press. A new press skips a running reveal, and clicks pass through it.
-// With reduced motion the new palette fades in instead (site.css).
-const reveal = (button, e, update) => {
-  if (!document.startViewTransition) return update();
-  if (calm.matches) return document.startViewTransition(update);
-  const box = button.getBoundingClientRect();
-  const x = e.detail ? e.clientX : box.left + box.width / 2;
-  const y = e.detail ? e.clientY : box.top + box.height / 2;
-  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  const transition = document.startViewTransition(update);
-  transition.ready
-    .then(() =>
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 400, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' },
-      ),
-    )
-    .catch(() => {});
-};
-
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-control] button');
   if (!button) return;
@@ -148,8 +127,8 @@ document.addEventListener('click', (e) => {
   state[key] = button.dataset.value;
   if (WORN.includes(key)) remember();
   if (key === 'theme') turnWheel();
-  if (control.hasAttribute('data-reveal')) reveal(button, e, apply);
-  else apply();
+  // The new palette lands at once, so the next press is never kept waiting.
+  apply();
 });
 
 // The header is clear at the top and turns into a material once the page scrolls.
