@@ -339,11 +339,12 @@ p {
   gap: 10px;
   white-space: nowrap;
 }
-.brand-dot {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: conic-gradient(#e6007a, #d96c21, #10b981, #4d8dff, #7c3aed, #e6007a);
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  /* Black and white in Berlin, the theme's own color in the others. */
+  fill: var(--bg-action-primary);
 }
 .site-nav {
   display: flex;
@@ -1659,8 +1660,8 @@ body[data-view='all'] .view-single {
   .seg button:active {
     transform: scale(0.97);
   }
-  /* The brand's wheel turns a notch each time the theme changes. */
-  .brand-dot {
+  /* The brand mark turns one dot onward each time the theme changes. */
+  .brand-mark {
     transition: rotate 400ms var(--ease-boop);
   }
 }
