@@ -1,35 +1,136 @@
-// "How it works": the live parts. The gap slider, the gamut plane of a seed,
-// and every text pair of the palette the page wears.
+// "How it works": the live parts. The lightness trap, the chart you drag, the
+// gamut plane of a seed, every text pair of the palette the page wears, and
+// the checks, run again on a palette the reader bends.
 
-import { dataReady, placeHighlights } from './app.js';
-import { composite, contrast, fromLinear, hexToOklch, luminanceOfTone, oklchToLinear, tone } from './math.js';
+import { boop, dataReady, placeHighlights } from './app.js';
+import { expandRules, measurePair } from './checks.js';
+import { composite, contrast, formatHex, fromLinear, hexToOklch, luminanceOfTone, oklchToLinear, solve, tone } from './math.js';
 
 const root = document.documentElement;
 const W = JSON.parse(document.getElementById('w-data').textContent);
 const $ = (id) => document.getElementById(id);
 let data = null;
 
-// --- step 3: the gap slider ---------------------------------------------------------
+/** A switch that only this page reads: presses it, slides its highlight, returns the value. */
+const pick = (seg, onPick) =>
+  seg.addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    for (const b of seg.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+    placeHighlights();
+    onPick(button.dataset.value);
+  });
+
+/** The count changed: a small boop, the same one the landing's verdicts use. */
+const setCount = (el, value) => {
+  if (el.textContent === String(value)) return;
+  el.textContent = value;
+  boop(el);
+};
+
+// --- step 2: the trap ----------------------------------------------------------------
+
+const hslHex = (h, s, l) => {
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return formatHex({ r: f(0), g: f(8), b: f(4) });
+};
+
+let space = 'hsl';
+const renderTrap = () => {
+  const v = +$('w-light').value;
+  const hexes = W.hues.map((h) => (space === 'hsl' ? hslHex(h, 1, v / 100) : solve(v, 0.2, h).hex));
+  const ratios = hexes.map((hex) => contrast('#ffffff', hex));
+  [...$('w-trap').children].forEach((el, i) => {
+    el.style.background = hexes[i];
+    el.dataset.pass = String(ratios[i] >= 4.5);
+    el.lastElementChild.textContent = ratios[i].toFixed(2);
+  });
+  setCount($('w-count'), ratios.filter((r) => r >= 4.5).length);
+  $('w-light-label').textContent = space === 'hsl' ? `Lightness ${v}%` : `Tone ${v}`;
+  const [lo, hi] = [Math.min(...ratios).toFixed(2), Math.max(...ratios).toFixed(2)];
+  $('w-trap-note').textContent =
+    space === 'hsl'
+      ? `One HSL lightness, and white text runs from ${lo} to ${hi}:1. The hues turn readable one by one.`
+      : `One tone, and white text stays between ${lo} and ${hi}:1. Every hue turns readable at once, just under tone 50.`;
+};
+$('w-light').addEventListener('input', renderTrap);
+pick($('w-space'), (value) => {
+  space = value;
+  renderTrap();
+});
+
+// --- step 3: the chart you drag --------------------------------------------------------
 
 const { chart: C } = W;
 const gx = (g) => C.l + (g / 100) * (C.w - C.l - C.r);
 const gy = (ratio) => C.t + (1 - Math.log(ratio) / Math.log(21)) * (C.h - C.t - C.b);
+/** Where a dragged gap catches: the icon and the text thresholds. */
+const DETENTS = [40, 51];
+const VERDICTS = { pass: 'Text passes', warn: 'Icons only', fail: 'Fails' };
+let liveVerdict = null;
 
 const renderGap = () => {
   const g = +$('w-gap').value;
+  const at = $('w-at');
+  at.max = String(100 - g);
+  const lo = Math.min(+at.value, 100 - g);
   const [worst, best] = W.gaps[g];
+
+  // The pair itself, in the worn theme's hue: text at the low tone, background at the high one.
+  const [, H] = W.themes[root.dataset.theme].primary;
+  const bg = solve(lo + g, 0.03, H).hex;
+  const fg = solve(lo, 0.14, H).hex;
+  const ratio = contrast(fg, bg);
+  const live = $('w-live');
+  live.style.background = bg;
+  live.style.color = fg;
+  $('w-live-ratio').textContent = `${ratio.toFixed(2)}:1`;
+  $('w-live-tones').textContent = `Text at tone ${lo}, background at ${lo + g}`;
+  const verdict = ratio >= 4.5 ? 'pass' : ratio >= 3 ? 'warn' : 'fail';
+  const badge = $('w-live-badge');
+  badge.className = `badge ${verdict}`;
+  badge.textContent = VERDICTS[verdict];
+  if (liveVerdict && liveVerdict !== verdict) boop(badge);
+  liveVerdict = verdict;
+
   const cursor = $('w-cursor');
-  cursor.querySelector('line').setAttribute('x1', gx(g));
-  cursor.querySelector('line').setAttribute('x2', gx(g));
-  const dot = cursor.querySelector('circle');
-  dot.setAttribute('cx', gx(g));
-  dot.setAttribute('cy', gy(worst));
-  const verdict = worst >= 4.5 ? 'enough for text' : worst >= 3 ? 'enough for icons' : 'not enough for either';
+  for (const k of ['x1', 'x2']) cursor.querySelector('line').setAttribute(k, gx(g));
+  cursor.querySelector('.w-cursor-dot').setAttribute('cx', gx(g));
+  cursor.querySelector('.w-cursor-dot').setAttribute('cy', gy(worst));
+  $('w-at-dot').setAttribute('cx', gx(g));
+  $('w-at-dot').setAttribute('cy', gy(Math.max(1, ratio)));
+  const enough = worst >= 4.5 ? 'enough for text' : worst >= 3 ? 'enough for icons' : 'not enough for either';
   $('w-readout').textContent =
     g === 0
       ? 'A gap of 0 tones is the same lightness twice: 1:1, whatever the hues.'
-      : `A gap of ${g} tones gives at least ${worst.toFixed(2)}:1 and at most ${best.toFixed(2)}:1. The worst case is ${verdict}.`;
+      : `A gap of ${g} tones gives at least ${worst.toFixed(2)}:1 and at most ${best.toFixed(2)}:1, ${enough}.`;
 };
+
+// Drag or tap the chart itself to pick a gap.
+const chart = document.querySelector('.w-chart');
+const gapAt = (e) => {
+  const box = chart.getBoundingClientRect();
+  const raw = ((((e.clientX - box.left) / box.width) * C.w - C.l) / (C.w - C.l - C.r)) * 100;
+  const caught = DETENTS.find((d) => Math.abs(raw - d) <= 1.5);
+  return caught ?? Math.max(0, Math.min(100, Math.round(raw)));
+};
+const dragGap = (e) => {
+  const g = gapAt(e);
+  if (+$('w-gap').value === g) return;
+  $('w-gap').value = String(g);
+  renderGap();
+};
+chart.addEventListener('pointerdown', (e) => {
+  chart.setPointerCapture(e.pointerId);
+  dragGap(e);
+});
+chart.addEventListener('pointermove', (e) => {
+  if (chart.hasPointerCapture(e.pointerId)) dragGap(e);
+});
+$('w-gap').addEventListener('input', renderGap);
+$('w-at').addEventListener('input', renderGap);
 
 // --- step 4: the gamut plane -------------------------------------------------------
 
@@ -222,10 +323,26 @@ const el = (name, attrs) => {
   return node;
 };
 
+let pairs = [];
+let pairPick = 0;
+let pairGeometry = null;
+
+const showPair = (i) => {
+  if (!pairs.length) return;
+  pairPick = Math.max(0, Math.min(pairs.length - 1, i));
+  const p = pairs[pairPick];
+  const gap = Math.abs(p.fgT - p.bgT);
+  $('w-pair-detail').innerHTML = `<span class="w-pair-sample" style="background:${p.bgHex};color:${p.fgHex}">Aa</span><span><span><code>${p.fg}</code> on <code>${p.bg}</code></span><b>${gap.toFixed(1)} tones apart · ${p.ratio.toFixed(2)}:1</b></span>`;
+  const { x, width } = pairGeometry(pairPick);
+  const mark = $('w-pairs').querySelector('.w-pair-pick');
+  mark.setAttribute('x', x - 3);
+  mark.setAttribute('width', width + 6);
+};
+
 const renderPairs = () => {
   const tokens = data && data.detail[paletteId()];
   if (!tokens) return;
-  const pairs = W.textPairs
+  pairs = W.textPairs
     .filter(([bg, fg]) => tokens[bg] && tokens[fg])
     .map(([bg, fg]) => {
       const bgHex = tokens[bg][0].slice(0, 7);
@@ -248,10 +365,11 @@ const renderPairs = () => {
     label.textContent = g;
     svg.append(label);
   }
+  pairGeometry = (i) => ({ x: pad.l + i * col + Math.min(1, col * 0.12), width: Math.max(1, col - 2 * Math.min(1, col * 0.12)) });
+  svg.append(el('rect', { class: 'w-pair-pick', y: 2, height: h - 4, rx: 6 }));
   pairs.forEach((p, i) => {
     const gap = Math.abs(p.fgT - p.bgT);
-    const x = pad.l + i * col + Math.min(1, col * 0.12);
-    const width = Math.max(1, col - 2 * Math.min(1, col * 0.12));
+    const { x, width } = pairGeometry(i);
     const g = el('g', {});
     const title = el('title', {});
     title.textContent = `${p.fg} on ${p.bg}: ${gap.toFixed(1)} tones apart, ${p.ratio.toFixed(2)}:1`;
@@ -264,18 +382,89 @@ const renderPairs = () => {
   const label = el('text', { class: 'w-threshold-label', x: pad.l - 8, y: y(51) + 4, 'text-anchor': 'end' });
   label.textContent = '51';
   svg.append(label);
-  const closest = pairs[0];
-  const lowest = pairs.reduce((a, b) => (b.ratio < a.ratio ? b : a));
   svg.setAttribute('aria-label', `${pairs.length} text pairs by how many tones apart they sit, closest first.`);
   box.replaceChildren(svg);
-  $('w-pairs-summary').textContent = `All ${pairs.length} text pairs in the palette this page wears, each drawn in its own colors, as tall as the tones between text and background. The dashed line is 51 tones, 4.5:1 wherever a pair sits. The closest pair is ${Math.abs(closest.fgT - closest.bgT).toFixed(1)} tones apart. The lowest contrast of them all is ${lowest.ratio.toFixed(2)}:1, and text needs 4.5.`;
+  box.pad = pad;
+  box.col = col;
+  showPair(pairPick);
 };
+
+// Scrub the bars: the nearest one is picked and shown in its own colors above them.
+const pairsBox = $('w-pairs');
+const pairAt = (e) => {
+  const rect = pairsBox.getBoundingClientRect();
+  const x = e.clientX - rect.left - parseFloat(getComputedStyle(pairsBox).paddingLeft);
+  return Math.floor((x - pairsBox.pad.l) / pairsBox.col);
+};
+pairsBox.addEventListener('pointerdown', (e) => {
+  pairsBox.setPointerCapture(e.pointerId);
+  showPair(pairAt(e));
+});
+pairsBox.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse' || pairsBox.hasPointerCapture(e.pointerId)) showPair(pairAt(e));
+});
+pairsBox.addEventListener('keydown', (e) => {
+  const step = { ArrowLeft: -1, ArrowRight: 1, Home: -Infinity, End: Infinity }[e.key];
+  if (step === undefined) return;
+  e.preventDefault();
+  showPair(Number.isFinite(step) ? pairPick + step : step < 0 ? 0 : pairs.length - 1);
+});
+
+// --- step 6: try to break it ---------------------------------------------------------
+
+let breakRole = 'fg.secondary';
+let breakMoved = false;
+
+const renderBreak = () => {
+  const tokens = data && data.detail[paletteId()];
+  if (!tokens) return;
+  const original = tokens[breakRole][0];
+  const was = Math.round(tone(original.slice(0, 7)));
+  const input = $('w-break-tone');
+  if (!breakMoved) input.value = String(was);
+  const t = +input.value;
+  const [, chroma, hue] = hexToOklch(original.slice(0, 7));
+  const palette = Object.fromEntries(Object.entries(tokens).map(([role, [hex]]) => [role, { hex }]));
+  if (t !== was) palette[breakRole] = { hex: solve(t, chroma, hue).hex + original.slice(7) };
+  const fails = expandRules(data.pairing)
+    .map((pair) => measurePair(palette, pair, data.pairing))
+    .filter((m) => m && !m.pass)
+    .sort((a, b) => a.ratio / a.min - b.ratio / b.min);
+
+  $('w-break-label').textContent = t === was ? `Tone ${t}` : `Tone ${t}, was ${was}`;
+  setCount($('w-break-count'), fails.length);
+  $('w-break-verdict').textContent = fails.length ? "failing. This palette doesn't ship." : 'failing. This palette ships.';
+  $('w-break-reset').hidden = t === was;
+  const shown = fails.slice(0, 4).map(
+    (m) => `<li><span class="w-pair-sample" style="background:${m.bgHex};color:${m.fgHex}">Aa</span><span><code>${m.fg}</code> on <code>${m.bg}</code></span><b>${m.ratio.toFixed(2)}:1</b></li>`,
+  );
+  if (fails.length > 4) shown.push(`<li class="w-more">and ${fails.length - 4} more</li>`);
+  $('w-break-fails').innerHTML = shown.join('');
+};
+
+$('w-break-tone').addEventListener('input', () => {
+  breakMoved = true;
+  renderBreak();
+});
+$('w-break-reset').addEventListener('click', () => {
+  breakMoved = false;
+  renderBreak();
+});
+pick($('w-break-role'), (role) => {
+  breakRole = role;
+  breakMoved = false;
+  renderBreak();
+});
+
 
 // --- wiring ------------------------------------------------------------------------
 
 const renderPalette = () => {
+  renderGap();
   renderPlane();
   renderPairs();
+  breakMoved = false;
+  renderBreak();
 };
 
 $('w-gap').addEventListener('input', renderGap);
@@ -291,6 +480,7 @@ dataReady.then((d) => {
   renderPalette();
 });
 
+renderTrap();
 renderGap();
 renderPlane();
 placeHighlights();

@@ -27,16 +27,15 @@ const bestOfToneGap = (gap) => {
 
 const HUES = Array.from({ length: 12 }, (_, i) => i * 30);
 
-const strip = (label, hexes) => {
-  const ratios = hexes.map((h) => contrast('#ffffff', h));
-  return {
-    min: Math.min(...ratios),
-    max: Math.max(...ratios),
-    html: `<figure class="w-strip"><figcaption>${label}</figcaption><div class="w-swatches">${hexes
-      .map((h, i) => `<div class="w-swatch" style="background:${h}"><b>Aa</b><span>${fmt(ratios[i])}</span></div>`)
-      .join('')}</div></figure>`,
-  };
-};
+/** Twelve hues at one lightness, with white text and its ratio on each. assets/why.js redraws them. */
+const swatches = (hexes) =>
+  hexes
+    .map((h) => {
+      const ratio = contrast('#ffffff', h);
+      return `<div class="w-swatch" style="background:${h}" data-pass="${ratio >= 4.5}"><b>Aa</b><i></i><span>${fmt(ratio)}</span></div>`;
+    })
+    .join('');
+const spread = (hexes) => hexes.map((h) => contrast('#ffffff', h));
 
 const CHART = { w: 640, h: 300, l: 48, r: 16, t: 14, b: 34 };
 const gx = (g) => CHART.l + (g / 100) * (CHART.w - CHART.l - CHART.r);
@@ -62,7 +61,7 @@ const gapChart = () => {
   <path class="w-worst" d="${line(worst)}"/>
   ${target(3, 'icons 3:1')}${target(4.5, 'text 4.5:1')}
   ${mark(40)}${mark(51)}
-  <g id="w-cursor"><line class="w-cursor" y1="${CHART.t}" y2="${CHART.h - CHART.b}"/><circle class="w-cursor-dot" r="6"/></g>
+  <g id="w-cursor"><line class="w-cursor" y1="${CHART.t}" y2="${CHART.h - CHART.b}"/><circle class="w-cursor-dot" r="6"/><circle class="w-at-dot" id="w-at-dot" r="7"/></g>
 </svg>`;
 };
 
@@ -93,8 +92,9 @@ export const why = (ctx) => {
     )
     .join('');
 
-  const hsl = strip('Same HSL lightness: 50%', HUES.map((h) => hslHex(h, 1, 0.5)));
-  const toned = strip('Same tone: 50', HUES.map((h) => solve(50, 0.2, h).hex));
+  const hsl50 = HUES.map((h) => hslHex(h, 1, 0.5));
+  const hslRatios = spread(hsl50);
+  const toneRatios = spread(HUES.map((h) => solve(50, 0.2, h).hex));
 
   const seedRoles = {};
   for (const [name, r] of Object.entries(config.roles)) if (r.seed) (seedRoles[r.seed] ??= []).push(name);
@@ -108,6 +108,7 @@ export const why = (ctx) => {
     roles: Object.fromEntries(['primary', 'neutral', 'accent', 'error'].map((k) => [k, seedRoles[k] ?? []])),
     textPairs,
     chart: CHART,
+    hues: HUES,
     gaps: Array.from({ length: 101 }, (_, g) => [+contrastOfToneGap(g).toFixed(3), +bestOfToneGap(g).toFixed(3)]),
   };
 
@@ -127,7 +128,7 @@ export const why = (ctx) => {
   <div class="l-wrap">
     <p class="kicker l-rise">How it works</p>
     <h1 class="l-display l-rise">Why the<br>math wins.</h1>
-    <p class="l-lede l-rise">Hand-picked palettes look right and fail quietly. Here contrast is settled before a single color exists, then measured anyway. Six short steps.</p>
+    <p class="l-lede l-rise">Hand-picked palettes look right and fail quietly. Here contrast is settled before a single color exists. Six steps, and you can push on most of them.</p>
     <div class="l-switch l-rise">
       ${seg('theme', Object.entries(config.seeds.themes).map(([id, t]) => [id, `${dot(t.primary.hex)}${esc(t.name)}`]), 'lg')}
       ${seg('mode', [['light', SUN, 'Light'], ['dark', MOON, 'Dark']], 'lg icons')}
@@ -148,10 +149,16 @@ export const why = (ctx) => {
   <div class="l-wrap">
     <p class="l-kicker">2 · The trap</p>
     <h2 class="l-h2">A color picker's lightness lies.</h2>
-    <p class="l-sub">Give twelve hues the same HSL lightness and white text on them runs from ${fmt(hsl.min)} to ${fmt(hsl.max)}:1. Your eye agrees: the yellow looks pale, the blue looks deep. HSL lightness is arithmetic on the RGB channels, not what you see.</p>
-    ${hsl.html}
-    <p class="l-sub">Tone is lightness as people see it. Give the same hues the same tone and white text stays at ${fmt(toned.min)} to ${fmt(toned.max)}:1.</p>
-    ${toned.html}
+    <p class="l-sub">Drag the lightness and watch white text become readable, one hue at a time. Then switch to tone.</p>
+    <div class="w-trap">
+      <div class="w-trap-controls">
+        <div class="seg nums" id="w-space">${segHighlight}<button type="button" data-value="hsl" aria-pressed="true">HSL lightness</button><button type="button" data-value="tone" aria-pressed="false">Tone</button></div>
+        <label class="l-range w-light"><span id="w-light-label">Lightness 50%</span><input type="range" id="w-light" min="0" max="100" value="50"></label>
+        <p class="w-count"><b id="w-count">${hslRatios.filter((r) => r >= 4.5).length}</b> of 12 readable</p>
+      </div>
+      <div class="w-swatches" id="w-trap">${swatches(hsl50)}</div>
+      <p class="w-trap-note" id="w-trap-note">One HSL lightness, and white text runs from ${fmt(Math.min(...hslRatios))} to ${fmt(Math.max(...hslRatios))}:1. Tone keeps it within ${fmt(Math.min(...toneRatios))} to ${fmt(Math.max(...toneRatios))}:1.</p>
+    </div>
   </div>
 </section>
 
@@ -160,17 +167,25 @@ export const why = (ctx) => {
     <div>
       <p class="l-kicker">3 · The trick</p>
       <h2 class="l-h2">Contrast is a function of tone.</h2>
-      <p class="l-sub">WCAG measures contrast from luminance, the light a color sends to your eye. Tone, CIELAB L*, is that same luminance on a scale your eye reads evenly. So two tones fix the contrast between them. Hue and chroma can't move it.</p>
-      <div class="w-formula">
+      <p class="l-sub">Two tones fix the contrast between them; hue and chroma can't move it. Drag across the chart to pick a gap, then slide the pair from dark to light.</p>
+      <details class="w-formula">
+        <summary>The formula</summary>
+        <p>WCAG measures contrast from luminance Y, the light a color sends to your eye. Tone (CIELAB L*) is the same Y on a scale your eye reads evenly.</p>
         <div><code>contrast = (Y₁ + 0.05) / (Y₂ + 0.05)</code><span>Y is luminance, 0 to 1</span></div>
         <div><code>tone = 116 · ∛Y − 16</code><span>0 is black, 100 is white</span></div>
-      </div>
+      </details>
     </div>
     <figure class="w-chart-card">
       ${gapChart()}
+      <div class="w-live" id="w-live">
+        <b>Aa</b>
+        <div><span id="w-live-ratio">–</span><span class="badge" id="w-live-badge"></span></div>
+        <small id="w-live-tones"></small>
+      </div>
       <label class="l-range w-gap"><span>Tone gap</span><input type="range" id="w-gap" min="0" max="100" value="51"></label>
+      <label class="l-range w-at"><span>Where it sits</span><input type="range" id="w-at" min="0" max="49" value="20"></label>
       <p class="w-readout" id="w-readout">A gap of 51 tones gives at least ${fmt(contrastOfToneGap(51))}:1, wherever the pair sits.</p>
-      <figcaption>The band is everywhere a pair with that gap can sit, from the dark end to the light end. Its bottom edge is the worst case: ${fmt(contrastOfToneGap(40))}:1 at 40 tones, enough for icons, and ${fmt(contrastOfToneGap(51))}:1 at 51, enough for text.</figcaption>
+      <figcaption>The band is every place a pair with this gap can sit; its bottom edge is the worst one. The chart catches at 40 tones (icons) and 51 (text).</figcaption>
     </figure>
   </div>
 </section>
@@ -200,8 +215,11 @@ export const why = (ctx) => {
   <div class="l-wrap">
     <p class="l-kicker">5 · The table</p>
     <h2 class="l-h2">Every pair, far enough apart.</h2>
-    <p class="l-sub" id="w-pairs-summary">Every text pair in the palette this page wears, from its text's tone to its background's.</p>
-    <div class="w-pairs" id="w-pairs" style="--rows:${textPairs.length}"></div>
+    <p class="l-sub" id="w-pairs-summary">Every text pair in the palette this page wears, as tall as the tones between text and background. Scrub across them.</p>
+    <div class="w-pairs-card">
+      <div class="w-pair-detail" id="w-pair-detail" aria-live="polite"></div>
+      <div class="w-pairs" id="w-pairs" tabindex="0" aria-label="Text pairs. Use the arrow keys to step through them."></div>
+    </div>
   </div>
 </section>
 
@@ -214,6 +232,25 @@ export const why = (ctx) => {
       <div><b>${checks.toLocaleString('en')}</b><span>contrast and separation checks on every change, on the final hex values</span></div>
       <div><b>${failures}</b><span>failing right now. One failure and the palette doesn't ship.</span></div>
       <div><b>${config.overrides.length}</b><span>exceptions. Each one needs an id, a reason, an approver and a date.</span></div>
+    </div>
+    <div class="w-break">
+      <div class="w-break-copy">
+        <h3>Try to break it.</h3>
+        <p>Move one role's tone, and the build's contrast checks run again, right here, on the palette this page wears.</p>
+        <div class="seg nums" id="w-break-role">${segHighlight}${[
+          ['fg.secondary', 'Secondary text'],
+          ['fg.link', 'Links'],
+          ['bg.surface.main', 'Page'],
+        ]
+          .map(([role, label], i) => `<button type="button" data-value="${role}" aria-pressed="${i === 0}">${label}</button>`)
+          .join('')}</div>
+        <label class="l-range"><span id="w-break-label">Tone</span><input type="range" id="w-break-tone" min="0" max="100" value="50"></label>
+      </div>
+      <div class="w-break-result">
+        <p><b id="w-break-count">0</b> <span id="w-break-verdict">failing. This palette ships.</span></p>
+        <ul class="w-break-fails" id="w-break-fails"></ul>
+        <button type="button" class="w-reset" id="w-break-reset" hidden>Put it back</button>
+      </div>
     </div>
   </div>
 </section>

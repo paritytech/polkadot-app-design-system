@@ -84,6 +84,8 @@ export const buildSite = ({ root = ROOT, dist: DIST = join(HERE, 'dist'), outDir
   // Assets and generated CSS.
   cpSync(join(HERE, 'assets'), join(DIST, 'assets'), { recursive: true });
   cpSync(join(ROOT, 'lib', 'color', 'math.js'), join(DIST, 'assets', 'math.js'));
+  // The checks run in the browser too, on How it works (assets/why.js).
+  cpSync(join(ROOT, 'lib', 'color', 'checks.js'), join(DIST, 'assets', 'checks.js'));
   cpSync(join(run.outDir, 'css', 'colors.css'), join(DIST, 'colors.css'));
   write(join(DIST, 'today.css'), todayCss(run));
   cpSync(run.outDir, join(DIST, 'downloads'), { recursive: true });
