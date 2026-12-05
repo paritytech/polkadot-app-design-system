@@ -22,11 +22,32 @@ const paintLadder = (el, C, H) => {
 
 // --- the chosen theme ----------------------------------------------------------
 
+// The page and its text, pinned on the hero ladder at their tones. A theme
+// leaves them where they are; a mode moves them to the table's other column.
+const pinAt = (el, t) => {
+  const at = parseFloat(position(t));
+  el.style.transform = `translateX(${at}%)`;
+  el.dataset.edge = at < 14 ? 'start' : at > 86 ? 'end' : '';
+};
+const placePins = (tokens) => {
+  const pins = $('l-hero-pins');
+  const [bg, fg] = ['bg.surface.main', 'fg.primary'].map((role) => tokens[role]);
+  for (const el of pins.querySelectorAll('[data-pin]')) pinAt(el, tokens[el.dataset.pin][1]);
+  const [lo, hi] = [bg[1], fg[1]].sort((a, b) => a - b).map((t) => parseFloat(position(t)));
+  pins.querySelector('.l-pin-span').style.clipPath = `inset(0 ${100 - hi}% 0 ${lo}%)`;
+  const gap = pins.querySelector('.l-pin-gap');
+  pinAt(gap, (bg[1] + fg[1]) / 2);
+  gap.dataset.edge = '';
+  gap.firstElementChild.textContent = `${Math.round(Math.abs(fg[1] - bg[1]))} tones · ${contrast(fg[0].slice(0, 7), bg[0].slice(0, 7)).toFixed(1)}:1`;
+  // The first placement lands still; after it, mode switches glide.
+  if (!pins.classList.contains('placed')) requestAnimationFrame(() => pins.classList.add('placed'));
+};
+
 const renderTheme = () => {
   const { theme, mode, contrast: level, accent } = root.dataset;
   const t = seeds.themes[theme];
   paintLadder($('l-hero-ladder'), t.primary[0], t.primary[1]);
-  $('l-hero-caption').textContent = `${t.name}'s primary seed, from tone 0 to 100.`;
+  $('l-hero-caption').textContent = `${t.name}'s primary seed from tone 0 to 100, with the page and its text pinned at their tones. Switch the mode.`;
 
   // A seed that changed lands with a little squash, one after another.
   const hexes = { neutral: t.neutral[2], primary: t.primary[2], accent: seeds.accents[accent].seed[2] };
@@ -42,6 +63,7 @@ const renderTheme = () => {
 
   const tokens = data?.detail[`${theme}-${mode}-${level}-${accent}`];
   if (!tokens) return;
+  placePins(tokens);
   for (const el of document.querySelectorAll('[data-tone]')) el.textContent = `tone ${Math.round(tokens[el.dataset.tone][1])}`;
   for (const el of document.querySelectorAll('[data-ratio]')) {
     const [fg, bg] = el.dataset.ratio.split('|');
@@ -54,6 +76,8 @@ const renderTheme = () => {
 const LAB = { bg: 0.035, fg: 0.16 };
 let gap = 51;
 let verdict = null;
+/** The lowest ratio the reader has found at this gap: the dare's scoreboard. */
+let lowest = Infinity;
 
 const renderLab = () => {
   const hue = +$('l-hue').value;
@@ -77,6 +101,10 @@ const renderLab = () => {
   // The verdict boops when it flips, not on every step of the slider.
   if (verdict && verdict !== cls) boop(badge);
   verdict = cls;
+  if (ratio < lowest) {
+    lowest = ratio;
+    $('l-lab-low').textContent = `Lowest you've found at a ${gap}-tone gap: ${lowest.toFixed(2)}:1${lowest >= 4.5 ? ', still readable.' : '.'}`;
+  }
   $('l-lab-tones').textContent = `Text at tone ${fgTone}, background at ${bgTone}`;
 
   const ladder = $('l-lab-ladder');
@@ -96,6 +124,7 @@ $('l-gap').addEventListener('click', (e) => {
   const button = e.target.closest('button');
   if (!button) return;
   gap = +button.dataset.value;
+  lowest = Infinity;
   for (const b of $('l-gap').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
   placeHighlights();
   renderLab();

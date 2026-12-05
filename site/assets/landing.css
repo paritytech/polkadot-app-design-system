@@ -105,6 +105,74 @@ main.landing {
 .l-ladder i {
   font-style: normal;
 }
+
+/* Role pins under the hero ladder (landing.js). Each pin spans the track and
+ * moves by transform, so a mode switch glides them without layout. */
+.l-pins {
+  position: relative;
+  height: 40px;
+  /* The pins span the track and slide by transform; clip what slides past it. */
+  overflow: clip;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+}
+.l-pins.placed {
+  opacity: 1;
+}
+.l-pin,
+.l-pin-gap {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+}
+.l-pin i {
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
+  top: 0;
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--fg-primary);
+}
+.l-pin b,
+.l-pin-gap b {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.l-pin[data-edge='start'] b {
+  translate: -1px 0;
+}
+.l-pin[data-edge='end'] b {
+  translate: calc(-100% + 1px) 0;
+}
+.l-pin-gap b {
+  top: 2px;
+  padding: 0 6px;
+  background: var(--bg-surface-main);
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.l-pin-span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 2px;
+  background: var(--fg-secondary);
+  opacity: 0.5;
+}
+.l-lab-low {
+  margin: -6px 4px 12px;
+  min-height: 1.5em;
+  font-size: 14px;
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
 #l-lab-ladder {
   margin-top: 22px;
 }
@@ -679,6 +747,16 @@ main.landing {
   #l-lab-ladder::before,
   #l-lab-ladder::after {
     transition: left 120ms var(--ease-out);
+  }
+  .l-pins.placed .l-pin,
+  .l-pins.placed .l-pin-gap {
+    transition: transform 260ms var(--ease-out);
+  }
+  .l-pins.placed .l-pin-span {
+    transition: clip-path 260ms var(--ease-out);
+  }
+  .l-pins {
+    transition: opacity 200ms var(--ease-out);
   }
   .l-lab:has(input:active) #l-lab-ladder::before,
   .l-lab:has(input:active) #l-lab-ladder::after {

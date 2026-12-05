@@ -61,6 +61,12 @@ export const landing = (ctx) => {
       </div>
       <div class="l-rise">
         ${ladder('l-hero-ladder')}
+        <div class="l-pins" id="l-hero-pins" aria-hidden="true">
+          <span class="l-pin-span"></span>
+          <span class="l-pin" data-pin="bg.surface.main"><i></i><b>Page</b></span>
+          <span class="l-pin" data-pin="fg.primary"><i></i><b>Text</b></span>
+          <span class="l-pin-gap"><b></b></span>
+        </div>
         <p class="l-caption" id="l-hero-caption">The theme's primary seed, from tone 0 to 100.</p>
       </div>
     </div>
@@ -93,7 +99,7 @@ export const landing = (ctx) => {
       <h2 class="l-h2">Contrast lives in tone.</h2>
       <p>Tone is lightness the way your eye sees it, from 0 for black to 100 for white. Contrast depends on tone and nothing else.</p>
       <p>Keep text 51 tones from its background and it reaches ${gap(51)}:1 or more, whatever the hue. Icons need 40 tones for ${gap(40)}:1.</p>
-      <p class="muted">So the table sets tones, and a theme only brings its hues. Drag the hue: the ratio barely moves.</p>
+      <p class="muted">So the table sets tones, and a theme only brings its hues. Try to make it fail: drag the hue and the background as far as they go. Then pick 30, a gap that looks fine by eye.</p>
       <a class="l-idea-link" href="why.html">Why this beats picking colors ${ARROW}</a>
     </div>
     <div class="l-lab" id="l-lab">
@@ -106,6 +112,7 @@ export const landing = (ctx) => {
         <span class="badge" id="l-lab-badge"></span>
         <span class="l-lab-tones" id="l-lab-tones"></span>
       </div>
+      <p class="l-lab-low" id="l-lab-low"></p>
       <label class="l-range"><span>Hue</span><input type="range" id="l-hue" min="0" max="359" value="300"></label>
       <label class="l-range"><span>Background tone</span><input type="range" id="l-bg" min="51" max="100" value="95"></label>
       <div class="l-range"><span>Tone gap</span>
