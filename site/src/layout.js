@@ -136,8 +136,8 @@ const preHighlight = (ids) => {
   return `<style>${['.seg:not(.placed) > [aria-pressed="true"]', ...selectors].join(',')}{background:var(--bg-surface-container);box-shadow:0 1px 3px var(--shadow-soft);color:var(--fg-primary)}</style>`;
 };
 
-/** The one highlight of a switch: the span casts the shadow, its child is the clipped fill (app.js). */
-export const segHighlight = '<span class="seg-hl" aria-hidden="true"><i></i></span>';
+/** The one highlight of a switch, slid under the pressed option by app.js. */
+export const segHighlight = '<span class="seg-hl" aria-hidden="true"></span>';
 
 /** A segmented switch. `app.js` slides its one highlight to the pressed option. */
 export const seg = (name, options, cls = '') =>

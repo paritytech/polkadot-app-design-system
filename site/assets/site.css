@@ -420,13 +420,9 @@ main {
   top: 0;
   left: 0;
   pointer-events: none;
-  /* A filter follows the clipped child, where a box-shadow would be clipped away. */
-  filter: drop-shadow(0 1px 1.5px var(--shadow-soft));
-}
-.seg-hl i {
-  position: absolute;
-  inset: 0;
+  border-radius: 999px;
   background: var(--bg-surface-container);
+  box-shadow: 0 1px 3px var(--shadow-soft);
 }
 .seg button {
   position: relative;
@@ -1654,8 +1650,8 @@ body[data-view='all'] .view-single {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body.ready .seg-hl i {
-    transition: clip-path 260ms var(--ease-out);
+  body.ready .seg-hl {
+    transition: translate 260ms var(--ease-out), width 260ms var(--ease-out), height 260ms var(--ease-out);
   }
   .seg button {
     transition: transform 160ms var(--ease-out);

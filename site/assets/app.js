@@ -88,14 +88,12 @@ export const placeHighlights = () => {
     if (!hl) continue;
     hl.hidden = !on;
     if (!on) continue;
-    // The highlight covers the whole switch and is clipped to the pressed option,
-    // so moving it animates clip-path alone and never lays anything out.
-    const [w, h] = [seg.scrollWidth, seg.scrollHeight];
-    hl.style.width = `${w}px`;
-    hl.style.height = `${h}px`;
-    const right = w - on.offsetLeft - on.offsetWidth;
-    const bottom = h - on.offsetTop - on.offsetHeight;
-    hl.firstElementChild.style.clipPath = `inset(${on.offsetTop}px ${right}px ${bottom}px ${on.offsetLeft}px round 999px)`;
+    // One element with its own shadow, so fill and shadow can never drift apart
+    // (a clipped fill under a drop-shadow did: the compositor moved the fill,
+    // the main thread the shadow).
+    hl.style.translate = `${on.offsetLeft}px ${on.offsetTop}px`;
+    hl.style.width = `${on.offsetWidth}px`;
+    hl.style.height = `${on.offsetHeight}px`;
     seg.classList.add('placed');
     // A switch that scrolls sideways keeps its choice in view.
     if (seg.scrollWidth > seg.clientWidth) seg.scrollLeft = on.offsetLeft - (seg.clientWidth - on.offsetWidth) / 2;
