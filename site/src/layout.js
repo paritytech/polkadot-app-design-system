@@ -5,6 +5,7 @@ import { MEDIA } from './screens.js';
 export const PAGES = [
   { file: 'index.html', nav: null },
   { file: 'why.html', nav: 'How it works' },
+  { file: 'roles.html', nav: 'Roles' },
   { file: 'mockups.html', nav: 'Mockups' },
   { file: 'edges.html', nav: 'Edge cases' },
   { file: 'tokens.html', nav: 'Tokens' },

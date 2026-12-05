@@ -22,7 +22,7 @@ export const word = (n) => WORDS[n] ?? n.toLocaleString('en');
 const n = (count, one, many) => `${count.toLocaleString('en')} ${count === 1 ? one : many}`;
 
 /** A role name that may break after its dots and dashes, never inside a word. */
-const roleName = (name) => name.replace(/([.-])/g, '$1<wbr>');
+export const roleName = (name) => name.replace(/([.-])/g, '$1<wbr>');
 
 const role = (name) => `<div class="l-role"><span class="l-role-sw" style="background:var(--${name.replace(/\./g, '-')})"></span><code>${roleName(name)}</code><span class="l-role-tone" data-tone="${name}">tone –</span></div>`;
 
@@ -220,6 +220,7 @@ export const landing = (ctx) => {
     <nav class="l-more" aria-label="Look closer">
       ${[
         ['why.html', 'How it works', 'The math, and why it beats picking by eye'],
+        ['roles.html', 'Roles', 'What each color is for, and how to read its name'],
         ['mockups.html', 'Mockups', `${word(SCREENS.length)} app screens, today's palette next to the new one`],
         ['edges.html', 'Edge cases', 'Photos, status colors in bubbles, clashing accents'],
         ['matrix.html', 'Pairing matrix', 'Every allowed pair, measured live'],

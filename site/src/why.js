@@ -265,6 +265,7 @@ export const why = (ctx) => {
     </div>
     <nav class="l-more" aria-label="Go deeper">
       ${[
+        ['roles.html', 'Roles', 'What each color is for, and how to read its name'],
         ['seeds.html', 'Seeds and tones', 'Every seed and the ladder it makes'],
         ['matrix.html', 'Pairing matrix', 'Every allowed pair, measured live'],
         ['diff.html', 'Today vs generated', 'Every role, before and after'],
