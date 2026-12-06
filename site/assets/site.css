@@ -103,7 +103,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-boop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --text: Inter, 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display: Unbounded, 'Unbounded Fallback', Inter, 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --display: Manrope, 'Manrope Fallback', Inter, 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
   --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
   /* Side padding that also clears the notch in landscape (viewport-fit=cover). */
   --gutter: 24px;
@@ -113,8 +113,9 @@
 
 /* The web fonts, served with the site (fonts/, SIL OFL 1.1) so they load with
  * the page instead of two hops behind a third-party stylesheet. Inter swaps in
- * over its metric-matched fallback; Unbounded is preloaded and blocks briefly,
- * because a heading that changes typeface as it lands reads as a flash. */
+ * over its metric-matched fallback; Manrope, the app's heading face, is
+ * preloaded and blocks briefly, because a heading that changes typeface as it
+ * lands reads as a flash. */
 @font-face {
   font-family: 'Inter';
   src: url('fonts/inter-latin-ext.woff2') format('woff2');
@@ -144,16 +145,16 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Unbounded';
-  src: url('fonts/unbounded-latin-ext.woff2') format('woff2');
-  font-weight: 500 800;
+  font-family: 'Manrope';
+  src: url('fonts/manrope-latin-ext.woff2') format('woff2');
+  font-weight: 200 800;
   font-display: block;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Unbounded';
-  src: url('fonts/unbounded-latin.woff2') format('woff2');
-  font-weight: 500 800;
+  font-family: 'Manrope';
+  src: url('fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
   font-display: block;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -169,32 +170,12 @@
   size-adjust: 107.1194%;
 }
 @font-face {
-  font-family: 'Unbounded Fallback';
+  font-family: 'Manrope Fallback';
   src: local('Arial'), local('ArialMT');
-  font-weight: 100 600;
-  ascent-override: 73.9286%;
-  descent-override: 18.2035%;
+  ascent-override: 103.3095%;
+  descent-override: 29.074%;
   line-gap-override: 0%;
-  size-adjust: 134.5893%;
-}
-/* Unbounded's heavy weights are wider than bold Arial grows, so each gets its own width, measured. */
-@font-face {
-  font-family: 'Unbounded Fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT');
-  font-weight: 700;
-  ascent-override: 76.16%;
-  descent-override: 18.75%;
-  line-gap-override: 0%;
-  size-adjust: 130.65%;
-}
-@font-face {
-  font-family: 'Unbounded Fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT');
-  font-weight: 800 900;
-  ascent-override: 74.68%;
-  descent-override: 18.39%;
-  line-gap-override: 0%;
-  size-adjust: 133.23%;
+  size-adjust: 103.1851%;
 }
 @font-face {
   font-family: 'JetBrains Mono Fallback';

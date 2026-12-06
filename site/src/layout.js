@@ -96,7 +96,7 @@ export const page = ({ file, title, description, body, buildInfo, ids, themeColo
     });
   })();
 </script>
-<link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="colors.css">
 <link rel="stylesheet" href="today.css">
