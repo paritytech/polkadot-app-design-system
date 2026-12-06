@@ -1,5 +1,7 @@
 // Page shell, navigation and the control bar.
 
+import { readFileSync } from 'node:fs';
+
 import { MEDIA } from './screens.js';
 
 export const PAGES = [
@@ -16,19 +18,66 @@ export const PAGES = [
   { file: 'downloads.html', nav: 'Downloads' },
 ];
 
-/** The Polkadot mark, as the app draws it on its splash screen, in a square box around its centre. */
-const MARK = [
-  'M100.67,143.44C74.47,173.96 73.78,216.45 99.18,238.25C124.59,260.11 166.42,253.04 192.68,222.46C218.88,191.94 219.57,149.45 194.16,127.64C184.23,119.08 171.68,114.99 158.61,114.99C138.3,114.99 116.62,124.88 100.67,143.44Z',
-  'M93.07,301.38C73.35,324.77 81.91,364.5 112.21,390.08C142.5,415.65 183.11,417.46 202.83,394.06C222.54,370.67 213.99,330.94 183.69,305.36C167.64,291.8 148.72,284.94 131.55,284.94C116.3,284.94 102.37,290.37 93.13,301.38',
-  'M270.96,386.99C235.41,398.21 210.9,421.08 216.22,438.04C221.59,455 254.75,459.68 290.31,448.41C325.87,437.19 350.37,414.32 345.05,397.36C341.65,386.67 327.2,380.82 308.06,380.82C296.85,380.82 284.09,382.79 270.96,386.94',
-  'M215.32,80.69C207.98,101.85 231.26,129.18 267.4,141.79C303.54,154.39 338.78,147.43 346.12,126.26C353.45,105.1 330.17,77.76 294.03,65.16C281.86,60.91 269.74,58.88 258.79,58.88C237.27,58.88 220.15,66.65 215.32,80.69Z',
-  'M377.8,123.34C367.33,127.54 369.82,158.12 383.32,191.51C396.82,224.96 416.22,248.63 426.69,244.43C437.11,240.22 434.67,209.7 421.17,176.25C408.73,145.41 391.24,122.86 380.4,122.86C379.5,122.86 378.65,123.02 377.8,123.34Z',
-  'M385.82,326.53C370.94,358.81 365.78,388.21 374.34,392.15C382.9,396.08 401.92,373.11 416.81,340.83C431.74,308.55 436.84,279.15 428.34,275.21C427.7,274.89 427.01,274.79 426.21,274.79C416.91,274.79 399.59,296.7 385.82,326.53Z',
+/**
+ * The Polkadot logo, as polkadot.com serves it (assets/media/polkadot-logo.svg):
+ * six paths of mark, then the wordmark. Drawn inline so each part can take a color.
+ */
+const LOGO = [...readFileSync(new URL('../assets/media/polkadot-logo.svg', import.meta.url), 'utf8').matchAll(/<path([^>]*?)\s*fill="black"\s*\/>/g)].map(
+  ([, attrs]) => `<path${attrs}/>`,
+);
+const MARK = LOGO.slice(0, 6).join('');
+const WORDMARK = LOGO.slice(6).join('');
+const svg = (viewBox, attrs, inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" ${attrs}>${inner}</svg>`;
+const lockup = (attrs) => svg('-1 0 165 41', attrs, `<g class="brand-mark">${MARK}</g><g class="brand-word">${WORDMARK}</g>`);
+
+/**
+ * Letters pressed into the footer: light comes from the top left, so those
+ * walls fall into shade and the opposite ones catch a little light, with a faint
+ * rim on every edge so upright strokes read too. Only the walls are drawn, so
+ * the footer's own surface shows through the letters. `d` is the depth, in logo units.
+ */
+const press = (id, d) => `<filter id="${id}" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="${d / 3}" result="soft"/>
+<feOffset in="soft" dx="${d / 3}" dy="${d}" result="in"/><feComposite in="SourceAlpha" in2="in" operator="out" result="shadeWall"/>
+<feFlood flood-color="#000" flood-opacity="0.85"/><feComposite in2="shadeWall" operator="in" result="shade"/>
+<feOffset in="soft" dx="${-d / 3}" dy="${-d}" result="out"/><feComposite in="SourceAlpha" in2="out" operator="out" result="litWall"/>
+<feFlood flood-color="#fff" flood-opacity="0.16"/><feComposite in2="litWall" operator="in" result="lit"/>
+<feMorphology in="SourceAlpha" operator="erode" radius="${d / 4}" result="thin"/><feComposite in="SourceAlpha" in2="thin" operator="out" result="rimBand"/>
+<feFlood flood-color="#fff" flood-opacity="0.06"/><feComposite in2="rimBand" operator="in" result="rim"/>
+<feMerge><feMergeNode in="shade"/><feMergeNode in="lit"/><feMergeNode in="rim"/></feMerge>
+</filter>`;
+
+const FOOTER_LINKS = [
+  ['Explore', PAGES.slice(1, 6).map((p) => [p.file, p.nav])],
+  ['Data', PAGES.slice(6).map((p) => [p.file, p.nav])],
+  [
+    'Elsewhere',
+    [
+      ['https://github.com/paritytech/polkadot-app-design-system', 'Token source'],
+      ['https://github.com/paritytech/polkadot-app-design-system-android', 'Android library'],
+      ['https://github.com/paritytech/polkadot-app-design-system-ios', 'iOS library'],
+      ['https://polkadot.com', 'polkadot.com'],
+    ],
+  ],
 ];
-const markSvg = (attrs) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="53 57 404 404" ${attrs}>${MARK.map((d) => `<path d="${d}"/>`).join('')}</svg>`;
+
+/** Always the theme's night palette, whatever the page wears, with the wordmark pressed into it. */
+const footer = (buildInfo) => `<footer class="site-footer" data-palette="generated" data-theme="berlin" data-mode="dark" data-contrast="standard" data-accent="blue" data-follow="theme contrast accent">
+<div class="f-inner">
+  <div class="f-brand">
+    <a class="f-logo" href="index.html" aria-label="Polkadot App colors, home">${lockup('aria-hidden="true"')}</a>
+    <p class="f-legal">Built from <code>${esc(buildInfo)}</code>. Every color on this page comes from the generated palette.</p>
+  </div>
+  <div class="f-columns">${FOOTER_LINKS.map(
+    ([heading, links]) =>
+      `<nav aria-label="${heading}"><p class="f-heading">${heading}</p><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></nav>`,
+  ).join('')}</div>
+</div>
+<div class="f-stamp" aria-hidden="true">${svg('46 6.8 118.4 26.4', '', `<defs>${press('f-press', 0.14)}${press('f-press-sm', 0.3)}</defs><g class="f-letters">${WORDMARK}</g>`)}</div>
+</footer>`;
 
 /** Black on light tabs, white on dark ones: a tab icon cannot follow the page's palette. */
-const FAVICON = `data:image/svg+xml,${encodeURIComponent(markSvg('fill="#000"').replace('<path', '<style>@media (prefers-color-scheme: dark) { path { fill: #fff } }</style><path'))}`;
+const FAVICON = `data:image/svg+xml,${encodeURIComponent(svg('-3 -0.2 41 41', 'fill="#000"', `<style>@media (prefers-color-scheme: dark) { path { fill: #fff } }</style>${MARK}`))}`;
 
 export const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -117,13 +166,13 @@ ${preHighlight(ids)}
   })();
 </script>
 <header class="site-header"><div class="site-header-inner">
-  <a class="brand" href="index.html">${markSvg('class="brand-mark" aria-hidden="true"')}Polkadot App colors</a>
+  <a class="brand" href="index.html" aria-label="Polkadot App colors, home">${lockup('class="brand-logo" aria-hidden="true"')}<span>App colors</span></a>
   <nav class="site-nav">${PAGES.filter((p) => p.nav).map((p) => `<a href="${p.file}"${p.file === file ? ' aria-current="page"' : ''}>${p.nav}</a>`).join('')}</nav>
 </div></header>
 <main${wide ? ' class="landing"' : ''}>
 ${body}
 </main>
-<footer class="site-footer">Built from <code>${esc(buildInfo)}</code> of <a href="https://github.com/paritytech/polkadot-app-design-system">paritytech/polkadot-app-design-system</a>. Every color on this page comes from the generated palette.</footer>
+${footer(buildInfo)}
 <script type="module" src="assets/app.js"></script>${js.map((f) => `\n<script type="module" src="assets/${f}"></script>`).join('')}
 </body>
 </html>
