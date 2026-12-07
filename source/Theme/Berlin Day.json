@@ -11,7 +11,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.red.red600}"
+      "$value": "{Color.red.red700}"
     },
     "link-hover": {
       "$extensions": {
@@ -24,7 +24,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.blue.blue500}"
+      "$value": "{Color.blue.blue800}"
     },
     "link": {
       "$extensions": {
@@ -37,7 +37,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.blue.blue600}"
+      "$value": "{Color.blue.blue700}"
     },
     "tertiary": {
       "$extensions": {
@@ -76,7 +76,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.amber.amber600}"
+      "$value": "{Color.amber.amber800}"
     },
     "success": {
       "$extensions": {
@@ -89,7 +89,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.green.green600}"
+      "$value": "{Color.green.green800}"
     },
     "primary": {
       "$extensions": {
@@ -141,7 +141,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.zinc.zinc600}"
+      "$value": "{Color.zinc.zinc500}"
     },
     "static-white": {
       "$extensions": {
@@ -387,7 +387,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.blue.blue500}"
+      "$value": "{Color.blue.blue600}"
     },
     "action": {
       "primary": {
@@ -633,7 +633,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.amber.amber500}"
+      "$value": "{Color.amber.amber700}"
     },
     "success": {
       "$extensions": {
@@ -644,7 +644,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.green.green500}"
+      "$value": "{Color.green.green700}"
     },
     "tertiary": {
       "$extensions": {
@@ -655,7 +655,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.zinc.zinc300}"
+      "$value": "{Color.zinc.zinc400}"
     },
     "primary-inverted": {
       "$extensions": {
@@ -768,7 +768,7 @@
           "com.figma.hiddenFromPublishing": false
         },
         "$type": "color",
-        "$value": "{Color.Advanced.turquoise.turquoise600}"
+        "$value": "{Color.Advanced.turquoise.turquoise700}"
       },
       "onyx": {
         "$extensions": {
@@ -910,7 +910,7 @@
           "com.figma.hiddenFromPublishing": false
         },
         "$type": "color",
-        "$value": "{Color.Advanced.topaz.topaz100}"
+        "$value": "{Color.Advanced.topaz.topaz50}"
       },
       "ruby": {
         "$extensions": {
