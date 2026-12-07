@@ -109,13 +109,6 @@ export const boop = (el, keyframes = { scale: [1, 1.14, 1] }, duration = 340) =>
   el.boop = el.animate(keyframes, { duration, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
 };
 
-// The brand mark turns a sixth per theme change, one dot onward (see .brand-mark in site.css).
-let turns = 0;
-const turnMark = () => {
-  turns += 1;
-  document.querySelector('.brand-mark').style.rotate = `${turns * 60}deg`;
-};
-
 document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-control] button');
   if (!button) return;
@@ -124,7 +117,6 @@ document.addEventListener('click', (e) => {
   if (state[key] === button.dataset.value) return;
   state[key] = button.dataset.value;
   if (WORN.includes(key)) remember();
-  if (key === 'theme') turnMark();
   // The new palette lands at once, so the next press is never kept waiting.
   apply();
 });

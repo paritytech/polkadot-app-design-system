@@ -329,8 +329,6 @@ p {
 /* Black and white in Berlin, the theme's own color in the others. */
 .brand-logo .brand-mark {
   fill: var(--bg-action-primary);
-  transform-box: fill-box;
-  transform-origin: center;
 }
 .site-nav {
   display: flex;
@@ -1742,10 +1740,6 @@ body[data-view='all'] .view-single {
   }
   .seg button:active {
     transform: scale(0.97);
-  }
-  /* The brand mark turns one dot onward each time the theme changes. */
-  .brand-logo .brand-mark {
-    transition: rotate 400ms var(--ease-boop);
   }
 }
 
