@@ -12,7 +12,7 @@ Status: **phases 1–3 built, phase 5 partly.** Written 2026-12-03; implemented 
 | 4 · Switch the source of truth | Not started | Needs decisions 1, 2 and 8 below |
 | 5 · Accents, high contrast, Figma automation | Accents and high-contrast tables done; Figma REST push and iOS asset catalog not started | |
 
-Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 palettes, 5,568 checks, 0 failures. The same pairing rules fail 140 times across today's 5 themes. `npm run color` writes `out/color/report.md` with the details.
+Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 palettes, 5,568 checks, 0 failures. The same pairing rules failed 140 times across today's 5 themes before the contrast fix in `source/`, and fail 15 times after it. Those 15 are all `focus.ring`, which today is a soft 24% glow rather than a 3:1 outline. `npm run color` writes `out/color/report.md` with the details.
 
 ### Decisions taken while building, where they differ from this plan
 
