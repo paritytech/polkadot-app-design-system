@@ -89,7 +89,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.green.green800}"
+      "$value": "{Color.green.green700}"
     },
     "primary": {
       "$extensions": {

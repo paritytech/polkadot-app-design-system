@@ -11,7 +11,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.red.red500}"
+      "$value": "{Color.red.red400}"
     },
     "link-hover": {
       "$extensions": {
@@ -50,7 +50,7 @@
         "com.figma.hiddenFromPublishing": false
       },
       "$type": "color",
-      "$value": "{Color.zinc.zinc500}"
+      "$value": "{Color.zinc.zinc400}"
     },
     "secondary": {
       "$extensions": {
