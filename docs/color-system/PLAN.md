@@ -1,15 +1,15 @@
 # Plan: a generated color system
 
-Status: **phases 1–3 built, phase 5 partly.** Written 2026-12-03; implemented on the branch `feat/generated-color-system`. Phase 4 (switching the Kotlin and Swift output) waits for design sign-off.
+Status: **phases 1–3 built, phase 5 partly.** Written 2026-12-03, updated 2026-12-10 after the contrast fix shipped and the design review (see [What we learned](#what-we-learned-from-the-contrast-fix-and-the-design-review-2026-12-10)). Implemented on the branch `feat/generated-color-system`. Phase 4 (switching the Kotlin and Swift output) waits for design sign-off.
 
-## Status (2026-12-03)
+## Status (2026-12-10)
 
 | Phase | State | Where |
 |---|---|---|
 | 1 · Generator in shadow mode | Done | `color/`, `lib/color/`, `test/`. Kotlin and Swift output is byte-identical to before. |
-| 2 · CSS and showcase site | Done | `out/color/css/`, `site/`, `.github/workflows/color.yml` (deploys from `main`) |
+| 2 · CSS and showcase site | Done | `out/color/css/`, `site/`, `.github/workflows/color.yml`. Pages is on and serves https://paritytech.github.io/polkadot-app-design-system/ from `main`. |
 | 3 · Figma output | Built, not yet tried in Figma | `out/color/figma/`: import files per collection and a plugin |
-| 4 · Switch the source of truth | Not started | Needs decisions 1, 2 and 8 below |
+| 4 · Switch the source of truth | Not started | Needs decisions 1, 2, 8, 11 and 12 below, and the 16 DS v2 tokens the generator lacks |
 | 5 · Accents, high contrast, Figma automation | Accents and high-contrast tables done; Figma REST push and iOS asset catalog not started | |
 
 Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 palettes, 5,568 checks, 0 failures. The same pairing rules failed 140 times across today's 5 themes before the contrast fix in `source/`, and fail 15 times after it. Those 15 are all `focus.ring`, which today is a soft 24% glow rather than a 3:1 outline. `npm run color` writes `out/color/report.md` with the details.
@@ -28,10 +28,34 @@ Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 pa
 - **PR review:** the workflow comments a palette diff on each PR and uploads the built site as an artifact. Per-PR hosted previews (§7.2) need Pages served from a branch; not done.
 - **Probe accents** (red, yellow, lime) are generated and checked but not shipped, so the site can show the hue-clash and chroma-loss warnings working.
 
+### What we learned from the contrast fix and the design review (2026-12-10)
+
+**The contrast fix shipped by hand first.** [PR 20](https://github.com/paritytech/polkadot-app-design-system/pull/20) re-pointed 53 tokens in `source/` to a nearby ramp step, so today's palette passes the same pairing rules except `focus.ring`. Three of its values follow the design review where the review had already picked a passing shade (Berlin Night `fg.error` and `fg.tertiary`, Berlin Day `fg.success`); where the review's value fails, the fix keeps its own. 22 of the 53 match the review, 31 are the fix's own. It is the stopgap; this generator is the lasting fix.
+
+**The design review (DS v2, in Figma) agrees with this plan more than it differs.**
+- Its ground rule is that tokens are never renamed or removed. Phase 4 already keeps every name; the rule now also covers the generator: a role only gets added, never renamed.
+- Its proposal I1, a "theme recipe" with one row per role giving the Day and Night step and a script that writes every mode, is the same idea as `roles.json`. The generator expresses steps as tones (CIELAB L*), not ramp indexes, so a new theme needs no new ramp.
+- The design team asked for OKLCH because the warning amber cannot be saturated correctly as hex. Seeds here are OKLCH chroma and hue, and the chroma-loss warning flags where sRGB clips a seed.
+- It treats the theme bundle in code as the source of truth for values (its I4), which is phase 4.
+- It draws Night versions of Tokyo, Malta and Lisbon, 8 theme modes in all. The generator already builds dark modes for every theme (decision 5).
+- Its rules line up with `pairing.json`: surfaces must stay apart (here a tone gap in `separation`), hover is one step further in the same hue (`shift`), links are blue (the accent), and fg primary, secondary and link must pass AA on main and container.
+
+**DS v2 has 16 tokens the generator does not.** They must exist before phase 4, because no token may disappear:
+`bg.state.hover-overlay`, `bg.state.pressed-overlay`, `bg.navigation.glass`, `bg.navigation.selected`, `stroke.navigation-glass`, `chart.1` to `chart.5`, `bg.message.incoming`, `bg.message.outgoing`, `bg.card.membership`, `bg.highlight`, `fg.highlight`, `fg.on-highlight`.
+Two overlap with roles built here: `bg.state.*-overlay` and `bg.fill.subtle|medium|strong` do the same job, and `fg.on-warning` already matches. Where they overlap, take the DS v2 name, since that is the one Figma ships first (decision 13).
+
+**Figma is upstream until phase 4.** `source/` is a Tokens Studio export from Figma. A value changed only in this repo is reverted by the next export, so the 53 fixed values have to be imported into the Figma file that feeds the export. Phase 4 reverses the direction: `color/` generates, Figma imports `out/color/figma/`.
+
+**A token can change meaning per theme.** After the fix `fg.error` is lighter on dark themes and darker on light ones. The Android coin chart filled a slice with `fg.error`, so it had to move to `bg.status.error`. The app-side migration (below) should expect more of these: a foreground used as a fill.
+
+**The Android leg of publishing is broken.** On merge, the publish workflow opened the iOS sync PR but failed for Android: the GitHub App is not installed on `polkadot-app-design-system-android`. The Android colors were synced by hand. A full sync would also delete the Cash Logo font (`PolkadotCashLogo.kt` and `cashLogo` in `PolkadotFontFamilies.kt`), which only exists in the Android repo and is used by the app. Both need fixing before phase 4 relies on the workflow.
+
+**Checked on a phone.** The Android app, built against a local release with the fixed colors, ran on a Pixel 10a in all five themes: lighter secondary and tertiary text on Berlin Night, darker timestamps on received messages in Lisbon and Tokyo, no layout changes.
+
 ### Before merging to main
 
-- Someone with admin rights sets Settings → Pages → Source to "GitHub Actions", or the deploy job fails.
-- Merging touches `lib/**` and `package.json`, so the publish workflow also runs. Its Kotlin and Swift output is unchanged, and it opens no PR when nothing changed.
+- Pages is on (Source: GitHub Actions), so the deploy job publishes the site on the first push to `main`. Only `main` may deploy; a preview from a branch needs an admin to add it to the `github-pages` environment, then a manual run of the Colors workflow on it.
+- Merging touches `lib/**` and `package.json`, so the publish workflow also runs. Its Kotlin and Swift output is unchanged, and it opens no PR when nothing changed. Its Android job fails until the GitHub App is installed there.
 
 
 This document is the brief for whoever implements it, human or agent. Read it from top to bottom once. The evidence behind every claim is in [FINDINGS.md](FINDINGS.md), and the draft usage rules are in [RULES.md](RULES.md). [prototype/](prototype/) holds the Python scripts that proved the math.
@@ -435,10 +459,13 @@ Done when: a designer can import the files into an empty Figma file and get work
 
 Requires design sign-off on the role tables (section 10).
 
+- Add the 16 DS v2 tokens the generator lacks (see What we learned), under their DS v2 names.
 - Build Kotlin and Swift colors from the generated palette, under today's names (section 6).
 - Add the new roles and `isDark`.
 - Remove the color files from `source/` and update the README: colors come from `color/`, and Figma imports them.
 - Add `CODEOWNERS` for `color/` and the overrides file.
+- Install the publishing GitHub App on `polkadot-app-design-system-android`, and move the Cash Logo font into this repo so a full sync keeps it.
+- Import the generated Figma files into the file the design team works in, and stop exporting colors from Figma.
 
 Done when: the publish workflow opens PRs in both platform repos with the new values and no API break.
 
@@ -471,12 +498,17 @@ The implementer should not block on these. Use the proposed default, mark it in 
 | 2 | Who goes in `CODEOWNERS` for `color/`? | One design owner and one engineering owner |
 | 3 | Which Figma plan does Parity use? This decides REST push versus plugin. | Download and manual import until known |
 | 4 | Must brand seeds stay pixel-exact (section 5.6)? | Pin only where design asks |
-| 5 | Are dark modes for Lisbon, Malta and Tokyo wanted? | Generate them; ship only if product wants them |
+| 5 | Are dark modes for Lisbon, Malta and Tokyo wanted? | The design review draws them (Tokyo, Malta and Lisbon Night). Generate them; ship when product wants them |
 | 6 | Is a user-pickable accent wanted, or one accent per theme? | Model it as separate; ship one per theme |
 | 7 | Is `fg.tertiary` allowed for text? | No: icons and decoration only |
 | 8 | Is iOS on board? Both apps receive the same values. | Raise with the iOS team before phase 4 |
 | 9 | Does the media viewer backdrop stay black in every theme? | Yes; media roles are fixed |
-| 10 | Does the org allow GitHub Pages and PR previews on this repo? | Pages from `main`; PR comment if previews are blocked |
+| 10 | Does the org allow GitHub Pages and PR previews on this repo? | Answered: Pages is on, deploying from `main`. Branch previews need an admin to allow the branch |
+| 11 | Which Figma file feeds the Tokens Studio export? The fixed values must go there until phase 4. | Ask the design team |
+| 12 | Do icons and control outlines need 3:1 (WCAG 1.4.11) and text 4.5:1, as `pairing.json` says? | Yes |
+| 13 | Where a generated role and a DS v2 token do the same job (`bg.fill.*` and `bg.state.*-overlay`), which name wins? | The DS v2 name |
+| 14 | Wide gamut (Display P3) or sRGB only? OKLCH can describe colors sRGB cannot show. | sRGB only, as Figma variables and today's tokens are sRGB |
+| 15 | Do the DS v2 changes the contrast fix did not cover land as their own PR before phase 4? | Yes, as values in `source/`, checked by `npm run color` |
 
 ---
 
