@@ -1,0 +1,140 @@
+{
+  "$description": "The pairing matrix: which foregrounds may sit on which backgrounds, and the contrast each pair must reach in every theme, mode, contrast level and accent. A pair not listed here is not allowed. See docs/color-system/RULES.md.",
+  "targets": {
+    "text": { "min": 4.5, "label": "Text", "source": "WCAG 2.2 SC 1.4.3" },
+    "icon": { "min": 3, "label": "Icons and control outlines", "source": "WCAG 2.2 SC 1.4.11" }
+  },
+  "rules": [
+    {
+      "name": "Text on surfaces",
+      "bg": ["bg.surface.main", "bg.surface.container", "bg.surface.nested"],
+      "fg": ["fg.primary", "fg.secondary", "fg.secondary-hover", "fg.placeholder", "fg.link", "fg.link-hover", "fg.error", "fg.success", "fg.warning"],
+      "target": "text"
+    },
+    {
+      "name": "Icons and outlines on surfaces",
+      "bg": ["bg.surface.main", "bg.surface.container", "bg.surface.nested"],
+      "fg": ["fg.tertiary", "stroke.tertiary", "stroke.error", "stroke.success", "stroke.warning", "focus.ring", "bg.accent"],
+      "target": "icon"
+    },
+    {
+      "name": "Text on inverted surfaces",
+      "bg": ["bg.surface.container-inverted", "bg.surface.nested-inverted"],
+      "fg": ["fg.primary-inverted", "fg.secondary-inverted", "fg.secondary-inverted-hover"],
+      "target": "text"
+    },
+    {
+      "name": "Icons on inverted surfaces",
+      "bg": ["bg.surface.container-inverted", "bg.surface.nested-inverted"],
+      "fg": ["fg.tertiary-inverted"],
+      "target": "icon"
+    },
+    {
+      "name": "Primary action",
+      "bg": ["bg.action.primary", "bg.action.primary-hover"],
+      "fg": ["fg.primary-inverted"],
+      "target": "text"
+    },
+    {
+      "name": "Neutral actions and selection",
+      "bg": ["bg.action.secondary", "bg.action.secondary-hover", "bg.action.tertiary", "bg.action.tertiary-hover", "bg.action.active", "bg.selection.container-active", "bg.selection.container-hover", "bg.action.primary-inverted", "bg.action.primary-inverted-hover"],
+      "fg": ["fg.primary"],
+      "target": "text"
+    },
+    {
+      "name": "Supporting text in fields",
+      "bg": ["bg.action.tertiary"],
+      "fg": ["fg.secondary", "fg.placeholder"],
+      "target": "text"
+    },
+    {
+      "name": "Actions on inverted surfaces",
+      "bg": ["bg.action.secondary-inverted", "bg.action.secondary-inverted-hover", "bg.action.tertiary-inverted", "bg.action.tertiary-inverted-hover", "bg.selection.container-active-inverted", "bg.selection.container-hover-inverted"],
+      "fg": ["fg.primary-inverted"],
+      "target": "text"
+    },
+    {
+      "name": "Error container",
+      "bg": ["bg.action.error"],
+      "fg": ["fg.error"],
+      "target": "text"
+    },
+    {
+      "name": "Status fills",
+      "pairs": [
+        ["bg.status.error", "fg.on-error"], ["bg.status.error-hover", "fg.on-error"],
+        ["bg.status.success", "fg.on-success"], ["bg.status.success-hover", "fg.on-success"],
+        ["bg.status.warning", "fg.on-warning"], ["bg.status.warning-hover", "fg.on-warning"]
+      ],
+      "target": "text"
+    },
+    {
+      "name": "Accent fills",
+      "pairs": [
+        ["bg.accent", "fg.on-accent"], ["bg.accent-hover", "fg.on-accent"],
+        ["bg.accent-container", "fg.on-accent-container"]
+      ],
+      "target": "text"
+    },
+    {
+      "name": "Illustration and badges",
+      "pairs": [
+        ["bg.illustration.dark", "fg.primary-inverted"],
+        ["bg.illustration.light", "fg.primary"],
+        ["bg.illustration.light-muted", "fg.primary"]
+      ],
+      "target": "text"
+    },
+    {
+      "name": "Avatar initials",
+      "pairs": [
+        ["avatar.bg.amethyst", "avatar.fg.amethyst"], ["avatar.bg.emerald", "avatar.fg.emerald"],
+        ["avatar.bg.garnet", "avatar.fg.garnet"], ["avatar.bg.onyx", "avatar.fg.onyx"],
+        ["avatar.bg.opal", "avatar.fg.opal"], ["avatar.bg.pearl", "avatar.fg.pearl"],
+        ["avatar.bg.ruby", "avatar.fg.ruby"], ["avatar.bg.sapphire", "avatar.fg.sapphire"],
+        ["avatar.bg.topaz", "avatar.fg.topaz"], ["avatar.bg.turquoise", "avatar.fg.turquoise"]
+      ],
+      "target": "text"
+    },
+    {
+      "name": "Text over media",
+      "bg": ["media.scrim"],
+      "over": ["#ffffff", "#000000"],
+      "fg": ["media.fg", "media.fg-secondary"],
+      "target": "text",
+      "note": "The pixels under the scrim are unknown, so the scrim is tested over pure white and pure black."
+    },
+    {
+      "name": "Controls over media",
+      "bg": ["media.control-fill"],
+      "over": ["#ffffff", "#000000"],
+      "fg": ["media.fg"],
+      "target": "icon"
+    }
+  ],
+  "separation": {
+    "$description": "Pairs that must look different. minTone is the smallest allowed tone (CIELAB L*) gap.",
+    "pairs": [
+      { "a": "bg.surface.main", "b": "bg.surface.container", "minTone": 4 },
+      { "a": "bg.surface.main", "b": "bg.surface.nested", "minTone": 5 },
+      { "a": "bg.surface.container", "b": "bg.surface.nested", "minTone": 5 },
+      { "a": "bg.action.tertiary", "b": "bg.surface.main", "minTone": 5 },
+      { "a": "bg.action.tertiary", "b": "bg.surface.container", "minTone": 5 },
+      { "a": "bg.action.secondary", "b": "bg.surface.main", "minTone": 5 },
+      { "a": "bg.action.secondary", "b": "bg.surface.container", "minTone": 5 },
+      { "a": "bg.action.disabled", "b": "bg.surface.container", "minTone": 5 },
+      { "a": "bg.surface.container-inverted", "b": "bg.surface.nested-inverted", "minTone": 5 },
+      { "a": "fg.secondary", "b": "fg.tertiary", "minTone": 8 },
+      { "a": "fg.tertiary", "b": "fg.disabled", "minTone": 8 },
+      { "a": "bg.action.primary", "b": "bg.action.primary-hover", "minTone": 4 }
+    ]
+  },
+  "warnings": {
+    "$description": "Checks that warn instead of failing. They flag things for a designer to look at on the showcase site.",
+    "hueClashDegrees": 25,
+    "hueClashMinChroma": 0.06,
+    "chromaLossRatio": 0.5,
+    "chromaLossMinRequested": 0.06,
+    "chromaLossRoles": ["bg.action.primary", "bg.accent", "fg.link", "bg.status.error", "bg.status.success", "bg.status.warning", "bg.surface.container-inverted"]
+  }
+}
