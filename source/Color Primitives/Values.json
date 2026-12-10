@@ -1573,6 +1573,16 @@
           },
           "$type": "color",
           "$value": "#0891b2"
+        },
+        "turquoise700": {
+          "$extensions": {
+            "com.figma.scopes": [
+              "ALL_SCOPES"
+            ],
+            "com.figma.hiddenFromPublishing": true
+          },
+          "$type": "color",
+          "$value": "#0e7490"
         }
       }
     }
