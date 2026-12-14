@@ -8,7 +8,7 @@
     {
       "name": "Text on surfaces",
       "bg": ["bg.surface.main", "bg.surface.container", "bg.surface.nested"],
-      "fg": ["fg.primary", "fg.secondary", "fg.secondary-hover", "fg.placeholder", "fg.link", "fg.link-hover", "fg.error", "fg.success", "fg.warning"],
+      "fg": ["fg.primary", "fg.secondary", "fg.secondary-hover", "fg.placeholder", "fg.link", "fg.link-hover", "fg.error", "fg.success", "fg.warning", "fg.highlight"],
       "target": "text"
     },
     {
@@ -57,6 +57,37 @@
       "name": "Error container",
       "bg": ["bg.action.error"],
       "fg": ["fg.error"],
+      "target": "text"
+    },
+    {
+      "name": "Chat bubbles",
+      "bg": ["bg.message.incoming", "bg.message.outgoing"],
+      "fg": ["fg.primary", "fg.secondary", "fg.link"],
+      "target": "text"
+    },
+    {
+      "name": "Membership card",
+      "bg": ["bg.card.membership"],
+      "fg": ["fg.primary"],
+      "target": "text"
+    },
+    {
+      "name": "Selected tab",
+      "bg": ["bg.navigation.selected"],
+      "fg": ["fg.primary"],
+      "target": "text"
+    },
+    {
+      "name": "Text on the glass bar",
+      "bg": ["bg.navigation.glass"],
+      "over": ["#ffffff", "#000000"],
+      "fg": ["fg.primary"],
+      "target": "text",
+      "note": "Content scrolls under the bar, so it is tested over pure white and pure black, before any blur."
+    },
+    {
+      "name": "Highlight",
+      "pairs": [["bg.highlight", "fg.on-highlight"]],
       "target": "text"
     },
     {
@@ -116,6 +147,8 @@
     "$description": "Pairs that must look different. minTone is the smallest allowed tone (CIELAB L*) gap.",
     "pairs": [
       { "a": "bg.surface.main", "b": "bg.surface.container", "minTone": 4 },
+      { "a": "bg.message.outgoing", "b": "bg.surface.main", "minTone": 5 },
+      { "a": "bg.message.outgoing", "b": "bg.message.incoming", "minTone": 5 },
       { "a": "bg.surface.main", "b": "bg.surface.nested", "minTone": 5 },
       { "a": "bg.surface.container", "b": "bg.surface.nested", "minTone": 5 },
       { "a": "bg.action.tertiary", "b": "bg.surface.main", "minTone": 5 },

@@ -71,6 +71,28 @@
     "bg.fill.medium": { "from": "fg.primary", "alpha": 0.1, "use": "Pills and chips on surfaces. Decoration only." },
     "bg.fill.strong": { "from": "fg.primary", "alpha": 0.16, "use": "Stronger fill: unchecked switch track. Decoration only." },
 
+    "bg.state.hover-overlay": { "from": "fg.primary", "alpha": 0.08, "use": "Laid over any fill on hover, so one overlay works on every color. Decoration only." },
+    "bg.state.pressed-overlay": { "from": "fg.primary", "alpha": 0.12, "use": "Laid over any fill while pressed. Decoration only." },
+
+    "bg.navigation.glass": { "from": "bg.surface.container", "alpha": 0.72, "use": "Translucent tab bar and top bar, over scrolling content. Blur behind it." },
+    "bg.navigation.selected": { "alias": "bg.selection.container-active", "use": "The selected tab in the tab bar. Text and icon: fg.primary." },
+    "stroke.navigation-glass": { "from": "fg.primary", "alpha": [0.08, 0.16], "use": "Hairline edge of the glass bar. Decoration only." },
+
+    "bg.message.incoming": { "alias": "bg.surface.container", "use": "Incoming chat bubble. Text: fg.primary, fg.secondary." },
+    "bg.message.outgoing": { "seed": "primary", "chroma": 0.5, "tone": [89, 18], "use": "Outgoing chat bubble, a tint of the theme. Text: fg.primary, fg.secondary." },
+
+    "bg.card.membership": { "seed": "primary", "tone": [80, 24], "use": "Membership card. Text: fg.primary." },
+
+    "bg.highlight": { "seed": "highlight", "tone": [92, 92], "use": "Marks something new or featured, in every theme. Text: fg.on-highlight." },
+    "fg.on-highlight": { "onFill": "bg.highlight", "use": "Text and icons on bg.highlight." },
+    "fg.highlight": { "seed": "highlight", "tone": [39, 90], "high": [32, 94], "use": "Highlight-colored text and icons on surfaces." },
+
+    "chart.1": { "seed": "primary", "tone": [14, 94], "use": "First data series. The steps run from strongest to faintest, so the order reads in every theme." },
+    "chart.2": { "seed": "primary", "tone": [34, 76], "use": "Second data series." },
+    "chart.3": { "seed": "primary", "tone": [54, 56], "use": "Third data series." },
+    "chart.4": { "seed": "primary", "tone": [72, 36], "use": "Fourth data series." },
+    "chart.5": { "seed": "primary", "tone": [88, 22], "use": "Fifth data series. Faint: pair it with a label." },
+
     "stroke.primary": { "seed": "neutral", "chroma": 1.2, "tone": [82, 24], "high": [64, 44], "use": "Decorative divider." },
     "stroke.secondary": { "seed": "neutral", "chroma": 1.2, "tone": [74, 32], "high": [56, 52], "use": "Stronger decorative divider." },
     "stroke.tertiary": { "seed": "neutral", "tone": [50, 58], "high": [40, 66], "use": "Outline that identifies a control (input, checkbox): 3:1 on every surface." },

@@ -8,11 +8,11 @@ Status: **phases 1–3 built, phase 5 partly.** Written 2026-12-03, updated 2026
 |---|---|---|
 | 1 · Generator in shadow mode | Done | `color/`, `lib/color/`, `test/`. Kotlin and Swift output is byte-identical to before. |
 | 2 · CSS and showcase site | Done | `out/color/css/`, `site/`, `.github/workflows/color.yml`. Pages is on and serves https://paritytech.github.io/polkadot-app-design-system/ from `main`. |
-| 3 · Figma output | Built, not yet tried in Figma | `out/color/figma/`: import files per collection and a plugin |
-| 4 · Switch the source of truth | Not started | Needs decisions 1, 2, 8, 11 and 12 below, and the 16 DS v2 tokens the generator lacks |
+| 3 · Figma output | Built; the plugin's two imports tried in a scratch Figma file | `out/color/figma/`: `Theme (generated)` shaped like the design team's Theme, per-theme collections, and a plugin |
+| 4 · Switch the source of truth | Not started | Needs decisions 1, 2, 8, 11 and 12 below, and design sign-off on the 16 DS v2 tokens |
 | 5 · Accents, high contrast, Figma automation | Accents and high-contrast tables done; Figma REST push and iOS asset catalog not started | |
 
-Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 palettes, 5,568 checks, 0 failures. The same pairing rules failed 140 times across today's 5 themes before the contrast fix in `source/`, and fail 15 times after it. Those 15 are all `focus.ring`, which today is a soft 24% glow rather than a 3:1 outline. `npm run color` writes `out/color/report.md` with the details.
+Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 palettes, 5,664 checks, 0 failures. The same pairing rules failed 140 times across today's 5 themes before the contrast fix in `source/`, and fail 15 times after it. Those 15 are all `focus.ring`, which today is a soft 24% glow rather than a 3:1 outline. `npm run color` writes `out/color/report.md` with the details.
 
 ### Decisions taken while building, where they differ from this plan
 
@@ -24,7 +24,7 @@ Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 pa
 - **Theme inputs:** `themes.<id>.tones` in `seeds.json` moves a role to another tone for one theme (Berlin's near-black button and bubble). It is an input, not an exception.
 - **The color math is in this repo** (`lib/color/math.js`, about 200 lines, tested against CSS Color 4 and APCA reference values) instead of depending on colorjs.io.
 - **CSS uses hex, not `oklch()`.** Contrast is verified on the rounded sRGB value, and an `oklch()` string for it would be the same color.
-- **Figma:** one collection per theme and one per accent, each with 4 modes (light, dark and their high contrast versions), because Professional and Organization plans allow 4 modes per collection. A plugin imports all of them in one run on any plan. Neither has been tried in a real Figma file yet.
+- **Figma:** `Theme (generated)` mirrors the design team's Theme collection: every role under its DS v2 name, and one mode per theme in Theme's order (Berlin Night, Berlin Day, Tokyo, Malta, Lisbon, Tokyo Night, Malta Night, Lisbon Night), at standard contrast with each theme's accent. Their plan allows 8 modes per collection. The plugin has two imports. **Add** creates or updates `Theme (generated)` and changes nothing else. **Apply** writes the values into the file's own `Theme`, so every bound screen shows the generated palette; it keeps Theme's descriptions and scopes, replaces its aliases with plain colors, and is meant for a copy of the file. Both were run in a scratch file on a 1-mode plan: Add reports each mode it cannot create, and Apply recolored a bound test screen. The 8-mode run needs a file on the design team's plan. The per-theme collections (4 modes each, with high contrast) and the accent collections stay as downloads for native import.
 - **PR review:** the workflow comments a palette diff on each PR and uploads the built site as an artifact. Per-PR hosted previews (§7.2) need Pages served from a branch; not done.
 - **Probe accents** (red, yellow, lime) are generated and checked but not shipped, so the site can show the hue-clash and chroma-loss warnings working.
 
@@ -40,9 +40,15 @@ Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 pa
 - It draws Night versions of Tokyo, Malta and Lisbon, 8 theme modes in all. The generator already builds dark modes for every theme (decision 5).
 - Its rules line up with `pairing.json`: surfaces must stay apart (here a tone gap in `separation`), hover is one step further in the same hue (`shift`), links are blue (the accent), and fg primary, secondary and link must pass AA on main and container.
 
-**DS v2 has 16 tokens the generator does not.** They must exist before phase 4, because no token may disappear:
-`bg.state.hover-overlay`, `bg.state.pressed-overlay`, `bg.navigation.glass`, `bg.navigation.selected`, `stroke.navigation-glass`, `chart.1` to `chart.5`, `bg.message.incoming`, `bg.message.outgoing`, `bg.card.membership`, `bg.highlight`, `fg.highlight`, `fg.on-highlight`.
-Two overlap with roles built here: `bg.state.*-overlay` and `bg.fill.subtle|medium|strong` do the same job, and `fg.on-warning` already matches. Where they overlap, take the DS v2 name, since that is the one Figma ships first (decision 13).
+**DS v2 had 16 tokens the generator did not; they are now in `roles.json`.** No token may disappear, so they had to exist before phase 4. Each is translated from its DS v2 value into the generator's terms, and the choices need design sign-off:
+- `bg.state.hover-overlay` and `bg.state.pressed-overlay`: `fg.primary` at 8% and 12%. DS v2 uses black or white; the generated ones carry the theme's tint.
+- `bg.navigation.glass`: `bg.surface.container` at 72%, as in DS v2. `stroke.navigation-glass`: `fg.primary` at 8% in light and 16% in dark (`alpha` now takes `[light, dark]`). `bg.navigation.selected`: the same as `bg.selection.container-active`.
+- `bg.message.incoming`: `bg.surface.container`, as in DS v2. `bg.message.outgoing`: a tint of the primary seed at tone 89 (light) and 18 (dark), kept at least 5 tones from the page so the bubble stays visible.
+- `bg.card.membership`: the primary seed at tone 80 and 24.
+- `bg.highlight`, `fg.highlight`, `fg.on-highlight`: a new `highlight` seed, DS v2's lime300 in OKLCH. The fill sits at tone 92 in every theme; the text at 39 and 90; text on the fill is computed.
+- `chart.1` to `chart.5`: the primary seed from strongest to faintest (tones 14, 34, 54, 72, 88 in light; reversed in dark), as DS v2 steps its ramps.
+
+New pairing rules check them: text in both chat bubbles, on the membership card, on the selected tab, on the glass bar over pure white and pure black, and on the highlight. All pass. `bg.fill.*` and `bg.state.*-overlay` both stay for now; decision 13 picks one.
 
 **Figma is upstream until phase 4.** `source/` is a Tokens Studio export from Figma. A value changed only in this repo is reverted by the next export, so the 53 fixed values have to be imported into the Figma file that feeds the export. Phase 4 reverses the direction: `color/` generates, Figma imports `out/color/figma/`.
 
@@ -459,7 +465,6 @@ Done when: a designer can import the files into an empty Figma file and get work
 
 Requires design sign-off on the role tables (section 10).
 
-- Add the 16 DS v2 tokens the generator lacks (see What we learned), under their DS v2 names.
 - Build Kotlin and Swift colors from the generated palette, under today's names (section 6).
 - Add the new roles and `isDark`.
 - Remove the color files from `source/` and update the README: colors come from `color/`, and Figma imports them.

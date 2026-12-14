@@ -154,6 +154,12 @@
       "hex": "#f59e0b"
     }
   },
+  "highlight": {
+    "colorSpace": "oklch",
+    "components": [0.9165, 0.1917, 119.91],
+    "alpha": 1,
+    "hex": "#d4f54a"
+  },
   "avatars": {
     "amethyst": {
       "colorSpace": "oklch",

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { runColor, buildColor, validateOverrides, ROOT } from '../lib/color/build.js';
 import { generatePalette, allCombinations, accentRoles, loadConfig } from '../lib/color/generate.js';
-import { cssVar } from '../lib/color/emit.js';
+import { cssVar, FIGMA_THEME_MODES } from '../lib/color/emit.js';
 
 const run = runColor();
 const { config } = run;
@@ -103,8 +103,15 @@ test('build writes valid outputs', () => {
     assert.match(css, /\[data-theme="berlin"\]\[data-mode="dark"\]\[data-contrast="standard"\] \{/);
     assert.match(css, /--bg-surface-main: #[0-9a-f]{6};/);
 
+    // Theme (generated) mirrors the design team's Theme collection, which already
+    // has one mode per theme; the per-theme collections fit any plan's 4 modes.
+    const [theme, ...perTheme] = built.collections;
+    assert.equal(theme.name, 'Theme (generated)');
+    assert.deepEqual(theme.modes.map((m) => m.name), FIGMA_THEME_MODES.map(([name]) => name));
+    assert.deepEqual(theme.modes[0].names, names, 'Theme (generated) carries every role');
+    for (const c of perTheme) assert.ok(c.modes.length <= 4, `${c.name} has more than 4 modes`);
+
     for (const c of built.collections) {
-      assert.ok(c.modes.length <= 4, `${c.name} has more than 4 modes`);
       const files = readdirSync(join(outDir, 'figma', c.slug));
       assert.equal(files.length, c.modes.length);
       const leaves = (node, path = []) =>

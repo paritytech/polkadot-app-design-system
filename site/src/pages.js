@@ -381,18 +381,18 @@ export const downloads = (ctx, files) => {
 ${pageHead('Downloads', 'Everything, built.', 'Every file comes from the same commit as this site. Nothing here is edited by hand.')}
 
 <h2>Figma</h2>
-<p>Two ways to get the palette into Figma. Both work on every plan.</p>
+<p>The plugin brings the palette into a file that has the design team's <code>Theme</code> collection: the same token names, and one mode per theme (Berlin Night, Berlin Day, Tokyo, Malta, Lisbon and their Night versions).</p>
 <div class="grid grid-3">
 <div class="card"><h3 style="margin-top:0">Plugin (recommended)</h3>
-<ol class="steps"><li>Download and unzip the plugin.</li><li>In the Figma desktop app: Plugins → Development → Import plugin from manifest, and pick <code>manifest.json</code>.</li><li>Run "Polkadot App colors" in the library file. It creates or updates one collection per theme and per accent, with every mode, and sets scopes and descriptions.</li></ol>
-<p class="muted" style="font-size:.86rem">It updates variables by name and never deletes. Not yet tested against a live Figma file; report problems in the repo.</p></div>
+<ol class="steps"><li>Download and unzip the plugin.</li><li>In the Figma desktop app: Plugins → Development → Import plugin from manifest, and pick <code>manifest.json</code>.</li><li>Run "Polkadot App colors" and pick one of its two imports.</li></ol>
+<p class="muted" style="font-size:.86rem">It updates variables by name, adds missing ones and never deletes.</p></div>
+<div class="card"><h3 style="margin-top:0">Add, or apply</h3><p><b>Add</b> creates a separate collection, <code>Theme (generated)</code>, next to Theme. Nothing else changes.</p><p><b>Apply</b> writes the generated values into Theme itself, so every screen in the file shows them. It replaces Theme's aliases, so use it on a copy of the file to review the palette on real screens.</p></div>
 <div class="card"><h3 style="margin-top:0">Native import</h3>
-<ol class="steps"><li>Download a collection zip and unzip it. Each file is one mode.</li><li>In Figma: open the Variables panel, create a collection with the name shown, and import each file as a mode.</li><li>To update later, right-click a mode and choose Import mode.</li></ol>
-<p class="muted" style="font-size:.86rem">The files use Figma's DTCG format with <code>com.figma.scopes</code>. Figma's native import is still rolling out and is strict about format, so the plugin is the safer route.</p></div>
-<div class="card"><h3 style="margin-top:0">Why one collection per theme</h3><p>Figma's Professional and Organization plans allow 4 modes per collection, so each theme is a collection with Light, Dark and their high contrast versions. Accent roles live in their own collections so any theme can be combined with any accent.</p></div>
+<ol class="steps"><li>Download a collection zip and unzip it. Each file is one mode.</li><li>In Figma: open the Variables panel, create a collection with the name shown, and import each file as a mode.</li></ol>
+<p class="muted" style="font-size:.86rem">The files use Figma's DTCG format with <code>com.figma.scopes</code>. Figma is strict about the format, so the plugin is the safer route. The per-theme collections below also carry the high contrast levels and every accent.</p></div>
 </div>
 <div class="dl-list" style="margin-top:16px">
-${item('Figma plugin', 'Imports every collection and mode in one run.', 'figma/polkadot-app-colors-plugin.zip')}
+${item('Figma plugin', 'Adds Theme (generated), or applies the palette to Theme.', 'figma/polkadot-app-colors-plugin.zip')}
 ${item('All Figma collections', 'Every collection below in one zip, one folder per collection.', 'figma/all-collections.zip')}
 ${figma}
 </div>

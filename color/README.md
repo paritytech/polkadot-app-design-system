@@ -28,6 +28,7 @@ Seeds are DTCG 2025.10 OKLCH color objects. **Only the chroma and hue (component
 - `themes.<id>.tones`: theme inputs that move a role to a different tone in this theme, for example Berlin's near-black primary button. These are inputs, not exceptions: the result is still generated and tested.
 - `accents`: `vetted: true` accents ship. `vetted: false` accents are probes: they are generated and checked but not shipped, to show the warnings fire.
 - `status`, `avatars`: fixed hues for every theme.
+- `highlight`: the lime that marks new or featured items, the same in every theme. It is not a status color, so the status hue checks leave it out.
 
 ## roles.json
 
@@ -37,7 +38,7 @@ Each role is one of:
 |---|---|
 | `seed`, `tone: [light, dark]` | A color from that seed at exactly that tone (CIELAB L*). Optional `chroma` scales the seed's chroma, `maxChroma` caps it, and `high: [light, dark]` sets the tones at high contrast. |
 | `from`, `shift: [light, dark]` | Another role's color moved by that many tones, for hover states. |
-| `from`, `alpha` | Another role's color at that opacity. |
+| `from`, `alpha` | Another role's color at that opacity. `alpha` can be `[light, dark]`. |
 | `onFill` | Text on a fill: white when it reaches 4.5:1 on that fill, otherwise a dark tone of the fill's hue. |
 | `alias` | The same value as another role. |
 | `fixed` | A fixed hex value, the same in every theme. Only for colors that must not follow the theme, such as content over media. |
