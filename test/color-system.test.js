@@ -61,7 +61,7 @@ test('any seed works: themes around the hue wheel pass every check, and their ni
   const seed = oklchSeed;
   const themes = { grey: { name: 'grey', primary: seed(0, 0), defaultAccent: 'blue' } };
   for (let H = 0; H < 360; H += 30)
-    for (const C of [0.08, 0.24]) themes[`h${H}-c${C}`] = { name: `h${H}`, primary: seed(C, H), defaultAccent: 'blue' };
+    for (const C of [0.01, 0.03, 0.08, 0.24]) themes[`h${H}-c${C}`] = { name: `h${H}`, primary: seed(C, H), defaultAccent: 'blue' };
   const synthetic = { ...config, seeds: { ...config.seeds, themes } };
   const failures = [];
   for (const theme of Object.keys(themes))
