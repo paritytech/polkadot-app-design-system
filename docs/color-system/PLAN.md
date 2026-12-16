@@ -21,7 +21,7 @@ Results: 4 themes × light/dark × 2 contrast levels × 3 vetted accents = 48 pa
 - **New roles:** `fg.placeholder`, `fg.on-error`, `fg.on-success`, `fg.on-warning`, `fg.on-accent`, `fg.on-accent-container`, `bg.accent-hover`, `bg.accent-container`, `bg.fill.subtle|medium|strong`, `media.backdrop|scrim|control-fill|fg|fg-secondary`, and `isDark` per palette.
 - **On-colors are computed:** white when it passes 4.5:1 on the fill, otherwise a dark tone of the fill's hue (warning, and accents in dark mode).
 - **Avatars are generated** (tone 34 background, tone 92 initials, from today's avatar hues) instead of kept fixed: two of today's avatar pairs fail 4.5:1.
-- **Theme inputs:** `themes.<id>.tones` in `seeds.json` moves a role to another tone for one theme (Berlin's near-black button and bubble). It is an input, not an exception.
+- **A theme is one color:** a theme in `seeds.json` is only its primary seed. `seeds.themeRules` derives the rest the same way for every theme: the neutral takes the primary's hue with chroma capped at 0.045, and a primary below chroma 0.02 is grey, so roles with a `greyTone` use it (Berlin's near-black button and inverted surfaces). There are no per-theme tones.
 - **The color math is in this repo** (`lib/color/math.js`, about 200 lines, tested against CSS Color 4 and APCA reference values) instead of depending on colorjs.io.
 - **CSS uses hex, not `oklch()`.** Contrast is verified on the rounded sRGB value, and an `oklch()` string for it would be the same color.
 - **Figma:** `Theme (generated)` mirrors the design team's Theme collection: every role under its DS v2 name, and one mode per theme in Theme's order (Berlin Night, Berlin Day, Tokyo, Malta, Lisbon, Tokyo Night, Malta Night, Lisbon Night), at standard contrast with each theme's accent. Their plan allows 8 modes per collection. The plugin has two imports. **Add** creates or updates `Theme (generated)` and changes nothing else. **Apply** writes the values into the file's own `Theme`, so every bound screen shows the generated palette; it keeps Theme's descriptions and scopes, replaces its aliases with plain colors, and is meant for a copy of the file. Both were run in a scratch file on a 1-mode plan: Add reports each mode it cannot create, and Apply recolored a bound test screen. The 8-mode run needs a file on the design team's plan. The per-theme collections (4 modes each, with high contrast) and the accent collections stay as downloads for native import.
@@ -186,11 +186,11 @@ The non-color tokens (typography, spacing, radii, borders, opacity) stay in `sou
 
 ### 5.1 Seeds
 
-A theme is a combination of seeds:
+A theme is one primary seed; the neutral is derived from it. With the accent and status seeds that makes:
 
 | Seed | Supplies | Notes |
 |---|---|---|
-| **neutral** | backgrounds, text, borders | A hue plus very low chroma. Berlin's is almost grey; Lisbon's leans orange. |
+| **neutral** | backgrounds, text, borders | Derived: the primary's hue at a chroma of at most 0.045 (`seeds.themeRules`). |
 | **primary** | the theme's main action color (primary button, selected states) | Berlin's is neutral (today's CTA is near-white on dark and near-black on light). Lisbon's is orange, Malta's green, Tokyo's pink. |
 | **accent** | highlights, links, focus ring, caret, badges | Today one blue (`#4D8DFF`) in every theme. Separate from the theme, so it can be chosen independently (section 5.5). |
 | **status** | error, success, warning | A fixed hue in every theme. Only the tone changes between light and dark. |
