@@ -293,7 +293,7 @@ ${[30, 40, 45, 50, 51, 55, 60]
 <p class="muted">Each ladder shows the seed at tones 0 to 100. The dots under it mark the roles that use the seed, in light and dark mode.</p>
 ${Object.entries(config.seeds.themes)
   .map(
-    ([id, t]) => `<h3>${t.name}</h3>${seedCard('Neutral', t.neutral, usage('neutral', id))}${seedCard('Primary', t.primary, usage('primary', id))}${
+    ([id, t]) => `<h3>${t.name}</h3>${seedCard('Neutral (from primary)', t.neutral, usage('neutral', id))}${seedCard('Primary', t.primary, usage('primary', id))}${
       t.tones ? `<p class="muted" style="font-size:.86rem">Theme inputs: ${Object.entries(t.tones).map(([r, v]) => `<code>${r}</code> ${Object.entries(v).map(([m, x]) => `${m} tone ${x}`).join(', ')}`).join('; ')}</p>` : ''
     }`,
   )

@@ -323,7 +323,7 @@ const FAMILIES = [
 
 // --- the role list ---------------------------------------------------------------------
 
-const SEEDS = { neutral: "the theme's neutral seed", primary: "the theme's primary seed", accent: 'the accent', error: 'the error seed', success: 'the success seed', warning: 'the warning seed' };
+const SEEDS = { neutral: "the theme's neutral (its primary's hue at a low chroma)", primary: "the theme's primary seed", accent: 'the accent', error: 'the error seed', success: 'the success seed', warning: 'the warning seed' };
 const seedName = (s) => SEEDS[s] ?? `the ${s.split('.').pop()} avatar seed`;
 const pair = ([light, dark]) => `<span class="r-t" data-m="light">${light}</span> in light, <span class="r-t" data-m="dark">${dark}</span> in dark`;
 const moved = (n) => `${Math.abs(n)} tones ${n < 0 ? 'darker' : 'lighter'}`;

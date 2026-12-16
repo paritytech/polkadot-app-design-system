@@ -1,11 +1,11 @@
 {
-  "$description": "The role table: every color in the system and how it is derived. Tones are CIELAB L* as [light, dark]; 'high' replaces them at the high contrast level. 'chroma' scales the seed's chroma and 'maxChroma' caps it; either is one number or [light, dark]. See color/README.md for every key.",
+  "$description": "The role table: every color in the system and how it is derived. Tones are CIELAB L* as [light, dark]; 'high' replaces them at the high contrast level. 'chroma' scales the seed's chroma and 'maxChroma' caps it; either is one number or [light, dark]. 'greyTone': [light, dark] replaces 'tone' when the theme is grey (see seeds.themeRules); null keeps 'tone' in that mode. See color/README.md for every key.",
   "roles": {
     "bg.surface.main": { "seed": "neutral", "maxChroma": [null, 0.012], "tone": [95, 4], "use": "The page background." },
     "bg.surface.container": { "seed": "neutral", "chroma": 0.4, "maxChroma": [null, 0.012], "tone": [99, 10], "use": "Cards, sheets, incoming chat bubbles." },
     "bg.surface.nested": { "seed": "neutral", "chroma": [1.7, 1.2], "maxChroma": [null, 0.014], "tone": [90, 17], "use": "Something inside a container." },
-    "bg.surface.container-inverted": { "seed": "primary", "maxChroma": [null, 0.01], "tone": [30, 96], "use": "Outgoing chat bubbles, tooltips." },
-    "bg.surface.nested-inverted": { "seed": "primary", "maxChroma": [null, 0.01], "tone": [38, 88], "use": "Something inside an inverted container, such as a reply preview." },
+    "bg.surface.container-inverted": { "seed": "primary", "maxChroma": [null, 0.01], "tone": [30, 96], "greyTone": [12, null], "use": "Outgoing chat bubbles, tooltips." },
+    "bg.surface.nested-inverted": { "seed": "primary", "maxChroma": [null, 0.01], "tone": [38, 88], "greyTone": [20, null], "use": "Something inside an inverted container, such as a reply preview." },
     "bg.surface.overlay": { "fixed": "#0000007a", "use": "Modal scrim behind dialogs and sheets. Not for text; content over media uses media.*." },
 
     "fg.primary": { "seed": "primary", "chroma": 0.5, "maxChroma": [0.085, 0.012], "tone": [12, 95], "use": "Body text, titles, primary icons." },
@@ -30,7 +30,7 @@
     "fg.on-accent": { "onFill": "bg.accent", "use": "Text and icons on bg.accent." },
     "fg.on-accent-container": { "seed": "accent", "chroma": 0.6, "tone": [20, 90], "use": "Text and icons on bg.accent-container." },
 
-    "bg.action.primary": { "seed": "primary", "tone": [40, 88], "use": "Primary button. Text: fg.primary-inverted." },
+    "bg.action.primary": { "seed": "primary", "tone": [40, 88], "greyTone": [10, null], "use": "Primary button. Text: fg.primary-inverted." },
     "bg.action.primary-hover": { "from": "bg.action.primary", "shift": [8, -8] },
     "bg.action.primary-inverted": { "seed": "neutral", "chroma": 0.3, "maxChroma": [null, 0.012], "tone": [99, 6], "use": "Primary button on an inverted surface. Text: fg.primary." },
     "bg.action.primary-inverted-hover": { "from": "bg.action.primary-inverted", "shift": [-6, 6] },

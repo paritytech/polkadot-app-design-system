@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { runColor, buildColor, validateOverrides, ROOT } from '../lib/color/build.js';
-import { generatePalette, allCombinations, accentRoles, loadConfig } from '../lib/color/generate.js';
+import { generatePalette, allCombinations, accentRoles, loadConfig, neutralOf } from '../lib/color/generate.js';
 import { cssVar, FIGMA_THEME_MODES } from '../lib/color/emit.js';
 import { checkPalette } from '../lib/color/checks.js';
 
@@ -54,13 +54,14 @@ test('chroma and maxChroma can differ between light and dark', () => {
   assert.equal(at('dark').chromaRequested, Math.min(seedC * 0.5, 0.01));
 });
 
+const oklchSeed = (C, H) => ({ colorSpace: 'oklch', components: [0.6, C, H], alpha: 1, hex: '#000000' });
+
 test('any seed works: themes around the hue wheel pass every check, and their nights stay grey', () => {
-  // The role table has no per-theme settings, so a new theme is only its seeds.
-  const seed = (C, H) => ({ colorSpace: 'oklch', components: [0.6, C, H], alpha: 1, hex: '#000000' });
-  const themes = { grey: { name: 'grey', neutral: seed(0, 0), primary: seed(0, 0), defaultAccent: 'blue' } };
+  // A theme is one primary seed and the role table has no per-theme settings.
+  const seed = oklchSeed;
+  const themes = { grey: { name: 'grey', primary: seed(0, 0), defaultAccent: 'blue' } };
   for (let H = 0; H < 360; H += 30)
-    for (const [primary, neutral] of [[0.08, 0.02], [0.24, 0.06]])
-      themes[`h${H}-c${primary}`] = { name: `h${H}`, neutral: seed(neutral, H), primary: seed(primary, H), defaultAccent: 'blue' };
+    for (const C of [0.08, 0.24]) themes[`h${H}-c${C}`] = { name: `h${H}`, primary: seed(C, H), defaultAccent: 'blue' };
   const synthetic = { ...config, seeds: { ...config.seeds, themes } };
   const failures = [];
   for (const theme of Object.keys(themes))
@@ -75,6 +76,46 @@ test('any seed works: themes around the hue wheel pass every check, and their ni
             if (palette.tokens[name].chromaRequested > 0.0121) failures.push(`${palette.id}: ${name} asks for chroma ${palette.tokens[name].chromaRequested.toFixed(3)} at night`);
       }
   assert.deepEqual(failures, []);
+});
+
+test('a theme is one seed: the neutral takes the primary hue with capped chroma', () => {
+  const { neutralMaxChroma } = config.seeds.themeRules;
+  for (const [C, H] of [[0.2, 30], [0.01, 250]]) {
+    const theme = { primary: oklchSeed(C, H) };
+    const [, c, h] = neutralOf(config.seeds, theme).components;
+    assert.equal(h, H);
+    assert.equal(c, Math.min(C, neutralMaxChroma));
+  }
+  const palette = generatePalette(config, { theme: 'lisbon', mode: 'light', contrast: 'standard', accent: 'blue' });
+  assert.equal(palette.tokens['bg.surface.main'].hue, config.seeds.themes.lisbon.primary.components[2]);
+});
+
+test('a grey primary gets a near-black primary button, any other primary keeps the table tone', () => {
+  const { greyBelow } = config.seeds.themeRules;
+  const themes = { grey: { name: 'grey', primary: oklchSeed(greyBelow / 2, 250), defaultAccent: 'blue' }, tinted: { name: 'tinted', primary: oklchSeed(greyBelow * 2, 250), defaultAccent: 'blue' } };
+  const synthetic = { ...config, seeds: { ...config.seeds, themes } };
+  const button = (theme, mode) => generatePalette(synthetic, { theme, mode, contrast: 'standard', accent: 'blue' }).tokens['bg.action.primary'];
+  const role = config.roles['bg.action.primary'];
+  assert.equal(button('grey', 'light').toneTarget, role.greyTone[0]);
+  assert.equal(button('grey', 'light').toneFrom, 'grey');
+  assert.equal(button('grey', 'dark').toneTarget, role.tone[1]);
+  assert.equal(button('tinted', 'light').toneTarget, role.tone[0]);
+});
+
+test('seeds.json cannot give a theme its own neutral or tones', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'seeds-'));
+  try {
+    for (const f of ['roles.json', 'pairing.json', 'overrides.json']) {
+      mkdirSync(join(dir, 'color'), { recursive: true });
+      writeFileSync(join(dir, 'color', f), readFileSync(join(ROOT, 'color', f)));
+    }
+    const seeds = JSON.parse(readFileSync(join(ROOT, 'color', 'seeds.json'), 'utf8'));
+    seeds.themes.malta.neutral = oklchSeed(0.02, 160);
+    writeFileSync(join(dir, 'color', 'seeds.json'), JSON.stringify(seeds));
+    assert.throws(() => loadConfig(dir), /themes\.malta\.neutral/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('seed roles land on their target tone', () => {

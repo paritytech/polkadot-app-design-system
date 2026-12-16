@@ -131,7 +131,7 @@ export const landing = (ctx) => {
       <div class="l-step">
         <span class="l-step-n">1</span>
         <h3>Seeds</h3>
-        <p>A theme is two seeds: a neutral for surfaces and a primary for its main action. Accents and status colors are seeds too. A seed brings a hue and a chroma, nothing more.</p>
+        <p>A theme is one seed, its primary. The neutral for surfaces and text takes the primary's hue at a low chroma, so any color makes a whole theme. Accents and status colors are seeds too. A seed brings a hue and a chroma, nothing more.</p>
         <div class="l-seeds">${["Neutral", "Primary", "Accent"].map((n) => `<span class="l-seed"><i data-seed="${n.toLowerCase()}"></i>${n}</span>`).join("")}</div>
       </div>
       <div class="l-step">
