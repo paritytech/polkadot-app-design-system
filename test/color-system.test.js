@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { runColor, buildColor, validateOverrides, ROOT } from '../lib/color/build.js';
 import { generatePalette, allCombinations, accentRoles, loadConfig } from '../lib/color/generate.js';
 import { cssVar, FIGMA_THEME_MODES } from '../lib/color/emit.js';
+import { checkPalette } from '../lib/color/checks.js';
 
 const run = runColor();
 const { config } = run;
@@ -42,6 +43,38 @@ test('generation is deterministic', () => {
     const b = generatePalette(again, combo);
     assert.deepEqual(a.tokens, b.tokens);
   }
+});
+
+test('chroma and maxChroma can differ between light and dark', () => {
+  const role = { seed: 'primary', chroma: [1, 0.5], maxChroma: [null, 0.01], tone: [50, 50] };
+  const withRole = { ...config, roles: { ...config.roles, 'test.per-mode': role } };
+  const seedC = config.seeds.themes.malta.primary.components[1];
+  const at = (mode) => generatePalette(withRole, { theme: 'malta', mode, contrast: 'standard', accent: 'blue' }).tokens['test.per-mode'];
+  assert.equal(at('light').chromaRequested, seedC);
+  assert.equal(at('dark').chromaRequested, Math.min(seedC * 0.5, 0.01));
+});
+
+test('any seed works: themes around the hue wheel pass every check, and their nights stay grey', () => {
+  // The role table has no per-theme settings, so a new theme is only its seeds.
+  const seed = (C, H) => ({ colorSpace: 'oklch', components: [0.6, C, H], alpha: 1, hex: '#000000' });
+  const themes = { grey: { name: 'grey', neutral: seed(0, 0), primary: seed(0, 0), defaultAccent: 'blue' } };
+  for (let H = 0; H < 360; H += 30)
+    for (const [primary, neutral] of [[0.08, 0.02], [0.24, 0.06]])
+      themes[`h${H}-c${primary}`] = { name: `h${H}`, neutral: seed(neutral, H), primary: seed(primary, H), defaultAccent: 'blue' };
+  const synthetic = { ...config, seeds: { ...config.seeds, themes } };
+  const failures = [];
+  for (const theme of Object.keys(themes))
+    for (const mode of ['light', 'dark'])
+      for (const contrast of ['standard', 'high']) {
+        const palette = generatePalette(synthetic, { theme, mode, contrast, accent: 'blue' });
+        const r = checkPalette(synthetic, palette);
+        failures.push(...r.pairs.filter((p) => !p.pass).map((p) => `${palette.id}: ${p.fg} on ${p.bg} = ${p.ratio.toFixed(2)}`));
+        failures.push(...r.separation.filter((s) => !s.pass).map((s) => `${palette.id}: ${s.a} vs ${s.b}`));
+        if (mode === 'dark')
+          for (const name of ['bg.surface.main', 'bg.surface.container', 'fg.primary', 'fg.secondary'])
+            if (palette.tokens[name].chromaRequested > 0.0121) failures.push(`${palette.id}: ${name} asks for chroma ${palette.tokens[name].chromaRequested.toFixed(3)} at night`);
+      }
+  assert.deepEqual(failures, []);
 });
 
 test('seed roles land on their target tone', () => {

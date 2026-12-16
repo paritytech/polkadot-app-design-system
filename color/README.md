@@ -36,7 +36,7 @@ Each role is one of:
 
 | Keys | Meaning |
 |---|---|
-| `seed`, `tone: [light, dark]` | A color from that seed at exactly that tone (CIELAB L*). Optional `chroma` scales the seed's chroma, `maxChroma` caps it, and `high: [light, dark]` sets the tones at high contrast. |
+| `seed`, `tone: [light, dark]` | A color from that seed at exactly that tone (CIELAB L*). Optional `chroma` scales the seed's chroma, `maxChroma` caps it, and `high: [light, dark]` sets the tones at high contrast. `chroma` and `maxChroma` are one number for both modes or `[light, dark]`; `null` in `maxChroma` means no cap in that mode. |
 | `from`, `shift: [light, dark]` | Another role's color moved by that many tones, for hover states. |
 | `from`, `alpha` | Another role's color at that opacity. `alpha` can be `[light, dark]`. |
 | `onFill` | Text on a fill: white when it reaches 4.5:1 on that fill, otherwise a dark tone of the fill's hue. |
@@ -44,6 +44,11 @@ Each role is one of:
 | `fixed` | A fixed hex value, the same in every theme. Only for colors that must not follow the theme, such as content over media. |
 
 `use` is the one-line description that goes to Figma, the DTCG output and the site.
+
+Chroma rules are the same for every theme, so a new seed needs no extra settings. Two of them shape every theme:
+
+- **Night is grey, accents keep their color.** In dark mode, surfaces, text, neutral buttons, selection and strokes are capped at a chroma of 0.010 to 0.014, so they read as a grey tinted toward the theme's hue. The primary action, outgoing bubbles, illustration, charts, accents and status colors keep the seed's chroma.
+- **Day fills and text carry the theme.** In light mode the secondary button, the selected segment and row, the nested surface and the text take a larger share of the seed's chroma (capped at 0.085 for body text and 0.11 for supporting text and the secondary button), so a saturated seed gives saturated fills and an almost grey seed stays almost grey.
 
 Tone is the right axis because contrast depends only on it: a tone gap of 40 always gives at least 3:1, and a gap of 51 at least 4.5:1, for any hue. Change a tone and the tests tell you which pairs it affects.
 
