@@ -1,0 +1,15 @@
+{
+  "$description": "Approved exceptions: generated values replaced by hand. Each entry needs an id, a reason, the GitHub handle of the person who checked it by eye on the showcase site, and a date. Overrides still have to pass every contrast test. CODEOWNERS protects this file. See docs/color-system/RULES.md.",
+  "$example": {
+    "id": "CLR-001",
+    "theme": "lisbon",
+    "mode": "light",
+    "contrast": "standard",
+    "role": "bg.action.primary",
+    "value": "#d96c21",
+    "reason": "Brand orange must be exact on the primary button.",
+    "approvedBy": "github-handle",
+    "date": "2026-12-03"
+  },
+  "overrides": []
+}

@@ -1,0 +1,862 @@
+/* "Roles". Builds on landing.css: the same sections and type, plus the
+ * specimens and the role lists beside them. Specimen colors come only from the
+ * roles in their data-roles (site/src/roles.js); nothing here paints them. */
+
+/* What paints a specimen element, set on it by site/src/roles.js. None of it
+ * is inherited, so a card's fill or outline never lands again on what is inside
+ * it, and text without its own role takes its parent's color. */
+@property --r-bg {
+  syntax: '*';
+  inherits: false;
+}
+@property --r-fg {
+  syntax: '*';
+  inherits: false;
+}
+@property --r-hover-bg {
+  syntax: '*';
+  inherits: false;
+}
+@property --r-hover-fg {
+  syntax: '*';
+  inherits: false;
+}
+@property --r-stroke {
+  syntax: '*';
+  inherits: false;
+}
+@property --r-glow {
+  syntax: '*';
+  inherits: false;
+}
+@property --r-hl {
+  syntax: '*';
+  inherits: false;
+}
+
+.r-hero {
+  padding-bottom: 0;
+}
+.r-hero .l-wrap {
+  container-type: inline-size;
+}
+.r-hero .l-display {
+  white-space: normal;
+}
+
+.r-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.r-jump a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-fill-subtle);
+  color: var(--fg-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.r-jump a:active {
+  background: var(--bg-fill-medium);
+}
+
+.r-family .l-sub,
+.r-namebox + .r-vocabs {
+  margin-bottom: 28px;
+}
+
+/* --- reading a name --------------------------------------------------------------- */
+
+.r-namebox {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 32px;
+  background: var(--bg-surface-container);
+  box-shadow: inset 0 0 0 1px var(--stroke-primary);
+}
+.r-names {
+  justify-self: start;
+  max-width: 100%;
+}
+.r-names button {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.r-anatomy {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.r-anatomy[hidden] {
+  display: none;
+}
+.r-anatomy-swatch {
+  aspect-ratio: 1;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px #8080802e;
+}
+.r-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  row-gap: 18px;
+}
+.r-word {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 9em;
+  max-width: 15em;
+  padding-right: 20px;
+}
+.r-word code {
+  font-family: var(--mono);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--fg-primary);
+}
+.r-word small {
+  color: var(--fg-link);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.r-word > span {
+  color: var(--fg-secondary);
+  font-size: 14px;
+}
+.r-sep {
+  color: var(--fg-tertiary);
+}
+
+.r-vocabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.r-vocab {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 28px;
+  background: var(--bg-surface-container);
+  box-shadow: inset 0 0 0 1px var(--stroke-primary);
+}
+.r-vocab h3 {
+  margin: 8px 0 0;
+  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.r-vocab p {
+  margin: 0;
+  color: var(--fg-secondary);
+  font-size: 14px;
+}
+.r-vocab code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+.r-vocab-visual {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  border-radius: 20px;
+  background: var(--bg-surface-main);
+}
+.r-v-paint {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 24px;
+}
+.r-v-depth {
+  display: grid;
+  width: 150px;
+  height: 84px;
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px #8080802e;
+}
+.r-v-depth span {
+  display: grid;
+  padding: 10px;
+  border-radius: 12px;
+}
+.r-v-depth span span {
+  border-radius: 7px;
+}
+.r-v-loud {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  font-size: 15px;
+}
+.r-v-icons {
+  display: flex;
+  gap: 6px;
+}
+.r-v-icons svg {
+  width: 18px;
+  height: 18px;
+}
+.r-v-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.r-vchip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- a family: specimen and roles ----------------------------------------------------- */
+
+.r-pick {
+  margin: -8px 0 24px;
+}
+.r-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: start;
+}
+.r-split.stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.r-figure {
+  margin: 0;
+  position: sticky;
+  top: 84px;
+}
+.r-split.stack .r-figure {
+  position: static;
+}
+.r-inspect {
+  min-height: 4.6em;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--fg-secondary);
+}
+.r-inspect ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-inspect li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.r-inspect li + li {
+  opacity: 0.7;
+}
+.r-inspect b {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+.r-inspect code {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--fg-primary);
+}
+.r-inspect code i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px #8080804d;
+}
+
+/* The specimen: small pieces of real UI. */
+.r-spec {
+  /* A frame of its own: the specimen may wear the page's own background. */
+  outline: 1px solid #8080802e;
+  outline-offset: -1px;
+  border-radius: 32px;
+  padding: 20px;
+  box-shadow: inset 0 0 0 1px #8080802e;
+  font-size: 15px;
+  line-height: 1.35;
+}
+[data-roles] {
+  background: var(--r-bg);
+  color: var(--r-fg);
+  /* Outline, glow and highlight stack in one shadow. */
+  box-shadow: var(--r-stroke, 0 0 #0000), var(--r-glow, 0 0 #0000), var(--r-hl, 0 0 #0000);
+}
+[data-roles].r-hit {
+  --r-hl: 0 0 0 2px var(--bg-surface-main), 0 0 0 4px var(--fg-primary);
+}
+.r-col {
+  display: grid;
+  gap: 14px;
+}
+.r-col.tight {
+  gap: 0;
+}
+.r-h {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.r-small {
+  font-size: 13px;
+}
+.r-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.r-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 22px;
+}
+.r-nested {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+.r-nested .r-icon {
+  width: 18px;
+  height: 18px;
+}
+.r-thread {
+  display: grid;
+  gap: 6px;
+}
+.r-bubble {
+  display: grid;
+  gap: 6px;
+  max-width: 78%;
+  padding: 9px 13px;
+  border-radius: 20px;
+}
+.r-bubble.in {
+  justify-self: start;
+  border-bottom-left-radius: 6px;
+}
+.r-bubble.out {
+  justify-self: end;
+  border-bottom-right-radius: 6px;
+}
+.r-reply {
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.r-meta {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.r-meta .r-icon {
+  width: 16px;
+  height: 16px;
+}
+.r-scrim {
+  display: grid;
+  align-items: end;
+  height: 120px;
+  padding: 0 12px;
+  border-radius: 22px;
+  overflow: clip;
+}
+.r-sheet {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 8px 16px 22px;
+  border-radius: 20px 20px 0 0;
+}
+.r-grab {
+  width: 32px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-fill-strong);
+}
+
+.r-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.r-row-main {
+  display: grid;
+}
+.r-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+}
+.r-p {
+  margin: 0;
+}
+.r-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.r-btn {
+  display: inline-grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.r-btn.wide {
+  justify-self: stretch;
+}
+.r-segs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.r-segs > * {
+  padding: 8px 0;
+  border-radius: 999px;
+}
+.r-inv {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 22px;
+}
+.r-badge {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.r-switch {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 999px;
+}
+.r-switch i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+.r-switch.on {
+  justify-content: end;
+}
+.r-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.r-caret {
+  width: 2px;
+  height: 20px;
+  margin-left: -6px;
+}
+.r-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.r-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.r-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.r-status .r-icon {
+  width: 18px;
+  height: 18px;
+}
+.r-tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.r-list {
+  display: grid;
+  margin: -4px -8px 0;
+}
+.r-li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 10px;
+  border-radius: 12px 12px 0 0;
+}
+.r-chip-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.r-check {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+}
+.r-check .r-icon {
+  width: 16px;
+  height: 16px;
+}
+.r-rule {
+  display: block;
+  height: 1px;
+}
+.r-avas {
+  display: flex;
+}
+.r-ava {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+.r-avas .r-ava + .r-ava {
+  margin-left: -10px;
+}
+.r-skel {
+  display: grid;
+  gap: 8px;
+}
+.r-skel span {
+  height: 12px;
+  border-radius: 6px;
+}
+.r-skel span + span {
+  width: 62%;
+}
+.r-inv-list {
+  gap: 0;
+  padding: 4px 6px;
+}
+.r-inv-list .r-li {
+  border-radius: 0;
+}
+
+.r-media {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  padding: 0;
+  overflow: clip;
+}
+.r-photo {
+  position: absolute;
+  inset: 0;
+  background: url('media/snow.svg') center / cover;
+}
+.r-media-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.r-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+.r-play .r-icon {
+  width: 28px;
+  height: 28px;
+}
+.r-time {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.r-ava-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 10px;
+  justify-items: center;
+}
+.r-illo-bg {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 140px;
+  border-radius: 22px;
+  overflow: clip;
+}
+.r-illo-ring {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+}
+.r-illo-dot {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  translate: 24px -44px;
+}
+.r-illo-badge {
+  position: absolute;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* The roles beside it. */
+.r-roles {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.r-split.stack .r-roles,
+.r-rest {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+.r-role {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: start;
+  padding: 12px;
+  border-radius: 18px;
+  outline: none;
+}
+.r-role.lit,
+.r-role:focus-visible {
+  background: var(--bg-fill-subtle);
+}
+.r-role:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus-ring);
+}
+.r-sw {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(var(--c), var(--c)), repeating-conic-gradient(#8080803d 0 25%, transparent 0 50%) 0 0 / 10px 10px;
+  box-shadow: inset 0 0 0 1px #8080802e;
+}
+.r-role-main {
+  display: grid;
+  gap: 3px;
+}
+.r-name {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-primary);
+}
+.r-use,
+.r-recipe,
+.r-states {
+  margin: 0;
+  font-size: 13px;
+}
+.r-use {
+  color: var(--fg-primary);
+}
+.r-recipe {
+  color: var(--fg-secondary);
+}
+.r-own {
+  display: none;
+}
+.r-recipe code {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+/* The tone the mode on show uses stands out from the other. */
+.r-t {
+  font-variant-numeric: tabular-nums;
+}
+:root[data-mode='light'] .r-t[data-m='light'],
+:root[data-mode='dark'] .r-t[data-m='dark'] {
+  color: var(--fg-primary);
+  font-weight: 600;
+}
+.r-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
+.r-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  background: var(--bg-fill-subtle);
+  color: var(--fg-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.r-state i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px #8080804d;
+}
+.r-val {
+  display: grid;
+  justify-items: end;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.r-val b {
+  font-weight: 500;
+  color: var(--fg-primary);
+}
+.r-val i {
+  font-style: normal;
+  color: var(--fg-secondary);
+}
+
+/* --- hover ---------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .r-hoverable:hover {
+    background: var(--r-hover-bg, var(--r-bg));
+    color: var(--r-hover-fg, var(--r-fg));
+  }
+  .r-jump a:hover {
+    background: var(--bg-fill-medium);
+  }
+}
+
+/* --- smaller screens ------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .r-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .r-figure {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .r-namebox {
+    padding: 18px;
+    border-radius: 26px;
+  }
+  .r-anatomy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .r-anatomy-swatch {
+    width: 56px;
+    border-radius: 16px;
+  }
+  .r-names {
+    justify-self: stretch;
+  }
+  .r-words {
+    display: grid;
+  }
+  .r-word {
+    max-width: none;
+  }
+  .r-spec {
+    padding: 16px;
+    border-radius: 26px;
+  }
+  .r-role {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 10px 6px;
+  }
+  .r-sw {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+  .r-val {
+    grid-column: 2;
+    justify-items: start;
+    display: flex;
+    gap: 8px;
+  }
+}

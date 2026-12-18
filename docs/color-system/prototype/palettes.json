@@ -1,0 +1,1869 @@
+{
+ "prims": {
+  "AdvancedAmethystAmethyst100": "FFEDE9FE",
+  "AdvancedAmethystAmethyst500": "FF7C3AED",
+  "AdvancedEmeraldEmerald100": "FFD1FAE5",
+  "AdvancedEmeraldEmerald20": "FFF5FFFA",
+  "AdvancedEmeraldEmerald200": "FFA7F3D0",
+  "AdvancedEmeraldEmerald300": "FF6EE7B7",
+  "AdvancedEmeraldEmerald400": "FF34D399",
+  "AdvancedEmeraldEmerald50": "FFECFDF5",
+  "AdvancedEmeraldEmerald500": "FF10B981",
+  "AdvancedEmeraldEmerald600": "FF059669",
+  "AdvancedEmeraldEmerald700": "FF065F46",
+  "AdvancedEmeraldEmerald800": "FF064E3B",
+  "AdvancedEmeraldEmerald900": "FF022C22",
+  "AdvancedEmeraldEmerald950": "FF011B15",
+  "AdvancedGarnetGarnet100": "FFFEE2E2",
+  "AdvancedGarnetGarnet800": "FF7F1D1D",
+  "AdvancedOnyxOnyx100": "FFE5E7EB",
+  "AdvancedOnyxOnyx700": "FF1E293B",
+  "AdvancedOpalOpal300": "FFA5B4FC",
+  "AdvancedOpalOpal950": "FF1E1B4B",
+  "AdvancedPearlPearl200": "FFF5F5F5",
+  "AdvancedPearlPearl900": "FF262626",
+  "AdvancedRubyRuby100": "FFFFE4E6",
+  "AdvancedRubyRuby20": "FFFFF5F6",
+  "AdvancedRubyRuby200": "FFFECDD3",
+  "AdvancedRubyRuby300": "FFFDA4AF",
+  "AdvancedRubyRuby400": "FFFB7185",
+  "AdvancedRubyRuby50": "FFFFF7F8",
+  "AdvancedRubyRuby500": "FFD9576D",
+  "AdvancedRubyRuby600": "FFD14967",
+  "AdvancedRubyRuby700": "FF9F1239",
+  "AdvancedRubyRuby800": "FF881337",
+  "AdvancedRubyRuby900": "FF4C0519",
+  "AdvancedRubyRuby950": "FF2A020C",
+  "AdvancedSapphireSapphire100": "FFDBEAFE",
+  "AdvancedSapphireSapphire800": "FF1E3A8A",
+  "AdvancedTopazTopaz100": "FFFFEDD5",
+  "AdvancedTopazTopaz20": "FFFFFBF5",
+  "AdvancedTopazTopaz200": "FFFED7AA",
+  "AdvancedTopazTopaz300": "FFFDBA74",
+  "AdvancedTopazTopaz400": "FFED9853",
+  "AdvancedTopazTopaz50": "FFFFF7ED",
+  "AdvancedTopazTopaz500": "FFD96C21",
+  "AdvancedTopazTopaz600": "FFC24C1B",
+  "AdvancedTopazTopaz700": "FF9A3412",
+  "AdvancedTopazTopaz800": "FF7C2D12",
+  "AdvancedTopazTopaz900": "FF431407",
+  "AdvancedTopazTopaz950": "FF240A02",
+  "AdvancedTurquoiseTurquoise100": "FFCFFAFE",
+  "AdvancedTurquoiseTurquoise600": "FF0891B2",
+  "AlphaBlackBlackAlpha0": "00000000",
+  "AlphaBlackBlackAlpha24": "3D000000",
+  "AlphaBlackBlackAlpha48": "7A000000",
+  "AlphaBlackBlackAlpha80": "CC000000",
+  "AlphaRedRedAlpha24": "3DD9363E",
+  "AlphaWhiteWhiteAlpha0": "00FFFFFF",
+  "AlphaWhiteWhiteAlpha16": "29FFFFFF",
+  "AlphaWhiteWhiteAlpha48": "7AFFFFFF",
+  "AlphaWhiteWhiteAlpha80": "CCFFFFFF",
+  "AmberAmber100": "FFFFF1CC",
+  "AmberAmber200": "FFFFE199",
+  "AmberAmber300": "FFFFD066",
+  "AmberAmber400": "FFFFBB33",
+  "AmberAmber50": "FFFFF9ED",
+  "AmberAmber500": "FFF59E0B",
+  "AmberAmber600": "FFD17F00",
+  "AmberAmber700": "FFA86300",
+  "AmberAmber800": "FF7F4A00",
+  "AmberAmber900": "FF5C3505",
+  "AmberAmber950": "FF2E1A02",
+  "BlueBlue100": "FFE6F0FF",
+  "BlueBlue200": "FFCFE0FF",
+  "BlueBlue300": "FFA9C7FF",
+  "BlueBlue400": "FF78A9FF",
+  "BlueBlue50": "FFF4F9FF",
+  "BlueBlue500": "FF4D8DFF",
+  "BlueBlue600": "FF2F6FEA",
+  "BlueBlue700": "FF2459C5",
+  "BlueBlue800": "FF21489D",
+  "BlueBlue900": "FF1E3975",
+  "BlueBlue950": "FF10203F",
+  "GreenGreen100": "FFDDF8E5",
+  "GreenGreen200": "FFB8F0C8",
+  "GreenGreen300": "FF84E3A0",
+  "GreenGreen400": "FF4FD07A",
+  "GreenGreen50": "FFF2FCF5",
+  "GreenGreen500": "FF22C55E",
+  "GreenGreen600": "FF16A34A",
+  "GreenGreen700": "FF12803C",
+  "GreenGreen800": "FF166534",
+  "GreenGreen900": "FF124A29",
+  "GreenGreen950": "FF072B18",
+  "NeutralBlack": "FF000000",
+  "NeutralNeutral100": "FFECECEC",
+  "NeutralNeutral150": "FFDADADA",
+  "NeutralNeutral200": "FFC2C2C2",
+  "NeutralNeutral300": "FFA3A3A3",
+  "NeutralNeutral400": "FF868686",
+  "NeutralNeutral50": "FFF7F7F7",
+  "NeutralNeutral500": "FF6B6B6B",
+  "NeutralNeutral600": "FF525252",
+  "NeutralNeutral700": "FF3A3A3A",
+  "NeutralNeutral800": "FF2B2B2B",
+  "NeutralNeutral850": "FF222222",
+  "NeutralNeutral900": "FF1A1A1A",
+  "NeutralNeutral950": "FF121212",
+  "NeutralWhite": "FFFFFFFF",
+  "PinkPink100": "FFFFE4EC",
+  "PinkPink200": "FFFBCFE8",
+  "PinkPink300": "FFF9A8D4",
+  "PinkPink400": "FFF472B6",
+  "PinkPink50": "FFFFF5F8",
+  "PinkPink500": "FFEC4899",
+  "PinkPink600": "FFDB2777",
+  "PinkPink700": "FFBE185D",
+  "PinkPink800": "FF9D174D",
+  "PinkPink900": "FF831843",
+  "PinkPink950": "FF4C0A2E",
+  "RedRed100": "FFFFE5E5",
+  "RedRed200": "FFFFCACA",
+  "RedRed300": "FFFFA8A8",
+  "RedRed400": "FFFF7A7A",
+  "RedRed50": "FFFFF5F5",
+  "RedRed500": "FFF25555",
+  "RedRed600": "FFD9363E",
+  "RedRed700": "FFB4232F",
+  "RedRed800": "FF8F1D27",
+  "RedRed900": "FF671A20",
+  "RedRed950": "FF3B0D10",
+  "VioletViolet100": "FFEDE9FF",
+  "VioletViolet200": "FFDDD6FF",
+  "VioletViolet300": "FFC4B5FD",
+  "VioletViolet400": "FFA78BFA",
+  "VioletViolet50": "FFF7F5FF",
+  "VioletViolet500": "FF8B5CF6",
+  "VioletViolet600": "FF7C3AED",
+  "VioletViolet700": "FF6D28D9",
+  "VioletViolet800": "FF5B21B6",
+  "VioletViolet900": "FF4C1D95",
+  "VioletViolet950": "FF2E1065",
+  "ZincZinc100": "FFF4F4F5",
+  "ZincZinc150": "FFDADBE0",
+  "ZincZinc200": "FFC9CAD0",
+  "ZincZinc300": "FFA9ABB3",
+  "ZincZinc400": "FF8C8F98",
+  "ZincZinc50": "FFF7F7F8",
+  "ZincZinc500": "FF6F727A",
+  "ZincZinc600": "FF585B62",
+  "ZincZinc700": "FF404249",
+  "ZincZinc800": "FF2C2E34",
+  "ZincZinc850": "FF23252A",
+  "ZincZinc900": "FF1A1B20",
+  "ZincZinc950": "FF0B0C0F"
+ },
+ "themes": {
+  "BerlinNight": {
+   "avatar.bg.amethyst": [
+    "AdvancedAmethystAmethyst500",
+    "FF7C3AED"
+   ],
+   "avatar.bg.emerald": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "avatar.bg.garnet": [
+    "AdvancedGarnetGarnet800",
+    "FF7F1D1D"
+   ],
+   "avatar.bg.onyx": [
+    "AdvancedOnyxOnyx700",
+    "FF1E293B"
+   ],
+   "avatar.bg.opal": [
+    "AdvancedOpalOpal950",
+    "FF1E1B4B"
+   ],
+   "avatar.bg.pearl": [
+    "AdvancedPearlPearl900",
+    "FF262626"
+   ],
+   "avatar.bg.ruby": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "avatar.bg.sapphire": [
+    "AdvancedSapphireSapphire800",
+    "FF1E3A8A"
+   ],
+   "avatar.bg.topaz": [
+    "AdvancedTopazTopaz600",
+    "FFC24C1B"
+   ],
+   "avatar.bg.turquoise": [
+    "AdvancedTurquoiseTurquoise600",
+    "FF0891B2"
+   ],
+   "avatar.fg.amethyst": [
+    "AdvancedAmethystAmethyst100",
+    "FFEDE9FE"
+   ],
+   "avatar.fg.emerald": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "avatar.fg.garnet": [
+    "AdvancedGarnetGarnet100",
+    "FFFEE2E2"
+   ],
+   "avatar.fg.onyx": [
+    "AdvancedOnyxOnyx100",
+    "FFE5E7EB"
+   ],
+   "avatar.fg.opal": [
+    "AdvancedOpalOpal300",
+    "FFA5B4FC"
+   ],
+   "avatar.fg.pearl": [
+    "AdvancedPearlPearl200",
+    "FFF5F5F5"
+   ],
+   "avatar.fg.ruby": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "avatar.fg.sapphire": [
+    "AdvancedSapphireSapphire100",
+    "FFDBEAFE"
+   ],
+   "avatar.fg.topaz": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "avatar.fg.turquoise": [
+    "AdvancedTurquoiseTurquoise100",
+    "FFCFFAFE"
+   ],
+   "bg.accent": [
+    "BlueBlue500",
+    "FF4D8DFF"
+   ],
+   "bg.action.active": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "bg.action.disabled": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "bg.action.error": [
+    "RedRed950",
+    "FF3B0D10"
+   ],
+   "bg.action.primary": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "bg.action.primaryHover": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.primaryInverted": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "bg.action.primaryInvertedHover": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.action.secondary": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "bg.action.secondaryHover": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "bg.action.secondaryInverted": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.secondaryInvertedHover": [
+    "ZincZinc300",
+    "FFA9ABB3"
+   ],
+   "bg.action.tertiary": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "bg.action.tertiaryHover": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "bg.action.tertiaryInverted": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.action.tertiaryInvertedHover": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "bg.illustration.dark": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "bg.illustration.darkMuted": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "bg.illustration.light": [
+    "ZincZinc900",
+    "FF1A1B20"
+   ],
+   "bg.illustration.lightMuted": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "bg.selection.containerActive": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "bg.selection.containerActiveInverted": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.selection.containerHover": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.selection.containerHoverInverted": [
+    "ZincZinc50",
+    "FFF7F7F8"
+   ],
+   "bg.status.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "bg.status.errorHover": [
+    "RedRed700",
+    "FFB4232F"
+   ],
+   "bg.status.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "bg.status.successHover": [
+    "GreenGreen700",
+    "FF12803C"
+   ],
+   "bg.status.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ],
+   "bg.status.warningHover": [
+    "AmberAmber400",
+    "FFFFBB33"
+   ],
+   "bg.surface.container": [
+    "ZincZinc900",
+    "FF1A1B20"
+   ],
+   "bg.surface.containerInverted": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "bg.surface.main": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "bg.surface.nested": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.surface.nestedInverted": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.surface.overlay": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "fg.disabled": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "fg.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "fg.link": [
+    "BlueBlue500",
+    "FF4D8DFF"
+   ],
+   "fg.linkHover": [
+    "BlueBlue400",
+    "FF78A9FF"
+   ],
+   "fg.primary": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "fg.primaryInverted": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "fg.secondary": [
+    "ZincZinc400",
+    "FF8C8F98"
+   ],
+   "fg.secondaryHover": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "fg.secondaryInverted": [
+    "ZincZinc500",
+    "FF6F727A"
+   ],
+   "fg.secondaryInvertedHover": [
+    "NeutralBlack",
+    "FF000000"
+   ],
+   "fg.staticWhite": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "fg.success": [
+    "GreenGreen500",
+    "FF22C55E"
+   ],
+   "fg.tertiary": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "fg.tertiaryInverted": [
+    "ZincZinc400",
+    "FF8C8F98"
+   ],
+   "fg.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ],
+   "focus.error": [
+    "AlphaRedRedAlpha24",
+    "3DD9363E"
+   ],
+   "focus.ring": [
+    "AlphaWhiteWhiteAlpha16",
+    "29FFFFFF"
+   ],
+   "gradient.navigationOverlayEnd": [
+    "AlphaBlackBlackAlpha0",
+    "00000000"
+   ],
+   "gradient.navigationOverlayStart": [
+    "AlphaBlackBlackAlpha80",
+    "CC000000"
+   ],
+   "shadow.medium": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "shadow.soft": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "stroke.cutout": [
+    "NeutralBlack",
+    "FF000000"
+   ],
+   "stroke.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "stroke.primary": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "stroke.primaryInverted": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "stroke.secondary": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "stroke.success": [
+    "GreenGreen500",
+    "FF22C55E"
+   ],
+   "stroke.tertiary": [
+    "ZincZinc400",
+    "FF8C8F98"
+   ],
+   "stroke.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ]
+  },
+  "BerlinDay": {
+   "avatar.bg.amethyst": [
+    "AdvancedAmethystAmethyst500",
+    "FF7C3AED"
+   ],
+   "avatar.bg.emerald": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "avatar.bg.garnet": [
+    "AdvancedGarnetGarnet800",
+    "FF7F1D1D"
+   ],
+   "avatar.bg.onyx": [
+    "AdvancedOnyxOnyx700",
+    "FF1E293B"
+   ],
+   "avatar.bg.opal": [
+    "AdvancedOpalOpal950",
+    "FF1E1B4B"
+   ],
+   "avatar.bg.pearl": [
+    "AdvancedPearlPearl900",
+    "FF262626"
+   ],
+   "avatar.bg.ruby": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "avatar.bg.sapphire": [
+    "AdvancedSapphireSapphire800",
+    "FF1E3A8A"
+   ],
+   "avatar.bg.topaz": [
+    "AdvancedTopazTopaz600",
+    "FFC24C1B"
+   ],
+   "avatar.bg.turquoise": [
+    "AdvancedTurquoiseTurquoise600",
+    "FF0891B2"
+   ],
+   "avatar.fg.amethyst": [
+    "AdvancedAmethystAmethyst100",
+    "FFEDE9FE"
+   ],
+   "avatar.fg.emerald": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "avatar.fg.garnet": [
+    "AdvancedGarnetGarnet100",
+    "FFFEE2E2"
+   ],
+   "avatar.fg.onyx": [
+    "AdvancedOnyxOnyx100",
+    "FFE5E7EB"
+   ],
+   "avatar.fg.opal": [
+    "AdvancedOpalOpal300",
+    "FFA5B4FC"
+   ],
+   "avatar.fg.pearl": [
+    "AdvancedPearlPearl200",
+    "FFF5F5F5"
+   ],
+   "avatar.fg.ruby": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "avatar.fg.sapphire": [
+    "AdvancedSapphireSapphire100",
+    "FFDBEAFE"
+   ],
+   "avatar.fg.topaz": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "avatar.fg.turquoise": [
+    "AdvancedTurquoiseTurquoise100",
+    "FFCFFAFE"
+   ],
+   "bg.accent": [
+    "BlueBlue500",
+    "FF4D8DFF"
+   ],
+   "bg.action.active": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.disabled": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.error": [
+    "RedRed200",
+    "FFFFCACA"
+   ],
+   "bg.action.primary": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "bg.action.primaryHover": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.action.primaryInverted": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "bg.action.primaryInvertedHover": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.action.secondary": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.secondaryHover": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "bg.action.secondaryInverted": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.action.secondaryInvertedHover": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "bg.action.tertiary": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.action.tertiaryHover": [
+    "ZincZinc300",
+    "FFA9ABB3"
+   ],
+   "bg.action.tertiaryInverted": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "bg.action.tertiaryInvertedHover": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "bg.illustration.dark": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "bg.illustration.darkMuted": [
+    "ZincZinc500",
+    "FF6F727A"
+   ],
+   "bg.illustration.light": [
+    "ZincZinc50",
+    "FFF7F7F8"
+   ],
+   "bg.illustration.lightMuted": [
+    "ZincZinc50",
+    "FFF7F7F8"
+   ],
+   "bg.selection.containerActive": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.selection.containerActiveInverted": [
+    "ZincZinc900",
+    "FF1A1B20"
+   ],
+   "bg.selection.containerHover": [
+    "ZincZinc50",
+    "FFF7F7F8"
+   ],
+   "bg.selection.containerHoverInverted": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.status.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "bg.status.errorHover": [
+    "RedRed700",
+    "FFB4232F"
+   ],
+   "bg.status.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "bg.status.successHover": [
+    "GreenGreen700",
+    "FF12803C"
+   ],
+   "bg.status.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ],
+   "bg.status.warningHover": [
+    "AmberAmber400",
+    "FFFFBB33"
+   ],
+   "bg.surface.container": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "bg.surface.containerInverted": [
+    "NeutralNeutral900",
+    "FF1A1A1A"
+   ],
+   "bg.surface.main": [
+    "ZincZinc50",
+    "FFF7F7F8"
+   ],
+   "bg.surface.nested": [
+    "ZincZinc50",
+    "FFF7F7F8"
+   ],
+   "bg.surface.nestedInverted": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.surface.overlay": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "fg.disabled": [
+    "ZincZinc400",
+    "FF8C8F98"
+   ],
+   "fg.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "fg.link": [
+    "BlueBlue600",
+    "FF2F6FEA"
+   ],
+   "fg.linkHover": [
+    "BlueBlue500",
+    "FF4D8DFF"
+   ],
+   "fg.primary": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "fg.primaryInverted": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "fg.secondary": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "fg.secondaryHover": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "fg.secondaryInverted": [
+    "ZincZinc400",
+    "FF8C8F98"
+   ],
+   "fg.secondaryInvertedHover": [
+    "NeutralNeutral150",
+    "FFDADADA"
+   ],
+   "fg.staticWhite": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "fg.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "fg.tertiary": [
+    "ZincZinc400",
+    "FF8C8F98"
+   ],
+   "fg.tertiaryInverted": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "fg.warning": [
+    "AmberAmber600",
+    "FFD17F00"
+   ],
+   "focus.error": [
+    "AlphaRedRedAlpha24",
+    "3DD9363E"
+   ],
+   "focus.ring": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "gradient.navigationOverlayEnd": [
+    "AlphaWhiteWhiteAlpha0",
+    "00FFFFFF"
+   ],
+   "gradient.navigationOverlayStart": [
+    "AlphaWhiteWhiteAlpha80",
+    "CCFFFFFF"
+   ],
+   "shadow.medium": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "shadow.soft": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "stroke.cutout": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "stroke.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "stroke.primary": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "stroke.primaryInverted": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "stroke.secondary": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "stroke.success": [
+    "GreenGreen500",
+    "FF22C55E"
+   ],
+   "stroke.tertiary": [
+    "ZincZinc300",
+    "FFA9ABB3"
+   ],
+   "stroke.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ]
+  },
+  "Lisbon": {
+   "avatar.bg.amethyst": [
+    "AdvancedAmethystAmethyst500",
+    "FF7C3AED"
+   ],
+   "avatar.bg.emerald": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "avatar.bg.garnet": [
+    "AdvancedGarnetGarnet800",
+    "FF7F1D1D"
+   ],
+   "avatar.bg.onyx": [
+    "AdvancedOnyxOnyx700",
+    "FF1E293B"
+   ],
+   "avatar.bg.opal": [
+    "AdvancedOpalOpal950",
+    "FF1E1B4B"
+   ],
+   "avatar.bg.pearl": [
+    "AdvancedPearlPearl900",
+    "FF262626"
+   ],
+   "avatar.bg.ruby": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "avatar.bg.sapphire": [
+    "AdvancedSapphireSapphire800",
+    "FF1E3A8A"
+   ],
+   "avatar.bg.topaz": [
+    "AdvancedTopazTopaz600",
+    "FFC24C1B"
+   ],
+   "avatar.bg.turquoise": [
+    "AdvancedTurquoiseTurquoise600",
+    "FF0891B2"
+   ],
+   "avatar.fg.amethyst": [
+    "AdvancedAmethystAmethyst100",
+    "FFEDE9FE"
+   ],
+   "avatar.fg.emerald": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "avatar.fg.garnet": [
+    "AdvancedGarnetGarnet100",
+    "FFFEE2E2"
+   ],
+   "avatar.fg.onyx": [
+    "AdvancedOnyxOnyx100",
+    "FFE5E7EB"
+   ],
+   "avatar.fg.opal": [
+    "AdvancedOpalOpal300",
+    "FFA5B4FC"
+   ],
+   "avatar.fg.pearl": [
+    "AdvancedPearlPearl200",
+    "FFF5F5F5"
+   ],
+   "avatar.fg.ruby": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "avatar.fg.sapphire": [
+    "AdvancedSapphireSapphire100",
+    "FFDBEAFE"
+   ],
+   "avatar.fg.topaz": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "avatar.fg.turquoise": [
+    "AdvancedTurquoiseTurquoise100",
+    "FFCFFAFE"
+   ],
+   "bg.accent": [
+    "BlueBlue500",
+    "FF4D8DFF"
+   ],
+   "bg.action.active": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.disabled": [
+    "AdvancedTopazTopaz200",
+    "FFFED7AA"
+   ],
+   "bg.action.error": [
+    "RedRed200",
+    "FFFFCACA"
+   ],
+   "bg.action.primary": [
+    "AdvancedTopazTopaz500",
+    "FFD96C21"
+   ],
+   "bg.action.primaryHover": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.action.primaryInverted": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "bg.action.primaryInvertedHover": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.action.secondary": [
+    "AdvancedTopazTopaz300",
+    "FFFDBA74"
+   ],
+   "bg.action.secondaryHover": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "bg.action.secondaryInverted": [
+    "AdvancedTopazTopaz900",
+    "FF431407"
+   ],
+   "bg.action.secondaryInvertedHover": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "bg.action.tertiary": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "bg.action.tertiaryHover": [
+    "ZincZinc300",
+    "FFA9ABB3"
+   ],
+   "bg.action.tertiaryInverted": [
+    "AdvancedTopazTopaz800",
+    "FF7C2D12"
+   ],
+   "bg.action.tertiaryInvertedHover": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "bg.illustration.dark": [
+    "AdvancedTopazTopaz600",
+    "FFC24C1B"
+   ],
+   "bg.illustration.darkMuted": [
+    "AdvancedTopazTopaz300",
+    "FFFDBA74"
+   ],
+   "bg.illustration.light": [
+    "AdvancedTopazTopaz50",
+    "FFFFF7ED"
+   ],
+   "bg.illustration.lightMuted": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "bg.selection.containerActive": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "bg.selection.containerActiveInverted": [
+    "ZincZinc900",
+    "FF1A1B20"
+   ],
+   "bg.selection.containerHover": [
+    "AdvancedTopazTopaz50",
+    "FFFFF7ED"
+   ],
+   "bg.selection.containerHoverInverted": [
+    "AdvancedTopazTopaz900",
+    "FF431407"
+   ],
+   "bg.status.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "bg.status.errorHover": [
+    "RedRed700",
+    "FFB4232F"
+   ],
+   "bg.status.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "bg.status.successHover": [
+    "GreenGreen700",
+    "FF12803C"
+   ],
+   "bg.status.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ],
+   "bg.status.warningHover": [
+    "AmberAmber400",
+    "FFFFBB33"
+   ],
+   "bg.surface.container": [
+    "AdvancedTopazTopaz20",
+    "FFFFFBF5"
+   ],
+   "bg.surface.containerInverted": [
+    "AdvancedTopazTopaz700",
+    "FF9A3412"
+   ],
+   "bg.surface.main": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "bg.surface.nested": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "bg.surface.nestedInverted": [
+    "AdvancedTopazTopaz500",
+    "FFD96C21"
+   ],
+   "bg.surface.overlay": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "fg.disabled": [
+    "AdvancedTopazTopaz400",
+    "FFED9853"
+   ],
+   "fg.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "fg.link": [
+    "AdvancedTopazTopaz700",
+    "FF9A3412"
+   ],
+   "fg.linkHover": [
+    "AdvancedTopazTopaz800",
+    "FF7C2D12"
+   ],
+   "fg.primary": [
+    "AdvancedTopazTopaz900",
+    "FF431407"
+   ],
+   "fg.primaryInverted": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "fg.secondary": [
+    "AdvancedTopazTopaz800",
+    "FF7C2D12"
+   ],
+   "fg.secondaryHover": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "fg.secondaryInverted": [
+    "AdvancedTopazTopaz50",
+    "FFFFF7ED"
+   ],
+   "fg.secondaryInvertedHover": [
+    "NeutralNeutral150",
+    "FFDADADA"
+   ],
+   "fg.staticWhite": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "fg.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "fg.tertiary": [
+    "AdvancedTopazTopaz600",
+    "FFC24C1B"
+   ],
+   "fg.tertiaryInverted": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "fg.warning": [
+    "AmberAmber600",
+    "FFD17F00"
+   ],
+   "focus.error": [
+    "AlphaRedRedAlpha24",
+    "3DD9363E"
+   ],
+   "focus.ring": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "gradient.navigationOverlayEnd": [
+    "AlphaWhiteWhiteAlpha0",
+    "00FFFFFF"
+   ],
+   "gradient.navigationOverlayStart": [
+    "AlphaWhiteWhiteAlpha80",
+    "CCFFFFFF"
+   ],
+   "shadow.medium": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "shadow.soft": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "stroke.cutout": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "stroke.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "stroke.primary": [
+    "AdvancedTopazTopaz200",
+    "FFFED7AA"
+   ],
+   "stroke.primaryInverted": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "stroke.secondary": [
+    "AdvancedTopazTopaz300",
+    "FFFDBA74"
+   ],
+   "stroke.success": [
+    "GreenGreen500",
+    "FF22C55E"
+   ],
+   "stroke.tertiary": [
+    "AdvancedTopazTopaz400",
+    "FFED9853"
+   ],
+   "stroke.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ]
+  },
+  "Malta": {
+   "avatar.bg.amethyst": [
+    "AdvancedAmethystAmethyst500",
+    "FF7C3AED"
+   ],
+   "avatar.bg.emerald": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "avatar.bg.garnet": [
+    "AdvancedGarnetGarnet800",
+    "FF7F1D1D"
+   ],
+   "avatar.bg.onyx": [
+    "AdvancedOnyxOnyx700",
+    "FF1E293B"
+   ],
+   "avatar.bg.opal": [
+    "AdvancedOpalOpal950",
+    "FF1E1B4B"
+   ],
+   "avatar.bg.pearl": [
+    "AdvancedPearlPearl900",
+    "FF262626"
+   ],
+   "avatar.bg.ruby": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "avatar.bg.sapphire": [
+    "AdvancedSapphireSapphire800",
+    "FF1E3A8A"
+   ],
+   "avatar.bg.topaz": [
+    "AdvancedTopazTopaz600",
+    "FFC24C1B"
+   ],
+   "avatar.bg.turquoise": [
+    "AdvancedTurquoiseTurquoise600",
+    "FF0891B2"
+   ],
+   "avatar.fg.amethyst": [
+    "AdvancedAmethystAmethyst100",
+    "FFEDE9FE"
+   ],
+   "avatar.fg.emerald": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "avatar.fg.garnet": [
+    "AdvancedGarnetGarnet100",
+    "FFFEE2E2"
+   ],
+   "avatar.fg.onyx": [
+    "AdvancedOnyxOnyx100",
+    "FFE5E7EB"
+   ],
+   "avatar.fg.opal": [
+    "AdvancedOpalOpal300",
+    "FFA5B4FC"
+   ],
+   "avatar.fg.pearl": [
+    "AdvancedPearlPearl200",
+    "FFF5F5F5"
+   ],
+   "avatar.fg.ruby": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "avatar.fg.sapphire": [
+    "AdvancedSapphireSapphire100",
+    "FFDBEAFE"
+   ],
+   "avatar.fg.topaz": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "avatar.fg.turquoise": [
+    "AdvancedTurquoiseTurquoise100",
+    "FFCFFAFE"
+   ],
+   "bg.accent": [
+    "BlueBlue500",
+    "FF4D8DFF"
+   ],
+   "bg.action.active": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.disabled": [
+    "AdvancedEmeraldEmerald200",
+    "FFA7F3D0"
+   ],
+   "bg.action.error": [
+    "RedRed200",
+    "FFFFCACA"
+   ],
+   "bg.action.primary": [
+    "AdvancedEmeraldEmerald700",
+    "FF065F46"
+   ],
+   "bg.action.primaryHover": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.action.primaryInverted": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "bg.action.primaryInvertedHover": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.action.secondary": [
+    "AdvancedEmeraldEmerald300",
+    "FF6EE7B7"
+   ],
+   "bg.action.secondaryHover": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "bg.action.secondaryInverted": [
+    "AdvancedEmeraldEmerald900",
+    "FF022C22"
+   ],
+   "bg.action.secondaryInvertedHover": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "bg.action.tertiary": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "bg.action.tertiaryHover": [
+    "ZincZinc300",
+    "FFA9ABB3"
+   ],
+   "bg.action.tertiaryInverted": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "bg.action.tertiaryInvertedHover": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "bg.illustration.dark": [
+    "AdvancedEmeraldEmerald600",
+    "FF059669"
+   ],
+   "bg.illustration.darkMuted": [
+    "AdvancedEmeraldEmerald300",
+    "FF6EE7B7"
+   ],
+   "bg.illustration.light": [
+    "AdvancedEmeraldEmerald50",
+    "FFECFDF5"
+   ],
+   "bg.illustration.lightMuted": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "bg.selection.containerActive": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "bg.selection.containerActiveInverted": [
+    "ZincZinc900",
+    "FF1A1B20"
+   ],
+   "bg.selection.containerHover": [
+    "AdvancedEmeraldEmerald50",
+    "FFECFDF5"
+   ],
+   "bg.selection.containerHoverInverted": [
+    "AdvancedEmeraldEmerald900",
+    "FF022C22"
+   ],
+   "bg.status.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "bg.status.errorHover": [
+    "RedRed700",
+    "FFB4232F"
+   ],
+   "bg.status.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "bg.status.successHover": [
+    "GreenGreen700",
+    "FF12803C"
+   ],
+   "bg.status.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ],
+   "bg.status.warningHover": [
+    "AmberAmber400",
+    "FFFFBB33"
+   ],
+   "bg.surface.container": [
+    "AdvancedEmeraldEmerald20",
+    "FFF5FFFA"
+   ],
+   "bg.surface.containerInverted": [
+    "AdvancedEmeraldEmerald700",
+    "FF065F46"
+   ],
+   "bg.surface.main": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "bg.surface.nested": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "bg.surface.nestedInverted": [
+    "AdvancedEmeraldEmerald500",
+    "FF10B981"
+   ],
+   "bg.surface.overlay": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "fg.disabled": [
+    "AdvancedEmeraldEmerald400",
+    "FF34D399"
+   ],
+   "fg.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "fg.link": [
+    "AdvancedEmeraldEmerald700",
+    "FF065F46"
+   ],
+   "fg.linkHover": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "fg.primary": [
+    "AdvancedEmeraldEmerald900",
+    "FF022C22"
+   ],
+   "fg.primaryInverted": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "fg.secondary": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "fg.secondaryHover": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "fg.secondaryInverted": [
+    "AdvancedEmeraldEmerald50",
+    "FFECFDF5"
+   ],
+   "fg.secondaryInvertedHover": [
+    "NeutralNeutral150",
+    "FFDADADA"
+   ],
+   "fg.staticWhite": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "fg.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "fg.tertiary": [
+    "AdvancedEmeraldEmerald600",
+    "FF059669"
+   ],
+   "fg.tertiaryInverted": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "fg.warning": [
+    "AmberAmber600",
+    "FFD17F00"
+   ],
+   "focus.error": [
+    "AlphaRedRedAlpha24",
+    "3DD9363E"
+   ],
+   "focus.ring": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "gradient.navigationOverlayEnd": [
+    "AlphaWhiteWhiteAlpha0",
+    "00FFFFFF"
+   ],
+   "gradient.navigationOverlayStart": [
+    "AlphaWhiteWhiteAlpha80",
+    "CCFFFFFF"
+   ],
+   "shadow.medium": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "shadow.soft": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "stroke.cutout": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "stroke.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "stroke.primary": [
+    "AdvancedEmeraldEmerald200",
+    "FFA7F3D0"
+   ],
+   "stroke.primaryInverted": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "stroke.secondary": [
+    "AdvancedEmeraldEmerald300",
+    "FF6EE7B7"
+   ],
+   "stroke.success": [
+    "GreenGreen500",
+    "FF22C55E"
+   ],
+   "stroke.tertiary": [
+    "AdvancedEmeraldEmerald400",
+    "FF34D399"
+   ],
+   "stroke.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ]
+  },
+  "Tokyo": {
+   "avatar.bg.amethyst": [
+    "AdvancedAmethystAmethyst500",
+    "FF7C3AED"
+   ],
+   "avatar.bg.emerald": [
+    "AdvancedEmeraldEmerald800",
+    "FF064E3B"
+   ],
+   "avatar.bg.garnet": [
+    "AdvancedGarnetGarnet800",
+    "FF7F1D1D"
+   ],
+   "avatar.bg.onyx": [
+    "AdvancedOnyxOnyx700",
+    "FF1E293B"
+   ],
+   "avatar.bg.opal": [
+    "AdvancedOpalOpal950",
+    "FF1E1B4B"
+   ],
+   "avatar.bg.pearl": [
+    "AdvancedPearlPearl900",
+    "FF262626"
+   ],
+   "avatar.bg.ruby": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "avatar.bg.sapphire": [
+    "AdvancedSapphireSapphire800",
+    "FF1E3A8A"
+   ],
+   "avatar.bg.topaz": [
+    "AdvancedTopazTopaz600",
+    "FFC24C1B"
+   ],
+   "avatar.bg.turquoise": [
+    "AdvancedTurquoiseTurquoise600",
+    "FF0891B2"
+   ],
+   "avatar.fg.amethyst": [
+    "AdvancedAmethystAmethyst100",
+    "FFEDE9FE"
+   ],
+   "avatar.fg.emerald": [
+    "AdvancedEmeraldEmerald100",
+    "FFD1FAE5"
+   ],
+   "avatar.fg.garnet": [
+    "AdvancedGarnetGarnet100",
+    "FFFEE2E2"
+   ],
+   "avatar.fg.onyx": [
+    "AdvancedOnyxOnyx100",
+    "FFE5E7EB"
+   ],
+   "avatar.fg.opal": [
+    "AdvancedOpalOpal300",
+    "FFA5B4FC"
+   ],
+   "avatar.fg.pearl": [
+    "AdvancedPearlPearl200",
+    "FFF5F5F5"
+   ],
+   "avatar.fg.ruby": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "avatar.fg.sapphire": [
+    "AdvancedSapphireSapphire100",
+    "FFDBEAFE"
+   ],
+   "avatar.fg.topaz": [
+    "AdvancedTopazTopaz100",
+    "FFFFEDD5"
+   ],
+   "avatar.fg.turquoise": [
+    "AdvancedTurquoiseTurquoise100",
+    "FFCFFAFE"
+   ],
+   "bg.accent": [
+    "BlueBlue500",
+    "FF4D8DFF"
+   ],
+   "bg.action.active": [
+    "ZincZinc200",
+    "FFC9CAD0"
+   ],
+   "bg.action.disabled": [
+    "AdvancedRubyRuby200",
+    "FFFECDD3"
+   ],
+   "bg.action.error": [
+    "RedRed200",
+    "FFFFCACA"
+   ],
+   "bg.action.primary": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "bg.action.primaryHover": [
+    "ZincZinc850",
+    "FF23252A"
+   ],
+   "bg.action.primaryInverted": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "bg.action.primaryInvertedHover": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "bg.action.secondary": [
+    "AdvancedRubyRuby300",
+    "FFFDA4AF"
+   ],
+   "bg.action.secondaryHover": [
+    "ZincZinc150",
+    "FFDADBE0"
+   ],
+   "bg.action.secondaryInverted": [
+    "AdvancedRubyRuby900",
+    "FF4C0519"
+   ],
+   "bg.action.secondaryInvertedHover": [
+    "ZincZinc700",
+    "FF404249"
+   ],
+   "bg.action.tertiary": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "bg.action.tertiaryHover": [
+    "ZincZinc300",
+    "FFA9ABB3"
+   ],
+   "bg.action.tertiaryInverted": [
+    "AdvancedRubyRuby800",
+    "FF881337"
+   ],
+   "bg.action.tertiaryInvertedHover": [
+    "ZincZinc600",
+    "FF585B62"
+   ],
+   "bg.illustration.dark": [
+    "AdvancedRubyRuby600",
+    "FFD14967"
+   ],
+   "bg.illustration.darkMuted": [
+    "AdvancedRubyRuby300",
+    "FFFDA4AF"
+   ],
+   "bg.illustration.light": [
+    "AdvancedRubyRuby50",
+    "FFFFF7F8"
+   ],
+   "bg.illustration.lightMuted": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "bg.selection.containerActive": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "bg.selection.containerActiveInverted": [
+    "ZincZinc900",
+    "FF1A1B20"
+   ],
+   "bg.selection.containerHover": [
+    "AdvancedRubyRuby50",
+    "FFFFF7F8"
+   ],
+   "bg.selection.containerHoverInverted": [
+    "AdvancedRubyRuby900",
+    "FF4C0519"
+   ],
+   "bg.status.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "bg.status.errorHover": [
+    "RedRed700",
+    "FFB4232F"
+   ],
+   "bg.status.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "bg.status.successHover": [
+    "GreenGreen700",
+    "FF12803C"
+   ],
+   "bg.status.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ],
+   "bg.status.warningHover": [
+    "AmberAmber400",
+    "FFFFBB33"
+   ],
+   "bg.surface.container": [
+    "AdvancedRubyRuby20",
+    "FFFFF5F6"
+   ],
+   "bg.surface.containerInverted": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "bg.surface.main": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "bg.surface.nested": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "bg.surface.nestedInverted": [
+    "AdvancedRubyRuby500",
+    "FFD9576D"
+   ],
+   "bg.surface.overlay": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "fg.disabled": [
+    "AdvancedRubyRuby300",
+    "FFFDA4AF"
+   ],
+   "fg.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "fg.link": [
+    "AdvancedRubyRuby700",
+    "FF9F1239"
+   ],
+   "fg.linkHover": [
+    "AdvancedRubyRuby800",
+    "FF881337"
+   ],
+   "fg.primary": [
+    "AdvancedRubyRuby900",
+    "FF4C0519"
+   ],
+   "fg.primaryInverted": [
+    "ZincZinc100",
+    "FFF4F4F5"
+   ],
+   "fg.secondary": [
+    "AdvancedRubyRuby800",
+    "FF881337"
+   ],
+   "fg.secondaryHover": [
+    "ZincZinc950",
+    "FF0B0C0F"
+   ],
+   "fg.secondaryInverted": [
+    "AdvancedRubyRuby50",
+    "FFFFF7F8"
+   ],
+   "fg.secondaryInvertedHover": [
+    "NeutralNeutral150",
+    "FFDADADA"
+   ],
+   "fg.staticWhite": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "fg.success": [
+    "GreenGreen600",
+    "FF16A34A"
+   ],
+   "fg.tertiary": [
+    "AdvancedRubyRuby600",
+    "FFD14967"
+   ],
+   "fg.tertiaryInverted": [
+    "AdvancedRubyRuby100",
+    "FFFFE4E6"
+   ],
+   "fg.warning": [
+    "AmberAmber600",
+    "FFD17F00"
+   ],
+   "focus.error": [
+    "AlphaRedRedAlpha24",
+    "3DD9363E"
+   ],
+   "focus.ring": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "gradient.navigationOverlayEnd": [
+    "AlphaWhiteWhiteAlpha0",
+    "00FFFFFF"
+   ],
+   "gradient.navigationOverlayStart": [
+    "AlphaWhiteWhiteAlpha80",
+    "CCFFFFFF"
+   ],
+   "shadow.medium": [
+    "AlphaBlackBlackAlpha48",
+    "7A000000"
+   ],
+   "shadow.soft": [
+    "AlphaBlackBlackAlpha24",
+    "3D000000"
+   ],
+   "stroke.cutout": [
+    "NeutralWhite",
+    "FFFFFFFF"
+   ],
+   "stroke.error": [
+    "RedRed600",
+    "FFD9363E"
+   ],
+   "stroke.primary": [
+    "AdvancedRubyRuby200",
+    "FFFECDD3"
+   ],
+   "stroke.primaryInverted": [
+    "ZincZinc800",
+    "FF2C2E34"
+   ],
+   "stroke.secondary": [
+    "AdvancedRubyRuby300",
+    "FFFDA4AF"
+   ],
+   "stroke.success": [
+    "GreenGreen500",
+    "FF22C55E"
+   ],
+   "stroke.tertiary": [
+    "AdvancedRubyRuby400",
+    "FFFB7185"
+   ],
+   "stroke.warning": [
+    "AmberAmber500",
+    "FFF59E0B"
+   ]
+  }
+ }
+}

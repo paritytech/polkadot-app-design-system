@@ -1,0 +1,36 @@
+<style>
+  body { font: 12px/1.45 Inter, system-ui, sans-serif; margin: 0; padding: 14px 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  h1 { font-size: 13px; margin: 0 0 4px; }
+  p { margin: 0 0 10px; color: var(--figma-color-text-secondary); }
+  button { display: block; width: 100%; margin: 0 0 4px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--figma-color-border); font: inherit; font-weight: 600; cursor: pointer; text-align: left; background: var(--figma-color-bg-secondary); color: var(--figma-color-text); }
+  button.primary { background: var(--figma-color-bg-brand); border-color: transparent; color: var(--figma-color-text-onbrand); }
+  .hint { font-size: 11px; margin: 0 0 12px; }
+  #log { white-space: pre-wrap; font-size: 11px; color: var(--figma-color-text); }
+</style>
+<h1>Polkadot App colors</h1>
+<p id="info">Loading…</p>
+<button class="primary" id="add">Add as “Theme (generated)”</button>
+<p class="hint">A separate collection with the same tokens and modes as Theme. Changes nothing else.</p>
+<button id="apply">Apply to Theme</button>
+<p class="hint">Every screen switches to the generated palette. Theme's aliases are replaced, so only use this on a copy of the file.</p>
+<div id="log"></div>
+<script>
+  const log = document.getElementById('log');
+  const run = (type) => {
+    log.textContent = 'Importing…';
+    parent.postMessage({ pluginMessage: { type } }, '*');
+  };
+  document.getElementById('add').onclick = () => run('add');
+  // Plugin windows cannot open confirm dialogs, so the first click arms the button.
+  const applyButton = document.getElementById('apply');
+  applyButton.onclick = () => {
+    if (applyButton.dataset.armed) return run('apply');
+    applyButton.dataset.armed = '1';
+    applyButton.textContent = 'Click again to replace Theme’s values';
+  };
+  onmessage = (e) => {
+    const m = e.data.pluginMessage;
+    if (m.type === 'info') document.getElementById('info').textContent = `${m.count} tokens in ${m.modes.length} modes: ${m.modes.join(', ')}.`;
+    if (m.type === 'done') log.textContent = m.log.join('\n');
+  };
+</script>
