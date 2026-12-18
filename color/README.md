@@ -12,7 +12,7 @@ npm run site    # build the showcase site into site/dist/
 
 | File | What it decides | Who changes it |
 |---|---|---|
-| `seeds.json` | The hue and chroma of each theme (neutral and primary), each accent, each status color and each avatar color | Design |
+| `seeds.json` | Each theme's primary seed and the rules that derive the rest of the theme from it, each accent, each status color and each avatar color | Design |
 | `roles.json` | Every role, the seed it comes from and its tone in light and dark mode, at standard and high contrast | Design, reviewed by engineering |
 | `pairing.json` | Which foreground may sit on which background, the contrast each pair must reach, which surfaces must stay apart, and when to warn | Design and engineering together |
 | `overrides.json` | Approved exceptions: generated values replaced by hand | Rarely, with an approval |
@@ -21,11 +21,11 @@ npm run site    # build the showcase site into site/dist/
 
 Seeds are DTCG 2025.10 OKLCH color objects. **Only the chroma and hue (components 2 and 3) are used.** Each role sets its own lightness, so a seed's lightness and its `hex` are only for display.
 
-- `themes.<id>.neutral`: backgrounds, borders. Keep chroma low (about 0.005 to 0.05).
-- `themes.<id>.primary`: the theme's main action color, text tint, inverted surfaces.
+- `themes.<id>.primary`: the theme's one color. It is the main action color and tints everything else, so any color makes a whole theme.
+- `themeRules.neutralMaxChroma`: the theme's neutral seed (backgrounds, text, strokes) takes the primary's hue, with its chroma capped at this value. It is derived, never written per theme.
+- `themeRules.greyBelow`: a primary with less chroma than this is grey. Roles with a `greyTone` use it in a grey theme; that is how Berlin gets its near-black primary button.
 - `themes.<id>.defaultAccent`: the accent shipped with the theme.
 - `themes.<id>.today`: which of today's `source/Theme` files this theme replaces, per mode. Used only for the comparison.
-- `themes.<id>.tones`: theme inputs that move a role to a different tone in this theme, for example Berlin's near-black primary button. These are inputs, not exceptions: the result is still generated and tested.
 - `accents`: `vetted: true` accents ship. `vetted: false` accents are probes: they are generated and checked but not shipped, to show the warnings fire.
 - `status`, `avatars`: fixed hues for every theme.
 - `highlight`: the lime that marks new or featured items, the same in every theme. It is not a status color, so the status hue checks leave it out.
@@ -36,7 +36,7 @@ Each role is one of:
 
 | Keys | Meaning |
 |---|---|
-| `seed`, `tone: [light, dark]` | A color from that seed at exactly that tone (CIELAB L*). Optional `chroma` scales the seed's chroma, `maxChroma` caps it, and `high: [light, dark]` sets the tones at high contrast. |
+| `seed`, `tone: [light, dark]` | A color from that seed at exactly that tone (CIELAB L*). Optional `chroma` scales the seed's chroma, `maxChroma` caps it, `high: [light, dark]` sets the tones at high contrast, and `greyTone: [light, dark]` sets them in a grey theme (`null` keeps `tone` in that mode). `chroma` and `maxChroma` are one number for both modes or `[light, dark]`; `null` in `maxChroma` means no cap in that mode. |
 | `from`, `shift: [light, dark]` | Another role's color moved by that many tones, for hover states. |
 | `from`, `alpha` | Another role's color at that opacity. `alpha` can be `[light, dark]`. |
 | `onFill` | Text on a fill: white when it reaches 4.5:1 on that fill, otherwise a dark tone of the fill's hue. |
@@ -44,6 +44,11 @@ Each role is one of:
 | `fixed` | A fixed hex value, the same in every theme. Only for colors that must not follow the theme, such as content over media. |
 
 `use` is the one-line description that goes to Figma, the DTCG output and the site.
+
+Chroma rules are the same for every theme, so a new seed needs no extra settings. Two of them shape every theme:
+
+- **Night is grey, accents keep their color.** In dark mode, surfaces, text, neutral buttons, selection and strokes are capped at a chroma of 0.010 to 0.014, so they read as a grey tinted toward the theme's hue. The primary action, outgoing bubbles, illustration, charts, accents and status colors keep the seed's chroma.
+- **Day fills and text carry the theme.** In light mode the secondary button, the selected segment and row, the nested surface and the text take a larger share of the seed's chroma (capped at 0.085 for body text and 0.11 for supporting text and the secondary button), so a saturated seed gives saturated fills and an almost grey seed stays almost grey.
 
 Tone is the right axis because contrast depends only on it: a tone gap of 40 always gives at least 3:1, and a gap of 51 at least 4.5:1, for any hue. Change a tone and the tests tell you which pairs it affects.
 

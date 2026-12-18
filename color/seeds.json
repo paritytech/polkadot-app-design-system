@@ -1,14 +1,13 @@
 {
   "$description": "Seed colors. Only hue and chroma (OKLCH components 2 and 3) are used; every role sets its own tone. Hex is a display fallback. See color/README.md.",
+  "themeRules": {
+    "$description": "Rules every theme follows, so a theme is one seed: its primary. The neutral seed (surfaces, text, strokes) takes the primary's hue, with its chroma capped at neutralMaxChroma. A primary with less chroma than greyBelow counts as grey: roles with a greyTone use it, which gives a grey theme a near-black primary button.",
+    "neutralMaxChroma": 0.045,
+    "greyBelow": 0.02
+  },
   "themes": {
     "berlin": {
       "name": "Berlin",
-      "neutral": {
-        "colorSpace": "oklch",
-        "components": [0.55, 0.007, 271],
-        "alpha": 1,
-        "hex": "#707176"
-      },
       "primary": {
         "colorSpace": "oklch",
         "components": [0.55, 0.007, 271],
@@ -19,21 +18,10 @@
       "today": {
         "dark": "Berlin Night",
         "light": "Berlin Day"
-      },
-      "tones": {
-        "bg.action.primary": { "light": 10 },
-        "bg.surface.container-inverted": { "light": 12 },
-        "bg.surface.nested-inverted": { "light": 20 }
       }
     },
     "lisbon": {
       "name": "Lisbon",
-      "neutral": {
-        "colorSpace": "oklch",
-        "components": [0.7, 0.045, 62],
-        "alpha": 1,
-        "hex": "#b39982"
-      },
       "primary": {
         "colorSpace": "oklch",
         "components": [0.6492, 0.1589, 49.63],
@@ -47,12 +35,6 @@
     },
     "malta": {
       "name": "Malta",
-      "neutral": {
-        "colorSpace": "oklch",
-        "components": [0.7, 0.045, 163],
-        "alpha": 1,
-        "hex": "#86a896"
-      },
       "primary": {
         "colorSpace": "oklch",
         "components": [0.6959, 0.1491, 162.48],
@@ -66,12 +48,6 @@
     },
     "tokyo": {
       "name": "Tokyo",
-      "neutral": {
-        "colorSpace": "oklch",
-        "components": [0.7, 0.035, 12],
-        "alpha": 1,
-        "hex": "#b39699"
-      },
       "primary": {
         "colorSpace": "oklch",
         "components": [0.4546, 0.1713, 13.7],
